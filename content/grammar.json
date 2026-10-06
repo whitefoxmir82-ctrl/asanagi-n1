@@ -1,0 +1,2358 @@
+{
+  "meta": {
+    "level_basis": "maitodesu/jlpt-grammar-enhanced（CC BY-SA 4.0）在 commit 864ee13 的 N1 範圍：src/n1 書頁 242 頁與 docs/syllabus.json 的 N1 218 筆取聯集（重疊 202 筆），共 258 項，標 skeleton=true",
+    "level_source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/tree/864ee133b9d613a2846bf3684f45bdb80dc076ed",
+    "license_note": "本檔整份為上述來源的衍生作品（CC BY-SA 4.0，相同方式分享）：form 與 level 引用來源；解說與例句改寫自來源，部分句子與來源相近。",
+    "official_disclaimer": "N1 分級非官方。JLPT 官方自 2010 年改制後不再公開出題基準，見 https://www.jlpt.jp/faq/",
+    "skeleton_note": "skeleton=false 為不在上述骨架內、由範例章 ch00 承襲的點（G01、G02；該來源 syllabus 列為 N2），照列但不計入 coverage 達標率。source_url：書頁有該項者指向書頁，只在 syllabus 者指向 syllabus.json。",
+    "counts": {
+      "skeleton": 258,
+      "outside": 2,
+      "both": 202,
+      "book_only": 40,
+      "syllabus_only": 16
+    }
+  },
+  "items": [
+    {
+      "code": "G01",
+      "form": "〜ざるを得ない",
+      "level": "N2",
+      "zh": "不得不…（雖不情願也只能這樣）",
+      "example_ja": "養蜂場の近くに住宅が増え、祖父は巣箱を山奥へ移さざるを得なくなった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": false
+    },
+    {
+      "code": "G02",
+      "form": "〜にほかならない",
+      "level": "N2",
+      "zh": "正是…、不外乎…（強烈斷定）",
+      "example_ja": "彼が毎日練習を続けられるのは、音楽が好きだからにほかならない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": false
+    },
+    {
+      "code": "G03",
+      "form": "〜をもって",
+      "level": "N1",
+      "zh": "以…、憑藉…（手段、方法、根據；正式書面語）",
+      "example_ja": "本人確認は、写真付きの身分証明書をもって行います。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/208-%E3%82%92%E3%82%82%E3%81%A3%E3%81%A6-1.md",
+      "skeleton": true
+    },
+    {
+      "code": "G04",
+      "form": "〜たりとも",
+      "level": "N1",
+      "zh": "即使一…也（不）",
+      "example_ja": "修復を終えたばかりの古い地図は、一枚たりとも湿気の多い倉庫には置けない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/127-%E3%81%9F%E3%82%8A%E3%81%A8%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G05",
+      "form": "〜まじき",
+      "level": "N1",
+      "zh": "不應有的、不該的（Nにあるまじき）",
+      "example_ja": "客の悪口を言うなど、店員にあるまじき態度だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/215-%E3%81%BE%E3%81%98%E3%81%8D.md",
+      "skeleton": true
+    },
+    {
+      "code": "G06",
+      "form": "〜を禁じえない",
+      "level": "N1",
+      "zh": "不禁…、忍不住…（情感自然湧出）",
+      "example_ja": "長年の努力が報われた彼の姿に、感動を禁じ得なかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/171-%E3%82%92%E7%A6%81%E3%81%98%E3%81%88%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G07",
+      "form": "〜ないではおかない／〜ずにはおかない",
+      "level": "N1",
+      "zh": "必然使…、非…不可",
+      "example_ja": "村の丘に並び始めた巨大な風車は、住民の間に賛否の議論を呼ばずにはおかない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/044-%E3%81%AA%E3%81%84%E3%81%A7%E3%81%AF%E3%81%8A%E3%81%8B%E3%81%AA%E3%81%84-%E3%81%9A%E3%81%AB%E3%81%AF%E3%81%8A%E3%81%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G08",
+      "form": "〜なくして",
+      "level": "N1",
+      "zh": "沒有…就（不能）…",
+      "example_ja": "毎晩欠かさず続けられた灯台守の点検なくして、この岬の沖の航路は守られなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/063-%E3%81%AA%E3%81%8F%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G09",
+      "form": "〜に即して",
+      "level": "N1",
+      "zh": "依據…、貼合…（事實、實情、現況等實際狀況）；遵照規則、法令、慣例辦事時用〜に則って",
+      "example_ja": "現場の実情に即して、作業の手順を一部見直すことにした。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/205-%E3%81%AB%E5%8D%B3%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G10",
+      "form": "〜とあって",
+      "level": "N1",
+      "zh": "因為是…（特殊狀況而引起某結果）",
+      "example_ja": "連休初日とあって、駅は旅行客でにぎわっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/031-%E3%81%A8%E3%81%82%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G11",
+      "form": "〜いかんでは／〜いかんによっては",
+      "level": "N1",
+      "zh": "視…而定、根據…的情況",
+      "example_ja": "今年の渡り鳥の飛来数のいかんでは、湖畔の遊歩道の一部を春まで閉鎖する案も出ている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/055-%E3%81%84%E3%81%8B%E3%82%93%E3%81%A7%E3%81%AF-%E3%81%84%E3%81%8B%E3%82%93%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G12",
+      "form": "〜ならでは",
+      "level": "N1",
+      "zh": "只有…才有的、…特有的",
+      "example_ja": "双子ならではの息の合った掛け合いで、二人の漫才は会場を何度も沸かせた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/135-%E3%81%AA%E3%82%89%E3%81%A7%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G13",
+      "form": "〜を余儀なくされる",
+      "level": "N1",
+      "zh": "被迫…、不得不…",
+      "example_ja": "路面が凍って車が上がれなくなるため、峠の天文台は毎年十二月から閉館を余儀なくされる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/039-%E3%82%92%E4%BD%99%E5%84%80%E3%81%AA%E3%81%8F%E3%81%95%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G14",
+      "form": "〜ともなると／〜ともなれば",
+      "level": "N1",
+      "zh": "一旦到了…（程度、立場）就…",
+      "example_ja": "社長ともなると、休日も電話が鳴りやまない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/052-%E3%81%A8%E3%82%82%E3%81%AA%E3%82%8B%E3%81%A8-%E3%81%A8%E3%82%82%E3%81%AA%E3%82%8C%E3%81%B0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G15",
+      "form": "〜ときたら",
+      "level": "N1",
+      "zh": "說到…（多帶不滿、無奈或驚訝）",
+      "example_ja": "祖母が飼っているオウムときたら、電話の着信音をそっくりまねるので、家族が何度もだまされる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/116-%E3%81%A8%E3%81%8D%E3%81%9F%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G16",
+      "form": "〜といったらない",
+      "level": "N1",
+      "zh": "…得不得了、…到了極點（口語常說成〜ったらない）",
+      "example_ja": "発掘現場で、千年前の土器のかけらを自分の手で掘り当てる瞬間の興奮といったらない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/169-%E3%81%A8%E3%81%84%E3%81%A3%E3%81%9F%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G17",
+      "form": "〜そばから",
+      "level": "N1",
+      "zh": "剛…就又…（反覆發生、前功盡棄，多帶無奈）",
+      "example_ja": "ろくろの上で器の縁を整えるそばから、指に力が入りすぎてまたゆがんでしまう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/004-%E3%81%9D%E3%81%B0%E3%81%8B%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G18",
+      "form": "〜なり",
+      "level": "N1",
+      "zh": "一…就立刻（接出乎意料的動作）",
+      "example_ja": "登山客は山小屋の扉をくぐるなり、ストーブの前に座り込んで動かなくなった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/001-%E3%81%AA%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G19",
+      "form": "〜んばかりに",
+      "level": "N1",
+      "zh": "幾乎要…、簡直像要…",
+      "example_ja": "圧力鍋のおもりが、今にも吹き飛ばんばかりに激しく揺れて蒸気を噴き上げた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/219-%E3%82%93%E3%81%B0%E3%81%8B%E3%82%8A%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G20",
+      "form": "〜ずじまい",
+      "level": "N1",
+      "zh": "終究沒能…、到最後都沒…",
+      "example_ja": "忙しくて、あの映画は見ずじまいだった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G21",
+      "form": "〜ものを",
+      "level": "N1",
+      "zh": "明明…就好了，卻…（遺憾、埋怨）",
+      "example_ja": "網戸を一枚閉めておけば猫が逃げ出すこともなかったものを、弟はまた開けたまま遊びに行った。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/092-%E3%82%82%E3%81%AE%E3%82%92.md",
+      "skeleton": true
+    },
+    {
+      "code": "G22",
+      "form": "〜が最後",
+      "level": "N1",
+      "zh": "一旦…就（無法挽回、停不下來）",
+      "example_ja": "祖母の家の台所に一歩でも入ったが最後、両手いっぱいの手料理を持たされて帰ることになる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/008-%E3%81%8C%E6%9C%80%E5%BE%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G23",
+      "form": "〜といえども",
+      "level": "N1",
+      "zh": "即使是…也（前項本應是例外，卻也不例外；書面語）",
+      "example_ja": "南極の観測隊員といえども、真冬の吹雪の夜に一人で基地の外へ出るのは命取りになる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/082-%E3%81%A8%E3%81%84%E3%81%88%E3%81%A9%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G24",
+      "form": "〜てやまない",
+      "level": "N1",
+      "zh": "衷心…、始終…（強烈而持續的情感）",
+      "example_ja": "幼いころ図鑑で見て以来、私は深海に暮らす生き物たちに憧れてやまない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/174-%E3%81%A6%E3%82%84%E3%81%BE%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G25",
+      "form": "〜限りだ",
+      "level": "N1",
+      "zh": "…之至、非常…（說話者自身的感受）",
+      "example_ja": "近所の小学生たちが毎朝交代で商店街の花壇に水をやっている姿は、微笑ましい限りだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/168-%E9%99%90%E3%82%8A%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G26",
+      "form": "〜をおいて",
+      "level": "N1",
+      "zh": "除了…之外沒有（高度評價）",
+      "example_ja": "毎年の流星群観察会の会場にふさわしいのは、街の明かりが一切届かない北の高原をおいてほかにない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/134-%E3%82%92%E3%81%8A%E3%81%84%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G27",
+      "form": "〜べからず",
+      "level": "N1",
+      "zh": "不可、禁止（文言、告示、訓誡）",
+      "example_ja": "登山道の分岐に立つ古い木札には「日暮れ後にこの先へ進むべからず」とある。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/214-%E3%81%B9%E3%81%8B%E3%82%89%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G28",
+      "form": "〜が早いか",
+      "level": "N1",
+      "zh": "一…就立刻",
+      "example_ja": "店が開くが早いか、客が一斉に駆け込んだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/003-%E3%81%8C%E6%97%A9%E3%81%84%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G29",
+      "form": "〜や否や",
+      "level": "N1",
+      "zh": "一…就立刻…（書面語，前後兩件事幾乎同時發生）",
+      "example_ja": "漁船が岸壁に横付けされるや否や、待ち構えていた野良猫たちが一斉に駆け寄ってきた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/002-%E3%82%84%E5%90%A6%E3%82%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G30",
+      "form": "〜た瞬間に",
+      "level": "N1",
+      "zh": "就在…的那一瞬間（強調時間極短，常接意外變化）",
+      "example_ja": "会議室に入った瞬間に、いつもと空気が違うことに気づいた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/005-%E3%81%9F%E7%9E%AC%E9%96%93%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G31",
+      "form": "〜た拍子に",
+      "level": "N1",
+      "zh": "在…的一剎那、因…的勢頭（後接意外、非意志的結果）",
+      "example_ja": "急に立ち上がった拍子に、机の上のコーヒーをこぼしてしまった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/006-%E3%81%9F%E6%8B%8D%E5%AD%90%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G32",
+      "form": "〜とみるや",
+      "level": "N1",
+      "zh": "一看到…就立刻（據判斷迅速採取行動，書面語）",
+      "example_ja": "相手チームの守りが崩れたとみるや、監督はすぐに攻撃の指示を出した。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/007-%E3%81%A8%E3%81%BF%E3%82%8B%E3%82%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G33",
+      "form": "〜と思いきや",
+      "level": "N1",
+      "zh": "原以為…沒想到卻…（結果出乎意料）",
+      "example_ja": "企画書がようやく通ったと思いきや、部長から大幅な修正を求められた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/009-%E3%81%A8%E6%80%9D%E3%81%84%E3%81%8D%E3%82%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G34",
+      "form": "〜てからというもの",
+      "level": "N1",
+      "zh": "自從…之後就一直…（狀態明顯改變並持續至今）",
+      "example_ja": "猫を飼い始めてからというもの、休日はほとんど家で過ごすようになった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/010-%E3%81%A6%E3%81%8B%E3%82%89%E3%81%A8%E3%81%84%E3%81%86%E3%82%82%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G35",
+      "form": "〜を境に",
+      "level": "N1",
+      "zh": "以…為分界（前後情況明顯轉變）",
+      "example_ja": "あの大会での敗戦を境に、彼は練習への取り組み方をがらりと変えた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/011-%E3%82%92%E5%A2%83%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G36",
+      "form": "〜を控えて",
+      "level": "N1",
+      "zh": "…即將到來、面臨…（時間或空間上迫近）",
+      "example_ja": "期末試験を控えて、図書館は夜遅くまで勉強する学生でいっぱいだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/012-%E3%82%92%E6%8E%A7%E3%81%88%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G37",
+      "form": "〜というもの",
+      "level": "N1",
+      "zh": "（接表期間的詞）這…以來一直…（強調期間漫長）",
+      "example_ja": "この三か月というもの、新しいアプリの開発に追われて休む暇もなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/013-%E3%81%A8%E3%81%84%E3%81%86%E3%82%82%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G38",
+      "form": "〜にあって",
+      "level": "N1",
+      "zh": "身處…（特殊狀況或立場）之中（書面語）",
+      "example_ja": "人手不足の職場にあって、彼女は常に周囲への気配りを忘れない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/014-%E3%81%AB%E3%81%82%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G39",
+      "form": "〜折に",
+      "level": "N1",
+      "zh": "…的時候、…之際（較鄭重的說法，多指好時機）",
+      "example_ja": "先日帰省した折に、中学時代の担任の先生と偶然再会した。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/015-%E6%8A%98%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G40",
+      "form": "〜を経て",
+      "level": "N1",
+      "zh": "經過…（某過程、階段或地點）之後",
+      "example_ja": "三度の面接を経て、ようやく希望していた会社から内定をもらった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/016-%E3%82%92%E7%B5%8C%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G41",
+      "form": "〜に至るまで",
+      "level": "N1",
+      "zh": "甚至到…為止（範圍擴及細節或極端，常與から呼應）",
+      "example_ja": "制服の色からカバンの形に至るまで、生徒の意見を取り入れて決めた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/017-%E3%81%AB%E8%87%B3%E3%82%8B%E3%81%BE%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G42",
+      "form": "〜を機に",
+      "level": "N1",
+      "zh": "以…為契機（藉此開始新的行動或改變）",
+      "example_ja": "昇進を機に、毎朝三十分早く出社して英語の勉強を始めた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/018-%E3%82%92%E6%A9%9F%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G43",
+      "form": "〜を皮切りに",
+      "level": "N1",
+      "zh": "以…為開端（接著同類事物相繼展開）",
+      "example_ja": "部長のスピーチを皮切りに、社員が次々と新年の抱負を語った。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/019-%E3%82%92%E7%9A%AE%E5%88%87%E3%82%8A%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G44",
+      "form": "〜に先駆けて",
+      "level": "N1",
+      "zh": "搶先於…、比…先一步（率先行動）",
+      "example_ja": "新しい図書館では、一般公開に先駆けて地域の小学生向けの見学会が開かれた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/020-%E3%81%AB%E5%85%88%E9%A7%86%E3%81%91%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G45",
+      "form": "〜を限りに",
+      "level": "N1",
+      "zh": "以…為最後（此後不再…，常接時間詞）",
+      "example_ja": "長年続いた駅前の喫茶店が、今月末を限りに閉店することになった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/021-%E3%82%92%E9%99%90%E3%82%8A%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G46",
+      "form": "〜かたわら",
+      "level": "N1",
+      "zh": "一邊做…（本業）一邊…（長期兼顧兩件事，書面語）",
+      "example_ja": "彼は漁師として船に乗るかたわら、港に流れ着いたガラス片で装身具を作って売っている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/022-%E3%81%8B%E3%81%9F%E3%82%8F%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G47",
+      "form": "〜かたがた",
+      "level": "N1",
+      "zh": "順便兼…（以前項為名目兼做後項，多用於拜訪）",
+      "example_ja": "先日のお礼かたがた、来週先生のお宅に伺うつもりです。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/023-%E3%81%8B%E3%81%9F%E3%81%8C%E3%81%9F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G48",
+      "form": "〜がてら",
+      "level": "N1",
+      "zh": "…時順便…（接動作名詞或ます形，較口語）",
+      "example_ja": "コンビニに行きがてら、ポストに手紙を出してきた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/024-%E3%81%8C%E3%81%A6%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G49",
+      "form": "〜を兼ねて",
+      "level": "N1",
+      "zh": "兼作…、同時兼有…的目的",
+      "example_ja": "新しく買った望遠鏡の試運転を兼ねて、今夜は近くの河原で月を眺めるつもりだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/025-%E3%82%92%E5%85%BC%E3%81%AD%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G50",
+      "form": "〜つ〜つ",
+      "level": "N1",
+      "zh": "時而…時而…（接ます形，前後動作相反或相對）",
+      "example_ja": "じゃれ合う二匹の子犬が、追いつ追われつしながら庭の芝生を何周も駆け回った。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/026-%E3%81%A4%E2%97%8B%E2%97%8B%E3%81%A4.md",
+      "skeleton": true
+    },
+    {
+      "code": "G51",
+      "form": "〜と相まって",
+      "level": "N1",
+      "zh": "與…相結合（相互作用而產生更顯著的效果）",
+      "example_ja": "丁寧な接客が料理のおいしさと相まって、その店はすぐに評判になった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/027-%E3%81%A8%E7%9B%B8%E3%81%BE%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G52",
+      "form": "〜ままに",
+      "level": "N1",
+      "zh": "任憑…、順著…（聽任他人或自己的心意而行）",
+      "example_ja": "先輩に誘われるままに、気がつけば演劇部に入部していた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/028-%E3%81%BE%E3%81%BE%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G53",
+      "form": "〜ところを",
+      "level": "N1",
+      "zh": "①在您…之際（打擾對方的致歉、致謝套語）②正當…時（被撞見、被救等）",
+      "example_ja": "稲刈りでお取り込み中のところを、道案内までしていただき本当に助かりました。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/029-%E3%81%A8%E3%81%93%E3%82%8D%E3%82%92.md",
+      "skeleton": true
+    },
+    {
+      "code": "G54",
+      "form": "〜以前",
+      "level": "N1",
+      "zh": "在…之前的層次（連…都談不上，常接の問題）",
+      "example_ja": "締め切りを守らないのは、文章の上手下手以前の問題だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/030-%E4%BB%A5%E5%89%8D.md",
+      "skeleton": true
+    },
+    {
+      "code": "G55",
+      "form": "〜ときている",
+      "level": "N1",
+      "zh": "偏偏又是…（列舉特殊條件，導出當然結果或評價）",
+      "example_ja": "この店は安いうえに、味も抜群ときているから、昼時はいつも行列ができる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/032-%E3%81%A8%E3%81%8D%E3%81%A6%E3%81%84%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G56",
+      "form": "〜ところから",
+      "level": "N1",
+      "zh": "從…這一點（推斷、得名或引起）",
+      "example_ja": "夏になると軒先に風鈴を吊るす家が多いところから、地元の人はこの坂を「風鈴坂」と呼ぶ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/033-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%8B%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G57",
+      "form": "〜こととて",
+      "level": "N1",
+      "zh": "因為是…（所以請見諒；古風鄭重，多用於致歉）",
+      "example_ja": "職人が一枚ずつ手で刷っていることとて、お届けまでに二か月ほどお時間を頂戴しております。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/034-%E3%81%93%E3%81%A8%E3%81%A8%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G58",
+      "form": "〜ゆえに",
+      "level": "N1",
+      "zh": "因為…、由於…（書面語；也可作接續詞表「因此」）",
+      "example_ja": "若さゆえに、あの頃の私は周りの忠告にまったく耳を貸さなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/035-%E3%82%86%E3%81%88%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G59",
+      "form": "〜ばこそ",
+      "level": "N1",
+      "zh": "正因為…才…（強調唯一理由，多為正面動機）",
+      "example_ja": "チーム全員を信頼していればこそ、キャプテンは細かい指示を出さないのだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/036-%E3%81%B0%E3%81%93%E3%81%9D.md",
+      "skeleton": true
+    },
+    {
+      "code": "G60",
+      "form": "〜にかこつけて",
+      "level": "N1",
+      "zh": "以…為藉口、假借…之名（去做別的事）",
+      "example_ja": "弟は受験勉強にかこつけて、家の手伝いを一切しようとしない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/037-%E3%81%AB%E3%81%8B%E3%81%93%E3%81%A4%E3%81%91%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G61",
+      "form": "〜にかまけて",
+      "level": "N1",
+      "zh": "藉口…而疏忽該做的事（帶反省或責備語氣）",
+      "example_ja": "部活の忙しさにかまけて、家族との会話がすっかり減ってしまった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/038-%E3%81%AB%E3%81%8B%E3%81%BE%E3%81%91%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G62",
+      "form": "〜羽目になる",
+      "level": "N1",
+      "zh": "落得…的下場（因某原因陷入不願面對的處境）",
+      "example_ja": "財布を家に忘れたせいで、同僚全員の前で昼食代を借りる羽目になった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/040-%E7%BE%BD%E7%9B%AE%E3%81%AB%E3%81%AA%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G63",
+      "form": "〜始末だ",
+      "level": "N1",
+      "zh": "竟落到…的地步（一連串壞事的結果，帶責備、無奈）",
+      "example_ja": "弟は遅刻を繰り返したあげく、ついには試験の日まで寝過ごす始末だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/041-%E5%A7%8B%E6%9C%AB%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G64",
+      "form": "〜ではすまない",
+      "level": "N1",
+      "zh": "光…解決不了（後果或責任更嚴重）",
+      "example_ja": "会社の機密情報を外部に漏らしたとなれば、謝罪だけではすまないだろう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/042-%E3%81%A7%E3%81%AF%E3%81%99%E3%81%BE%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G65",
+      "form": "〜ないではすまない／〜ずにはすまない",
+      "level": "N1",
+      "zh": "勢必得…、不…就交代不過去（依常理或情勢無法避免）",
+      "example_ja": "積立金を計算し間違えて多く集めてしまった以上、町内会の会員全員に差額を返さずにはすまない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/043-%E3%81%AA%E3%81%84%E3%81%A7%E3%81%AF%E3%81%99%E3%81%BE%E3%81%AA%E3%81%84-%E3%81%9A%E3%81%AB%E3%81%AF%E3%81%99%E3%81%BE%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G66",
+      "form": "〜てしかるべきだ",
+      "level": "N1",
+      "zh": "理應…、…是理所當然的（依常理本該如此）",
+      "example_ja": "夜勤明けの住民も多い地域なのだから、図書館は朝の開館時間を早めることを検討してしかるべきだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/045-%E3%81%A6%E3%81%97%E3%81%8B%E3%82%8B%E3%81%B9%E3%81%8D%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G67",
+      "form": "〜ばそれまでだ",
+      "level": "N1",
+      "zh": "如果…就一切都完了（再多努力也白費）",
+      "example_ja": "どんなに準備を重ねても、本番で緊張して声が出なければそれまでだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/046-%E3%81%B0%E3%81%9D%E3%82%8C%E3%81%BE%E3%81%A7%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G68",
+      "form": "〜ことのないよう",
+      "level": "N1",
+      "zh": "以免…、為了不要…（書面提醒或要求）",
+      "example_ja": "ふ化したウミガメの子が街灯の明かりに迷うことのないよう、浜辺沿いの照明は夜間消されている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/047-%E3%81%93%E3%81%A8%E3%81%AE%E3%81%AA%E3%81%84%E3%82%88%E3%81%86.md",
+      "skeleton": true
+    },
+    {
+      "code": "G69",
+      "form": "〜に至る／〜に至った",
+      "level": "N1",
+      "zh": "終於到了…（經過一番過程而達到某結果或地步）",
+      "example_ja": "趣味で始めた家庭菜園の記録が評判を呼び、ついには一冊の本として出版されるに至った。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/048-%E3%81%AB%E8%87%B3%E3%82%8B%E3%83%BB%E3%81%AB%E8%87%B3%E3%81%A3%E3%81%9F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G70",
+      "form": "〜に至っても",
+      "level": "N1",
+      "zh": "即使到了…地步也（仍不…，帶批評）",
+      "example_ja": "水道管の水漏れで天井のしみが部屋の半分に広がるに至っても、大家は見積もりすら取らずに放っておいた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/049-%E3%81%AB%E8%87%B3%E3%81%A3%E3%81%A6%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G71",
+      "form": "〜を余儀なくさせる",
+      "level": "N1",
+      "zh": "迫使…不得不…（主語為外力或狀況，書面語）",
+      "example_ja": "毎年夏に大量発生するクラゲは、沿岸の漁師たちにしばしば長い休漁を余儀なくさせる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/050-%E3%82%92%E4%BD%99%E5%84%80%E3%81%AA%E3%81%8F%E3%81%95%E3%81%9B%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G72",
+      "form": "〜とあれば",
+      "level": "N1",
+      "zh": "如果是為了…的話（為此不惜付出）",
+      "example_ja": "かわいい後輩の頼みとあれば、週末の予定を変えてでも手伝うよ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/051-%E3%81%A8%E3%81%82%E3%82%8C%E3%81%B0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G73",
+      "form": "さもないと",
+      "level": "N1",
+      "zh": "否則…、要不然…（前接命令或建議，後接不良後果）",
+      "example_ja": "味噌を仕込んだ樽には重しをしっかりのせておきなさい。さもないと、表面にかびが生えてしまうよ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/053-%E3%81%95%E3%82%82%E3%81%AA%E3%81%84%E3%81%A8.md",
+      "skeleton": true
+    },
+    {
+      "code": "G74",
+      "form": "〜ほうがましだ",
+      "level": "N1",
+      "zh": "與其…還不如…（兩者都不理想，選較不壞的）",
+      "example_ja": "度数の合わない眼鏡で頭痛をこらえ続けるより、裸眼で多少ぼやけた景色を眺めて過ごすほうがましだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/054-%E3%81%BB%E3%81%86%E3%81%8C%E3%81%BE%E3%81%97%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G75",
+      "form": "〜いかんによらず",
+      "level": "N1",
+      "zh": "不論…如何都…（書面語，常以Nのいかんによらず出現）",
+      "example_ja": "貸出機材を破損または紛失した場合は、故意・過失のいかんによらず、修理や買い替えに要した費用を全額請求する。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/056-%E3%81%84%E3%81%8B%E3%82%93%E3%81%AB%E3%82%88%E3%82%89%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G76",
+      "form": "〜によらず",
+      "level": "N1",
+      "zh": "不論…、不管…（不受該條件左右；慣用「見かけによらず」＝人不可貌相）",
+      "example_ja": "当社では、年齢や学歴によらず、実力のある社員を積極的に管理職に登用している。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/057-%E3%81%AB%E3%82%88%E3%82%89%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G77",
+      "form": "〜ようによっては",
+      "level": "N1",
+      "zh": "端看怎麼…，也可能…（接動詞ます形）",
+      "example_ja": "半端に余った毛糸でも、組み合わせようによっては温かいひざ掛けが編める。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/058-%E3%82%88%E3%81%86%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G78",
+      "form": "場合によっては",
+      "level": "N1",
+      "zh": "視情況而定、有時可能…（後接可能採取的處置）",
+      "example_ja": "体調が戻らなければ、場合によっては来週の出張を別の人に代わってもらうことになる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/059-%E5%A0%B4%E5%90%88%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G79",
+      "form": "〜たら〜たで／〜なら〜で",
+      "level": "N1",
+      "zh": "真的…了也有…的困擾（重複同一詞）",
+      "example_ja": "休みがないとつらいが、長い休みがもらえたらもらえたで、何をすればいいか迷ってしまう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/060-%E3%81%9F%E3%82%89%E2%97%8B%E2%97%8B%E3%81%9F%E3%81%A7%E3%83%BB%E3%81%AA%E3%82%89%E2%97%8B%E2%97%8B%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G80",
+      "form": "〜にかかっている",
+      "level": "N1",
+      "zh": "取決於…、全看…（成敗關鍵所在）",
+      "example_ja": "路地裏に迷い込んだ子猫が寒波の夜を越せるかどうかは、通りすがりの誰かの小さな親切にかかっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/061-%E3%81%AB%E3%81%8B%E3%81%8B%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G81",
+      "form": "〜あっての",
+      "level": "N1",
+      "zh": "有了…才有的…（強調前者不可或缺，N1あってのN2）",
+      "example_ja": "澄んだ川の水あっての酒造りだから、蔵元たちは上流の森の手入れを欠かさない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/062-%E3%81%82%E3%81%A3%E3%81%A6%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G82",
+      "form": "〜なしに",
+      "level": "N1",
+      "zh": "沒有…就…、未經…便…（接名詞，書面語）",
+      "example_ja": "隣の家の犬は、何の遠慮もなしにうちの庭へ入ってきては、花壇を掘り返していく。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/064-%E3%81%AA%E3%81%97%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G83",
+      "form": "〜ことなしに",
+      "level": "N1",
+      "zh": "不…就（無法）…（接動詞辭書形，書面語）",
+      "example_ja": "古い時計を分解して一つ一つの部品に触れることなしに、その仕組みを本当に理解するのは難しい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/065-%E3%81%93%E3%81%A8%E3%81%AA%E3%81%97%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G84",
+      "form": "〜もしないで",
+      "level": "N1",
+      "zh": "連…都不…就…（帶責備或意外，接動詞ます形）",
+      "example_ja": "弟は説明書を読みもしないで、買ったばかりのゲーム機をいじり始めた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/066-%E3%82%82%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G85",
+      "form": "〜ともなく",
+      "level": "N1",
+      "zh": "不經意地…、無意間…（常重複同一動詞）",
+      "example_ja": "窓の外を眺めるともなく眺めていると、校庭から野球部のかけ声が聞こえてきた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/067-%E3%81%A8%E3%82%82%E3%81%AA%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G86",
+      "form": "〜ようにも〜ない",
+      "level": "N1",
+      "zh": "想…也沒辦法…（意向形＋にも＋同一動詞可能否定）",
+      "example_ja": "財布を家に忘れてきたので、昼ご飯を買おうにも買えない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/068-%E3%82%88%E3%81%86%E3%81%AB%E3%82%82%E2%97%8B%E2%97%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G87",
+      "form": "とても〜ない",
+      "level": "N1",
+      "zh": "怎麼也不可能…、實在無法…（後接否定）",
+      "example_ja": "こんなに難しい報告書は、今夜中にはとても書き上げられない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/069-%E3%81%A8%E3%81%A6%E3%82%82%E2%97%8B%E2%97%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G88",
+      "form": "どうにも〜ない",
+      "level": "N1",
+      "zh": "無論如何都無法…（束手無策，後接否定）",
+      "example_ja": "最終バスを逃したうえに携帯の電池も切れて、どうにも家に帰れない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/070-%E3%81%A9%E3%81%86%E3%81%AB%E3%82%82%E2%97%8B%E2%97%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G89",
+      "form": "〜やしない",
+      "level": "N1",
+      "zh": "根本不…、才不會…（強調否定，口語，接ます形）",
+      "example_ja": "そんなに早口で説明されても、誰も覚えられやしないよ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/071-%E3%82%84%E3%81%97%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G90",
+      "form": "〜でも何でもない",
+      "level": "N1",
+      "zh": "根本不是…、一點也不…（強烈否定）",
+      "example_ja": "彼とは同じクラスというだけで、友達でも何でもない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/072-%E3%81%A7%E3%82%82%E4%BD%95%E3%81%A7%E3%82%82%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G91",
+      "form": "〜そうにもない",
+      "level": "N1",
+      "zh": "看來不太可能…、似乎不會…（接動詞ます形）",
+      "example_ja": "この雨はしばらくやみそうにもないから、今日の練習は中止にしよう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/073-%E3%81%9D%E3%81%86%E3%81%AB%E3%82%82%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G92",
+      "form": "〜てもどうにもならない",
+      "level": "N1",
+      "zh": "就算…也無濟於事（事態已無法改變）",
+      "example_ja": "島行きの連絡船が汽笛を残して水平線の彼方へ消えた以上、桟橋で大きく手を振ってもどうにもならない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/074-%E3%81%A6%E3%82%82%E3%81%A9%E3%81%86%E3%81%AB%E3%82%82%E3%81%AA%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G93",
+      "form": "〜ても始まらない",
+      "level": "N1",
+      "zh": "…也沒用、光…也解決不了（勸人別只抱怨或後悔）",
+      "example_ja": "電車が止まったことに腹を立てても始まらないので、会社に遅れると連絡を入れた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/075-%E3%81%A6%E3%82%82%E5%A7%8B%E3%81%BE%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G94",
+      "form": "〜ようが／〜ようと",
+      "level": "N1",
+      "zh": "無論…都…、不管…也（後項不受影響）",
+      "example_ja": "服が泥だらけになろうが、弟は雨上がりの水たまりを見つけると決まって真ん中へ飛び込んでいく。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/076-%E3%82%88%E3%81%86%E3%81%8C-%E3%82%88%E3%81%86%E3%81%A8.md",
+      "skeleton": true
+    },
+    {
+      "code": "G95",
+      "form": "〜ようが〜まいが／〜ようと〜まいと",
+      "level": "N1",
+      "zh": "不管…還是不…、…也好不…也好（前後同一動詞）",
+      "example_ja": "花が咲こうが咲くまいが、祖父は毎朝同じ時刻に庭の鉢へ水をやっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/077-%E3%82%88%E3%81%86%E3%81%8C%E2%97%8B%E2%97%8B%E3%81%BE%E3%81%84%E3%81%8C-%E3%82%88%E3%81%86%E3%81%A8%E2%97%8B%E2%97%8B%E3%81%BE%E3%81%84%E3%81%A8.md",
+      "skeleton": true
+    },
+    {
+      "code": "G96",
+      "form": "〜であれ／〜であろうと",
+      "level": "N1",
+      "zh": "無論是…、即使是…也（書面語）",
+      "example_ja": "どんなに古びた道具であろうと、職人にとっては長年手になじんだかけがえのない相棒なのだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/078-%E3%81%A7%E3%81%82%E3%82%8C-%E3%81%A7%E3%81%82%E3%82%8D%E3%81%86%E3%81%A8.md",
+      "skeleton": true
+    },
+    {
+      "code": "G97",
+      "form": "〜であれ〜であれ",
+      "level": "N1",
+      "zh": "無論是…還是…，都…（並舉兩者）",
+      "example_ja": "油絵であれ水彩画であれ、この美術室の筆は使い終わったら必ず洗って干しておくこと。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/079-%E3%81%A7%E3%81%82%E3%82%8C%E2%97%8B%E2%97%8B%E3%81%A7%E3%81%82%E3%82%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G98",
+      "form": "いかなる",
+      "level": "N1",
+      "zh": "①任何…、無論怎樣的…（常與「〜ても」「〜であれ」呼應）②什麼樣的…（疑問用法，如「いかなる方法で解決するのか」）；書面語，後接名詞",
+      "example_ja": "いかなる事情があっても、試験中の私語は一切認められない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/080-%E3%81%84%E3%81%8B%E3%81%AA%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G99",
+      "form": "いかに",
+      "level": "N1",
+      "zh": "多麼…、如何…（いかに〜か，依後文表程度或方式；いかにして〜か、いかに〜べきか 表方式）；無論怎麼…（いかに〜ても）（書面語）",
+      "example_ja": "実際に働いてみて、親がいかに苦労して私を育ててくれたかがよくわかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/081-%E3%81%84%E3%81%8B%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G100",
+      "form": "〜とて",
+      "level": "N1",
+      "zh": "就連…也（接名詞，常說私とて）；即使…也（接た形）（書面語）",
+      "example_ja": "ベテランの教師とて、初めて担当する科目の授業では緊張するものだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/083-%E3%81%A8%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G101",
+      "form": "〜たところで",
+      "level": "N1",
+      "zh": "即使…也沒用（後接否定或消極判斷）",
+      "example_ja": "寿命の近い冷蔵庫では、扉のゴムパッキンを新品に替えたところで、庫内の冷え具合はさほど改善しない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/084-%E3%81%9F%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G102",
+      "form": "〜としたって／〜としたところで",
+      "level": "N1",
+      "zh": "就算假設…也（後接否定或消極結果）",
+      "example_ja": "全員が賛成したとしたって、予算がなければこの計画は実行できない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/085-%E3%81%A8%E3%81%97%E3%81%9F%E3%81%A3%E3%81%A6-%E3%81%A8%E3%81%97%E3%81%9F%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G103",
+      "form": "〜にしたって",
+      "level": "N1",
+      "zh": "就連…也、即使是…也（口語，同「にしても」）",
+      "example_ja": "あの気難しい猫にしたって、雷の夜だけは自分から布団にもぐり込んでくるんだよ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/086-%E3%81%AB%E3%81%97%E3%81%9F%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G104",
+      "form": "〜ないまでも",
+      "level": "N1",
+      "zh": "即使不到…，至少也…（後接較低的期望）",
+      "example_ja": "満開とはいかないまでも、週末には公園の桜も三分咲きくらいにはなっているだろう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/087-%E3%81%AA%E3%81%84%E3%81%BE%E3%81%A7%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G105",
+      "form": "〜ずとも",
+      "level": "N1",
+      "zh": "即使不…也（可以）…（書面語，同「なくても」）",
+      "example_ja": "細かく説明せずとも、彼ならこちらの意図をすぐに理解してくれるはずだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/088-%E3%81%9A%E3%81%A8%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G106",
+      "form": "〜とはいえ",
+      "level": "N1",
+      "zh": "雖說…但是…（承認前項，後接相反事實）",
+      "example_ja": "仕事に慣れてきたとはいえ、まだ一人で取引先に行くのは不安だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/089-%E3%81%A8%E3%81%AF%E3%81%84%E3%81%88.md",
+      "skeleton": true
+    },
+    {
+      "code": "G107",
+      "form": "〜とはいうものの",
+      "level": "N1",
+      "zh": "雖說…可是…（實際與預期不符，較書面）",
+      "example_ja": "毎朝走ると決めたとはいうものの、寒い日はなかなか布団から出られない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/090-%E3%81%A8%E3%81%AF%E3%81%84%E3%81%86%E3%82%82%E3%81%AE%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G108",
+      "form": "〜かいもなく",
+      "level": "N1",
+      "zh": "…卻白費、儘管…卻沒有成效（前接努力）",
+      "example_ja": "肥料を何度も工夫したかいもなく、ベランダのトマトは結局一つも赤く色づかなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/091-%E3%81%8B%E3%81%84%E3%82%82%E3%81%AA%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G109",
+      "form": "〜をよそに",
+      "level": "N1",
+      "zh": "不顧…、無視…（他人的擔心、反對或周遭狀況）",
+      "example_ja": "飼い主の慌てた呼び声をよそに、子犬は公園の噴水へまっすぐ駆けていった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/093-%E3%82%92%E3%82%88%E3%81%9D%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G110",
+      "form": "〜をものともせず",
+      "level": "N1",
+      "zh": "不畏…、不把…當回事（勇敢克服困難）",
+      "example_ja": "選手たちは強い向かい風をものともせず、ゴールまで全力で走り抜いた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/094-%E3%82%92%E3%82%82%E3%81%AE%E3%81%A8%E3%82%82%E3%81%9B%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G111",
+      "form": "〜も顧みず／〜を顧みず",
+      "level": "N1",
+      "zh": "不顧…（危險、自身處境或他人），毅然去做",
+      "example_ja": "彼は自分の体調も顧みず、夜遅くまで後輩の指導を続けた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/095-%E3%82%82%E9%A1%A7%E3%81%BF%E3%81%9A-%E3%82%92%E9%A1%A7%E3%81%BF%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G112",
+      "form": "〜にひきかえ",
+      "level": "N1",
+      "zh": "與…相反、和…相比（對比兩者，多含評價）",
+      "example_ja": "几帳面な姉にひきかえ、妹の机の上はいつも散らかっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/096-%E3%81%AB%E3%81%B2%E3%81%8D%E3%81%8B%E3%81%88.md",
+      "skeleton": true
+    },
+    {
+      "code": "G113",
+      "form": "〜こそあれ",
+      "level": "N1",
+      "zh": "雖然有…（差異等），但…（Nこそあれ，書面語）",
+      "example_ja": "入れる具材に家ごとの差こそあれ、この地方の雑煮は白味噌仕立てと相場が決まっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/097-%E3%81%93%E3%81%9D%E3%81%82%E3%82%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G114",
+      "form": "〜こそすれ〜ない",
+      "level": "N1",
+      "zh": "只會…，絕不會…（肯定前項、否定後項）",
+      "example_ja": "君の努力は評価されこそすれ、責められることはないはずだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/098-%E3%81%93%E3%81%9D%E3%81%99%E3%82%8C%E2%97%8B%E2%97%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G115",
+      "form": "〜たはいいが",
+      "level": "N1",
+      "zh": "…是好，但後來卻…（後接隨之出現的麻煩）",
+      "example_ja": "三十年ぶりに同窓会の幹事を引き受けたはいいが、名簿の住所が古くてほとんど連絡がつかない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/099-%E3%81%9F%E3%81%AF%E3%81%84%E3%81%84%E3%81%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G116",
+      "form": "〜といい〜といい",
+      "level": "N1",
+      "zh": "無論是…還是…都…（舉例評價整體印象）",
+      "example_ja": "新しく越してきた隣人は、ごみの出し方といい挨拶の丁寧さといい、町内ですっかり評判になっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/100-%E3%81%A8%E3%81%84%E3%81%84%E2%97%8B%E2%97%8B%E3%81%A8%E3%81%84%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G117",
+      "form": "〜だの〜だの",
+      "level": "N1",
+      "zh": "…啦…啦（列舉，多帶不滿或負面語氣）",
+      "example_ja": "父は、テレビの字幕が速すぎるだの音楽がうるさいだのと、ドラマを見ながら文句が絶えない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/101-%E3%81%A0%E3%81%AE%E2%97%8B%E2%97%8B%E3%81%A0%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G118",
+      "form": "〜なり〜なり",
+      "level": "N1",
+      "zh": "或是…或是…（舉例供選擇，多用於建議）",
+      "example_ja": "わからないことがあれば、先輩に聞くなり資料を調べるなりして、自分で解決してみなさい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/102-%E3%81%AA%E3%82%8A%E2%97%8B%E2%97%8B%E3%81%AA%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G119",
+      "form": "〜なりとも",
+      "level": "N1",
+      "zh": "哪怕一點…也好、至少…（書面語，接少量）",
+      "example_ja": "この小さな楽団の演奏が、入院中の子どもたちの気持ちを一時なりとも明るくできればと願っている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/103-%E3%81%AA%E3%82%8A%E3%81%A8%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G120",
+      "form": "もしくは",
+      "level": "N1",
+      "zh": "或者、或是（書面語，二選一）",
+      "example_ja": "参加を希望する方は、メールもしくは電話で担当者までご連絡ください。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/104-%E3%82%82%E3%81%97%E3%81%8F%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G121",
+      "form": "〜かれ〜かれ",
+      "level": "N1",
+      "zh": "無論…或…（固定搭配，如「遅かれ早かれ」）",
+      "example_ja": "遅かれ早かれ誰かがこのミスに気づくだろうから、先に上司に報告しておこう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/105-%E3%81%8B%E3%82%8C%E2%97%8B%E2%97%8B%E3%81%8B%E3%82%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G122",
+      "form": "〜か否か",
+      "level": "N1",
+      "zh": "是否…（書面語，同「かどうか」）",
+      "example_ja": "この古い井戸の水が飲み水として使えるか否かは、水質検査の結果が出るまで判断できない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/106-%E3%81%8B%E5%90%A6%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G123",
+      "form": "〜のみか",
+      "level": "N1",
+      "zh": "不僅…而且…（書面語，後項常用「も」「まで」）",
+      "example_ja": "新しい図書館は蔵書が豊富なのみか、夜遅くまで開いているので学生に人気だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/107-%E3%81%AE%E3%81%BF%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G124",
+      "form": "〜にとどまらず",
+      "level": "N1",
+      "zh": "不僅限於…（影響、範圍擴及更廣）",
+      "example_ja": "叔母の刺しゅうの腕前は趣味の域にとどまらず、今では地元の工房から注文が舞い込むほどだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/108-%E3%81%AB%E3%81%A8%E3%81%A9%E3%81%BE%E3%82%89%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G125",
+      "form": "〜はおろか",
+      "level": "N1",
+      "zh": "別說…了，連…也（多接否定，帶驚訝或不滿）",
+      "example_ja": "入社したばかりの頃は、企画書はおろか、簡単なメールさえうまく書けなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/109-%E3%81%AF%E3%81%8A%E3%82%8D%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G126",
+      "form": "〜もさることながら",
+      "level": "N1",
+      "zh": "…固然不用說，…更是（肯定前項，強調後項）",
+      "example_ja": "この店のパンは、味もさることながら、焼きたての香りが何よりの魅力だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/110-%E3%82%82%E3%81%95%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AA%E3%81%8C%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G127",
+      "form": "〜といわず",
+      "level": "N1",
+      "zh": "不論…還是…都（AといわずBといわず，表到處全都）",
+      "example_ja": "雨上がりの森では、枝先といわず苔むした岩肌といわず、細かな水滴がきらきらと光っていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/111-%E3%81%A8%E3%81%84%E3%82%8F%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G128",
+      "form": "〜にもまして",
+      "level": "N1",
+      "zh": "比…更加（以前項為基準，程度更甚）",
+      "example_ja": "試験が近づき、弟は以前にもまして真剣に勉強するようになった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/112-%E3%81%AB%E3%82%82%E3%81%BE%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G129",
+      "form": "〜からある",
+      "level": "N1",
+      "zh": "足有…之多（接數量詞，強調數量之大，如重量、長度、件數）",
+      "example_ja": "彼は二十キロからある荷物を背負って、山道を登っていった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/113-%E3%81%8B%E3%82%89%E3%81%82%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G130",
+      "form": "〜わ〜わで",
+      "level": "N1",
+      "zh": "又…又…（接連發生麻煩事，帶抱怨）",
+      "example_ja": "旅行中は雨に降られるわ財布をなくすわで、散々な目にあった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/114-%E3%82%8F%E2%97%8B%E2%97%8B%E3%82%8F%E3%81%A7.md",
+      "skeleton": true
+    },
+    {
+      "code": "G131",
+      "form": "〜とは",
+      "level": "N1",
+      "zh": "所謂…（就是…，用於下定義或說明詞義）",
+      "example_ja": "部活でいう「朝練」とは、授業が始まる前に行う練習のことだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/115-%E3%81%A8%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G132",
+      "form": "〜ってば",
+      "level": "N1",
+      "zh": "我都說了…嘛、…啦（口語，不耐煩地強調或催促）；接人名或稱謂時表「（某人）真是的」",
+      "example_ja": "もう、分かったってば。宿題は夕飯の前にちゃんと終わらせるから。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/117-%E3%81%A3%E3%81%A6%E3%81%B0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G133",
+      "form": "〜に至っては",
+      "level": "N1",
+      "zh": "至於…（舉出最極端的例子，多為負面）",
+      "example_ja": "部員の半数が遅刻し、部長に至っては練習が終わるまで姿を見せなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/118-%E3%81%AB%E8%87%B3%E3%81%A3%E3%81%A6%E3%81%AF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G134",
+      "form": "〜に言わせれば",
+      "level": "N1",
+      "zh": "依…的看法、讓…來說的話（強調某人的主張）",
+      "example_ja": "山小屋を三十年守ってきた管理人に言わせれば、晴れた日の午後ほど天気の急変に用心すべきなのだそうだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/119-%E3%81%AB%E8%A8%80%E3%82%8F%E3%81%9B%E3%82%8C%E3%81%B0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G135",
+      "form": "〜ならいざしらず",
+      "level": "N1",
+      "zh": "若是…還情有可原，但…（前項例外，後項不行）",
+      "example_ja": "入学したばかりの一年生ならいざしらず、三年生にもなって校舎で迷うなんて信じられない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/120-%E3%81%AA%E3%82%89%E3%81%84%E3%81%96%E3%81%97%E3%82%89%E3%81%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G136",
+      "form": "〜というか",
+      "level": "N1",
+      "zh": "或者說…、該說是…（口語，換個更貼切的說法）",
+      "example_ja": "新しい上司は厳しいというか、仕事に対して誰よりも誠実な人だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/121-%E3%81%A8%E3%81%84%E3%81%86%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G137",
+      "form": "〜というわけだ",
+      "level": "N1",
+      "zh": "也就是說…、難怪…（由前述事實導出結論）",
+      "example_ja": "毎朝一時間早く家を出ているのか。それで最近遅刻しなくなったというわけだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/122-%E3%81%A8%E3%81%84%E3%81%86%E3%82%8F%E3%81%91%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G138",
+      "form": "〜というところだ／〜といったところだ",
+      "level": "N1",
+      "zh": "頂多…、大約…左右（表示程度不高）",
+      "example_ja": "庭の柿の木は今年も実りが控えめで、鳥についばまれた分を除けば二十個といったところだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/123-%E3%81%A8%E3%81%84%E3%81%86%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A0-%E3%81%A8%E3%81%84%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G139",
+      "form": "〜との",
+      "level": "N1",
+      "zh": "內容為…的（引用通知、傳聞以修飾名詞，書面語）",
+      "example_ja": "取引先から、会議の開始時間を三十分遅らせてほしいとの連絡があった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/124-%E3%81%A8%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G140",
+      "form": "〜ですら",
+      "level": "N1",
+      "zh": "就連…也（舉極端例子，多接否定）",
+      "example_ja": "この問題は難しすぎて、担当の先生ですらすぐには解けなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/125-%E3%81%A7%E3%81%99%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G141",
+      "form": "〜だに",
+      "level": "N1",
+      "zh": "連…也（不）；光是…就（文言，搭配固定）",
+      "example_ja": "自分の作品が全国大会で賞を取るなんて、想像だにしなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/126-%E3%81%A0%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G142",
+      "form": "〜という〜",
+      "level": "N1",
+      "zh": "所有的…、每一個…都（NというN，強調全部）",
+      "example_ja": "年末の大売り出しで、駅前の店という店が買い物客であふれていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/128-%E3%81%A8%E3%81%84%E3%81%86.md",
+      "skeleton": true
+    },
+    {
+      "code": "G143",
+      "form": "〜ほかに〜ない",
+      "level": "N1",
+      "zh": "除了…之外沒有…（強調別無他法或唯一）",
+      "example_ja": "部品が手に入らない以上、自分たちで作るほかに方法はない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/129-%E3%81%BB%E3%81%8B%E3%81%AB%E2%97%8B%E2%97%8B%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G144",
+      "form": "ただ〜のみだ",
+      "level": "N1",
+      "zh": "只有…而已、唯有…（書面語，表別無他法）",
+      "example_ja": "地図も磁石も失った以上、我々はただ星の位置を頼りに北を目指すのみだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/130-%E3%81%9F%E3%81%A0%E2%97%8B%E2%97%8B%E3%81%AE%E3%81%BF%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G145",
+      "form": "〜までだ",
+      "level": "N1",
+      "zh": "①只是…而已（接た形，限縮自己所做的事，如撇清別有用意、推卸責任或推辭道謝）②大不了就…、只要…就是了（接辭書形，別無他法時的退路；也用來表明「就這麼做，沒有二話」的決心，如「誰に反対されようと、最後までやり抜くまでだ」）",
+      "example_ja": "特に深い意味はない。気になったから聞いてみたまでだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/131-%E3%81%BE%E3%81%A7%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G146",
+      "form": "〜くらいのものだ",
+      "level": "N1",
+      "zh": "只有…才（這樣）、頂多…而已（限定範圍）",
+      "example_ja": "うちのインコが自分から肩に乗っていく相手は、毎朝エサを替えてくれる祖母くらいのものだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/132-%E3%81%8F%E3%82%89%E3%81%84%E3%81%AE%E3%82%82%E3%81%AE%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G147",
+      "form": "〜にして",
+      "level": "N1",
+      "zh": "僅僅…就（強調時間之短）；也表「到了…才」",
+      "example_ja": "彼女は入社わずか三年にして、新しい支店の責任者に選ばれた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/133-%E3%81%AB%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G148",
+      "form": "〜きっての",
+      "level": "N1",
+      "zh": "…之中首屈一指的（範圍內最優秀，正面評價）",
+      "example_ja": "彼は社内きっての交渉上手として、取引先からも信頼されている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/136-%E3%81%8D%E3%81%A3%E3%81%A6%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G149",
+      "form": "〜に限ったことではない",
+      "level": "N1",
+      "zh": "不只限於…、並非只有…才如此",
+      "example_ja": "夕立のたびに裏手の坂道が川のようになる光景は、何もこの夏に限ったことではない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/137-%E3%81%AB%E9%99%90%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G150",
+      "form": "〜うちに入らない",
+      "level": "N1",
+      "zh": "算不上…、稱不上…（程度太輕不值一提）",
+      "example_ja": "目覚ましを止めてから十分ほど布団の中でまどろむ程度なら、寝坊のうちに入らないというのが兄の持論だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/138-%E3%81%86%E3%81%A1%E3%81%AB%E5%85%A5%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G151",
+      "form": "〜に足る／〜に足りる",
+      "level": "N1",
+      "zh": "值得…、足以…（多接「信頼する」「尊敬する」等）",
+      "example_ja": "この小さな郷土資料館にも、遠方からわざわざ訪れるに足る珍しい民具がいくつも並んでいる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/139-%E3%81%AB%E8%B6%B3%E3%82%8B-%E3%81%AB%E8%B6%B3%E3%82%8A%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G152",
+      "form": "〜に足りない",
+      "level": "N1",
+      "zh": "不值得…、微不足道（如「取るに足りない」）",
+      "example_ja": "小さなミスは取るに足りないことだから、そんなに落ち込まなくていい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/140-%E3%81%AB%E8%B6%B3%E3%82%8A%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G153",
+      "form": "〜にたえる／〜にたえない",
+      "level": "N1",
+      "zh": "值得…、經得起…／不堪…（にたえない亦表「不勝…」）",
+      "example_ja": "初めは聞くにたえない演奏だったが、半年の練習で鑑賞にたえる出来になった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/141-%E3%81%AB%E3%81%9F%E3%81%88%E3%82%8B-%E3%81%AB%E3%81%9F%E3%81%88%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G154",
+      "form": "〜にかたくない",
+      "level": "N1",
+      "zh": "不難…（想像、理解等，書面語）",
+      "example_ja": "嵐の夜に初めて一人で留守番を任された幼い弟が、どんなに心細い思いをしていたかは想像にかたくない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/142-%E3%81%AB%E3%81%8B%E3%81%9F%E3%81%8F%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G155",
+      "form": "〜にあたらない",
+      "level": "N1",
+      "zh": "用不著…、不值得…（多接「驚く」「非難する」）",
+      "example_ja": "山あいのこの集落では十月に初霜が降りることもあるので、畑の葉が白くなっていても驚くにあたらない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/143-%E3%81%AB%E3%81%82%E3%81%9F%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G156",
+      "form": "〜には及ばない",
+      "level": "N1",
+      "zh": "不必…、用不著…（接動詞辭書形或名詞，客氣婉拒或安慰，如ご心配には及びません）；接比較對象時表「比不上…」（如腕前では師匠には及ばない）",
+      "example_ja": "鉢植えの葉が少し黄ばんだくらいなら、肥料を買い足すには及ばないと園芸店の人に言われた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/144-%E3%81%AB%E3%81%AF%E5%8F%8A%E3%81%B0%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G157",
+      "form": "〜までもない",
+      "level": "N1",
+      "zh": "用不著…、無須…（理所當然，不必特地去做）",
+      "example_ja": "瓶を傾けても蜂蜜がまったく流れてこないのだから、冷蔵庫にしまい込まれていたことは尋ねるまでもない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/145-%E3%81%BE%E3%81%A7%E3%82%82%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G158",
+      "form": "〜ほどのことはない",
+      "level": "N1",
+      "zh": "沒必要到…的地步、不值得…（事情不嚴重）",
+      "example_ja": "手作りの餃子の皮が二、三枚破れたくらいで、生地を一からこね直すほどのことはない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/146-%E3%81%BB%E3%81%A9%E3%81%AE%E3%81%93%E3%81%A8%E3%81%AF%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G159",
+      "form": "〜ても差し支えない",
+      "level": "N1",
+      "zh": "…也無妨、可以…（正式場合表示許可）",
+      "example_ja": "この体験工房では、焼き上がった器に自分で名前を彫っても差し支えないと、係の方が説明してくれた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/147-%E3%81%A6%E3%82%82%E5%B7%AE%E3%81%97%E6%94%AF%E3%81%88%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G160",
+      "form": "〜にもほどがある",
+      "level": "N1",
+      "zh": "…也該有個限度、太過…（強烈批評）",
+      "example_ja": "集合時間に二時間も遅れてくるなんて、のんきにもほどがある。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/148-%E3%81%AB%E3%82%82%E3%81%BB%E3%81%A9%E3%81%8C%E3%81%82%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G161",
+      "form": "〜に忍びない",
+      "level": "N1",
+      "zh": "不忍心…、於心不忍（出於同情或不捨）",
+      "example_ja": "軒下のつばめの巣は、春にまた親鳥が戻ってくる気がして、壁が汚れても取り払うに忍びない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/149-%E3%81%AB%E5%BF%8D%E3%81%B3%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G162",
+      "form": "〜そびれる",
+      "level": "N1",
+      "zh": "錯過…的時機、沒能…成（接動詞ます形語幹）",
+      "example_ja": "話しかけるタイミングを逃して、結局お礼を言いそびれてしまった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/150-%E3%81%9D%E3%81%B3%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G163",
+      "form": "〜損なう／〜損ねる",
+      "level": "N1",
+      "zh": "沒能…成、錯失…（接動詞ます形語幹）",
+      "example_ja": "寝坊したせいで、いつも乗っている急行に乗り損ねてしまった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/151-%E6%90%8D%E3%81%AA%E3%81%86%E3%83%BB%E6%90%8D%E3%81%AD%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G164",
+      "form": "〜とされる",
+      "level": "N1",
+      "zh": "被認為…、一般認定…（客觀、正式的說法）",
+      "example_ja": "この地方では、昔から白い鳥を見るとよいことが起こるとされている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/152-%E3%81%A8%E3%81%95%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G165",
+      "form": "〜とみられる",
+      "level": "N1",
+      "zh": "據推測…、被認為…（報導等客觀推斷）",
+      "example_ja": "工場の機械が止まったのは、部品の劣化が原因とみられる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/153-%E3%81%A8%E3%81%BF%E3%82%89%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G166",
+      "form": "〜ものと思われる",
+      "level": "N1",
+      "zh": "據推斷應是…（書面、報告中委婉斷定）",
+      "example_ja": "資料の数字が合わないのは、入力の際に桁を間違えたものと思われる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/154-%E3%82%82%E3%81%AE%E3%81%A8%E6%80%9D%E3%82%8F%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G167",
+      "form": "〜ものとして",
+      "level": "N1",
+      "zh": "假定…、當作…（以某前提處理事情）",
+      "example_ja": "当日は会場の暖房が効かないものとして、来場者に配る毛布を三十枚ほど用意しておいた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/155-%E3%82%82%E3%81%AE%E3%81%A8%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G168",
+      "form": "〜可能性がある",
+      "level": "N1",
+      "zh": "有…的可能（客觀陳述可能發生的事）",
+      "example_ja": "倉庫の奥で見つかった古い楽譜は、余白の書き込みの筆跡から、作曲者本人が使っていた可能性があると鑑定された。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/156-%E5%8F%AF%E8%83%BD%E6%80%A7%E3%81%8C%E3%81%82%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G169",
+      "form": "〜ないとも限らない",
+      "level": "N1",
+      "zh": "未必不會…、說不定會…（提醒有發生的可能）",
+      "example_ja": "冬の山小屋では、夜のうちに水道管が凍らないとも限らず、寝る前には蛇口から水を細く垂らしておく。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/157-%E3%81%AA%E3%81%84%E3%81%A8%E3%82%82%E9%99%90%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G170",
+      "form": "〜ないものでもない",
+      "level": "N1",
+      "zh": "也不是不能…、並非完全不…（有條件的消極肯定）",
+      "example_ja": "休日出勤も、手当がきちんと出るなら考えないものでもない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/158-%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE%E3%81%A7%E3%82%82%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G171",
+      "form": "〜ようか〜まいか",
+      "level": "N1",
+      "zh": "要不要…、該不該…（猶豫不決，多接迷う、悩む）",
+      "example_ja": "転職しようかするまいか、もう半年も悩み続けている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/159-%E3%82%88%E3%81%86%E3%81%8B%E2%97%8B%E2%97%8B%E3%81%BE%E3%81%84%E3%81%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G172",
+      "form": "〜ではあるまいし",
+      "level": "N1",
+      "zh": "又不是…（所以不必／不該那樣，多帶責備）",
+      "example_ja": "新入社員ではあるまいし、会議の資料くらい前日までに準備しておきなさい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/160-%E3%81%A7%E3%81%AF%E3%81%82%E3%82%8B%E3%81%BE%E3%81%84%E3%81%97.md",
+      "skeleton": true
+    },
+    {
+      "code": "G173",
+      "form": "〜（ら）れる",
+      "level": "N1",
+      "zh": "（自發）不由得…、自然地感到…（多接思う、案じる等心理動詞）",
+      "example_ja": "一人暮らしを始めた弟の生活が、何かにつけて案じられる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/161-%E8%87%AA%E7%99%BA%E3%81%AE%E3%82%89%E3%82%8C%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G174",
+      "form": "〜とも〜とも",
+      "level": "N1",
+      "zh": "分不清是…還是…（後接つかない、言わない等）",
+      "example_ja": "妹が送ってきた写真の生き物は、猫とも狸ともつかない不思議な顔つきをしていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/162-%E3%81%A8%E3%82%82%E2%97%8B%E2%97%8B%E3%81%A8%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G175",
+      "form": "〜のやら〜のやら",
+      "level": "N1",
+      "zh": "究竟是…還是…（說話者無法判斷、只好放棄判斷的無奈；「の」不可省，省了就變成並列的〜やら〜やら）",
+      "example_ja": "祖父のレシピは、砂糖が大さじ一杯なのやら小さじ一杯なのやら、インクがにじんで読み取れない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/163-%E3%81%AE%E3%82%84%E3%82%89%E2%97%8B%E2%97%8B%E3%81%AE%E3%82%84%E3%82%89.md",
+      "skeleton": true
+    },
+    {
+      "code": "G176",
+      "form": "〜とみえる／〜とみえて",
+      "level": "N1",
+      "zh": "看來似乎…（由外在跡象推測，前接普通形）",
+      "example_ja": "隣の部屋の学生は試験が近いとみえて、夜遅くまで明かりがついている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/164-%E3%81%A8%E3%81%BF%E3%81%88%E3%82%8B%E3%83%BB%E3%81%A8%E3%81%BF%E3%81%88%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G177",
+      "form": "〜極まる／〜極まりない",
+      "level": "N1",
+      "zh": "極其…、…至極（接な形容詞語幹，書面語）",
+      "example_ja": "乾燥注意報が出ている日に、枯れ草の積もった空き地でたき火をするとは、軽率極まりない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/165-%E6%A5%B5%E3%81%BE%E3%82%8B-%E6%A5%B5%E3%81%BE%E3%82%8A%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G178",
+      "form": "〜の極み",
+      "level": "N1",
+      "zh": "…之極、極度的…（接名詞，如疲労の極み）",
+      "example_ja": "一度しか着ない仮装衣装に十万円もかけるとは、浪費の極みと言うほかない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/166-%E3%81%AE%E6%A5%B5%E3%81%BF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G179",
+      "form": "〜の至り",
+      "level": "N1",
+      "zh": "…之至、無比…（多接光栄、恐縮等詞，正式場合）",
+      "example_ja": "退院の折には病棟の皆様から手作りの寄せ書きまで頂戴し、恐縮の至りです。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/167-%E3%81%AE%E8%87%B3%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G180",
+      "form": "〜のなんのって",
+      "level": "N1",
+      "zh": "非常…、…到不行（口語，後常接具體情形）",
+      "example_ja": "文化祭の前日は忙しいのなんのって、昼ご飯を食べる暇もなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/170-%E3%81%AE%E3%81%AA%E3%82%93%E3%81%AE%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G181",
+      "form": "〜思いをする",
+      "level": "N1",
+      "zh": "感受到…、嘗到…的滋味（前接形容詞等修飾語）",
+      "example_ja": "言葉の通じない市場で値段を聞こうとしたが、身ぶりしか使えず、歯がゆい思いをした。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/172-%E6%80%9D%E3%81%84%E3%82%92%E3%81%99%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G182",
+      "form": "〜でなくてなんだろう",
+      "level": "N1",
+      "zh": "這不是…又是什麼（強烈斷定，書面語帶感慨）",
+      "example_ja": "偶然同じ本を手に取った二人が同じ会社で再会するなんて、これが運命でなくてなんだろう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/173-%E3%81%A7%E3%81%AA%E3%81%8F%E3%81%A6%E3%81%AA%E3%82%93%E3%81%A0%E3%82%8D%E3%81%86.md",
+      "skeleton": true
+    },
+    {
+      "code": "G183",
+      "form": "〜てみせる",
+      "level": "N1",
+      "zh": "①一定要…給你看（非過去、第一人稱，表決心）②做給人看、示範（多為過去、第三人稱）",
+      "example_ja": "去年は不合格だったが、今年こそ絶対に合格してみせる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/175-%E3%81%A6%E3%81%BF%E3%81%9B%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G184",
+      "form": "〜ともあろうものが",
+      "level": "N1",
+      "zh": "身為…（地位崇高者）竟然…（表責難、意外）",
+      "example_ja": "ベテランの審判ともあろうものが、あんな明らかな反則を見逃すとは信じがたい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/176-%E3%81%A8%E3%82%82%E3%81%82%E3%82%8D%E3%81%86%E3%82%82%E3%81%AE%E3%81%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G185",
+      "form": "〜とは比べものにならない",
+      "level": "N1",
+      "zh": "與…無法相提並論（程度差距懸殊）",
+      "example_ja": "井戸からくみ上げたばかりの水でていねいに入れた緑茶の香りは、自動販売機で買う冷たいお茶とは比べものにならない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/177-%E3%81%A8%E3%81%AF%E6%AF%94%E3%81%B9%E3%82%82%E3%81%AE%E3%81%AB%E3%81%AA%E3%82%89%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G186",
+      "form": "〜尽くす",
+      "level": "N1",
+      "zh": "徹底…、…殆盡（接動詞連用形，表全部做完）",
+      "example_ja": "この店の料理長は、地元の食材の良さを知り尽くしている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/178-%E5%B0%BD%E3%81%8F%E3%81%99.md",
+      "skeleton": true
+    },
+    {
+      "code": "G187",
+      "form": "〜まくる",
+      "level": "N1",
+      "zh": "拚命地…、一個勁地…（接動詞連用形，口語）",
+      "example_ja": "新しい自転車が届いた週末、弟は近所の坂道を漕ぎまくって、夜には脚がぱんぱんになっていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/179-%E3%81%BE%E3%81%8F%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G188",
+      "form": "〜ことこの上ない／〜この上ない",
+      "level": "N1",
+      "zh": "無比…、再…不過（書面，強調程度達到極點）",
+      "example_ja": "電波の届かない峠道で燃料切れの警告灯がともるのは、心細いことこの上ない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/180-%E3%81%93%E3%81%A8%E3%81%93%E3%81%AE%E4%B8%8A%E3%81%AA%E3%81%84%E3%83%BB%E3%81%93%E3%81%AE%E4%B8%8A%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G189",
+      "form": "〜としたことが",
+      "level": "N1",
+      "zh": "像…這樣的人竟然…（懊惱自己難得的失誤）",
+      "example_ja": "味見を欠かさない私としたことが、塩と砂糖の瓶を取り違え、客に出す煮物を甘ったるく仕上げてしまった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/181-%E3%81%A8%E3%81%97%E3%81%9F%E3%81%93%E3%81%A8%E3%81%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G190",
+      "form": "〜びる",
+      "level": "N1",
+      "zh": "帶有…的樣子、顯得…（接名詞等，如大人びる）",
+      "example_ja": "中学生になった姪は、しばらく会わないうちにすっかり大人びていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/182-%E3%81%B3%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G191",
+      "form": "〜ぶる",
+      "level": "N1",
+      "zh": "裝作…、擺出…的架子（帶負面評價，如偉ぶる）",
+      "example_ja": "入社二年目の彼は、新人の前ではやたらと先輩ぶる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/183-%E3%81%B6%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G192",
+      "form": "〜ぶり",
+      "level": "N1",
+      "zh": "…的樣子、…的情形（如仕事ぶり）；接時間長度表「相隔…之久」（如三年ぶり）",
+      "example_ja": "新しく来た店長の丁寧な接客ぶりは、常連客の間でも評判だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/184-%E3%81%B6%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G193",
+      "form": "〜めく",
+      "level": "N1",
+      "zh": "帶有…的氣息、漸有…的樣子（接名詞，如春めく）",
+      "example_ja": "卒業式が近づき、校庭を吹く風も少しずつ春めいてきた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/185-%E3%82%81%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G194",
+      "form": "〜じみた",
+      "level": "N1",
+      "zh": "像…似的、帶有…味道（多為負面，如年寄りじみた）",
+      "example_ja": "まだ二十代なのに、休日は縁側で盆栽の枝ぶりを眺めてばかりいるので、年寄りじみた趣味だと友人に笑われる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/186-%E3%81%98%E3%81%BF%E3%81%9F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G195",
+      "form": "〜まみれ",
+      "level": "N1",
+      "zh": "沾滿…、滿身是…（多為污垢等令人不快之物）",
+      "example_ja": "体育祭の練習を終えた生徒たちは、みんな汗と泥まみれだった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/187-%E3%81%BE%E3%81%BF%E3%82%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G196",
+      "form": "〜ずくめ",
+      "level": "N1",
+      "zh": "全是…、清一色…（如黒ずくめ、いいことずくめ）",
+      "example_ja": "今月は昇進が決まったうえに宝くじまで当たり、いいことずくめだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/188-%E3%81%9A%E3%81%8F%E3%82%81.md",
+      "skeleton": true
+    },
+    {
+      "code": "G197",
+      "form": "〜ぐるみ",
+      "level": "N1",
+      "zh": "連同…一起、全…上下（如家族ぐるみ、町ぐるみ）",
+      "example_ja": "駅裏の商店街では、商店街ぐるみで古い看板の文字を手描きで塗り直す催しを続けている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/189-%E3%81%90%E3%82%8B%E3%81%BF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G198",
+      "form": "〜ながらに／〜ながらの",
+      "level": "N1",
+      "zh": "保持…的狀態、自…以來不變（如涙ながらに、昔ながらの）",
+      "example_ja": "この村の渡し舟は今も昔ながらの手こぎで、対岸に着くまで十分ほど揺られることになる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/190-%E3%81%AA%E3%81%8C%E3%82%89%E3%81%AB-%E3%81%AA%E3%81%8C%E3%82%89%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G199",
+      "form": "〜なりに／〜なりの",
+      "level": "N1",
+      "zh": "與…相應地、以…自己的方式（雖有限度仍盡力）",
+      "example_ja": "経験は浅いが、私なりに考えた改善案を会議で提案してみた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/191-%E3%81%AA%E3%82%8A%E3%81%AB-%E3%81%AA%E3%82%8A%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G200",
+      "form": "それなりに",
+      "level": "N1",
+      "zh": "相應地、還算…（雖不完美但有一定程度）",
+      "example_ja": "準備期間は短かったが、発表はそれなりにうまくいったと思う。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/192-%E3%81%9D%E3%82%8C%E3%81%AA%E3%82%8A%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G201",
+      "form": "〜嫌いがある",
+      "level": "N1",
+      "zh": "有…的傾向、容易…（只指不好的傾向，不用於優點）",
+      "example_ja": "叔父は旅先で道に迷っても、地図を開くより勘に頼って歩き続ける嫌いがある。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/193-%E5%AB%8C%E3%81%84%E3%81%8C%E3%81%82%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G202",
+      "form": "〜ところがある",
+      "level": "N1",
+      "zh": "有…的一面、有…之處（描述人或事物的特質）",
+      "example_ja": "普段は穏やかな兄だが、勝負事になると意地っ張りなところがある。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/194-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%8C%E3%81%82%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G203",
+      "form": "ともすれば",
+      "level": "N1",
+      "zh": "往往容易…、動不動就…（多接不好的傾向）",
+      "example_ja": "忙しい時期は、ともすれば睡眠時間を削りがちになる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/195-%E3%81%A8%E3%82%82%E3%81%99%E3%82%8C%E3%81%B0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G204",
+      "form": "〜きりがない",
+      "level": "N1",
+      "zh": "沒完沒了、…不完（前多接たら、ば、と等條件形）",
+      "example_ja": "報告書の直したい点を挙げたらきりがないので、今日はここまでにしよう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/196-%E3%81%8D%E3%82%8A%E3%81%8C%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G205",
+      "form": "〜ためしがない",
+      "level": "N1",
+      "zh": "從來沒有…過（接た形，多帶不滿）",
+      "example_ja": "父が「今年こそ」と言って植えたトマトが、赤く実るまで育ったためしがない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/197-%E3%81%9F%E3%82%81%E3%81%97%E3%81%8C%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G206",
+      "form": "〜たる／〜たるもの",
+      "level": "N1",
+      "zh": "身為…就應該…（書面，接職業、身分名詞）",
+      "example_ja": "リーダーたるもの、失敗の責任から逃げてはならない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/198-%E3%81%9F%E3%82%8B%E3%83%BB%E3%81%9F%E3%82%8B%E3%82%82%E3%81%AE.md",
+      "skeleton": true
+    },
+    {
+      "code": "G207",
+      "form": "〜並み",
+      "level": "N1",
+      "zh": "與…同等程度、和…一樣（接名詞，如プロ並み）",
+      "example_ja": "趣味で始めた料理だが、今では彼の腕はプロ並みだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/199-%E4%B8%A6%E3%81%BF.md",
+      "skeleton": true
+    },
+    {
+      "code": "G208",
+      "form": "〜も同然だ",
+      "level": "N1",
+      "zh": "幾乎等於…、跟…沒兩樣（實際雖非但近乎如此）",
+      "example_ja": "山頂の小屋はもう目の前に見えているので、今日の登山は登り切ったも同然だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/200-%E3%82%82%E5%90%8C%E7%84%B6%E3%81%A0.md",
+      "skeleton": true
+    },
+    {
+      "code": "G209",
+      "form": "〜に恥じない",
+      "level": "N1",
+      "zh": "無愧於…、不辱…（名聲、身分等）",
+      "example_ja": "優勝校の名に恥じないよう、部員一同、日々の練習に励んでいる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/201-%E3%81%AB%E6%81%A5%E3%81%98%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G210",
+      "form": "〜がましい",
+      "level": "N1",
+      "zh": "近似…、有…之嫌（帶負面，如押し付けがましい）",
+      "example_ja": "恩着せがましい言い方をされると、せっかくの親切も素直に受け取れない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/202-%E3%81%8C%E3%81%BE%E3%81%97%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G211",
+      "form": "〜放題",
+      "level": "N1",
+      "zh": "任意…、…個夠（放任不管或不受限制，如食べ放題）",
+      "example_ja": "祖母の家に預けられた夏休みの一週間、孫たちは甘やかされ放題で、帰る日には早寝の習慣がすっかり崩れていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/203-%E6%94%BE%E9%A1%8C.md",
+      "skeleton": true
+    },
+    {
+      "code": "G212",
+      "form": "〜に則って",
+      "level": "N1",
+      "zh": "依照、遵循…（規則、傳統、法律等規範）",
+      "example_ja": "大会は、昨年改定されたルールに則って行われる。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/204-%E3%81%AB%E5%89%87%E3%81%A3%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G213",
+      "form": "〜に照らして",
+      "level": "N1",
+      "zh": "對照…、依據…（以規定、經驗等為基準判斷）",
+      "example_ja": "社内規定に照らして判断すると、今回の経費は認められない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/206-%E3%81%AB%E7%85%A7%E3%82%89%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G214",
+      "form": "〜を踏まえて",
+      "level": "N1",
+      "zh": "基於…、以…為前提（在充分考量之後）",
+      "example_ja": "前回のアンケート結果を踏まえて、文化祭の企画を見直すことにした。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/207-%E3%82%92%E8%B8%8F%E3%81%BE%E3%81%88%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G215",
+      "form": "〜をもって",
+      "level": "N1",
+      "zh": "以…為界（宣布某事到此結束或自此開始，後接終了、閉鎖、施行等；正式場合）",
+      "example_ja": "山頂近くの避難小屋は、十月末日をもって冬季閉鎖となり、翌年の雪解けまで利用できません。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/209-%E3%82%92%E3%82%82%E3%81%A3%E3%81%A6-2.md",
+      "skeleton": true
+    },
+    {
+      "code": "G216",
+      "form": "〜にまつわる",
+      "level": "N1",
+      "zh": "關於…的、與…有關的（多為傳說、故事、回憶）",
+      "example_ja": "古道具屋の主人は、店の奥の柱時計にまつわる不思議な逸話を、客が来るたびに楽しそうに語る。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/210-%E3%81%AB%E3%81%BE%E3%81%A4%E3%82%8F%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G217",
+      "form": "〜をいいことに",
+      "level": "N1",
+      "zh": "趁著…、利用…（鑽空子做不當之事，帶責難語氣）",
+      "example_ja": "先生が出張中なのをいいことに、彼は毎日授業をさぼっている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/211-%E3%82%92%E3%81%84%E3%81%84%E3%81%93%E3%81%A8%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G218",
+      "form": "〜を前提に",
+      "level": "N1",
+      "zh": "以…為前提（在此條件成立下進行）",
+      "example_ja": "この奨学金は、卒業後に地元で三年働くことを前提に支給される。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/212-%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G219",
+      "form": "〜ざる",
+      "level": "N1",
+      "zh": "不…的（ない的文言形，後接名詞，書面）",
+      "example_ja": "今回の特集では、町の知られざる歴史を古い写真とともに紹介する。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/213-%E3%81%96%E3%82%8B.md",
+      "skeleton": true
+    },
+    {
+      "code": "G220",
+      "form": "〜べく",
+      "level": "N1",
+      "zh": "為了…（書面，接動詞辭書形，する可作すべく）",
+      "example_ja": "希望の研究室に入るべく、彼女は毎晩遅くまで論文を読み続けた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/216-%E3%81%B9%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G221",
+      "form": "〜べくもない",
+      "level": "N1",
+      "zh": "根本無法…、無從…（接動詞辭書形，書面）",
+      "example_ja": "一流の職人の技と、入社一年目の私の腕前とでは、比べるべくもない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/217-%E3%81%B9%E3%81%8F%E3%82%82%E3%81%AA%E3%81%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G222",
+      "form": "〜んがため",
+      "level": "N1",
+      "zh": "為了…（強烈目的，接ない形，する作せんがため）",
+      "example_ja": "彼は長年の夢をかなえんがため、会社を辞めて留学を決意した。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/218-%E3%82%93%E3%81%8C%E3%81%9F%E3%82%81.md",
+      "skeleton": true
+    },
+    {
+      "code": "G223",
+      "form": "〜とばかりに",
+      "level": "N1",
+      "zh": "簡直像在說…似的（以神情動作表露，不用於自己）",
+      "example_ja": "私が話し始めると、課長はもう聞き飽きたとばかりにため息をついた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/220-%E3%81%A8%E3%81%B0%E3%81%8B%E3%82%8A%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G224",
+      "form": "〜ごとき／〜ごとく",
+      "level": "N1",
+      "zh": "①如同…般（書面；〜のごとく修飾動作，〜のごとき修飾名詞；接動詞用〜がごとく／〜かのごとく）②區區…、…之流（僅ごとき，直接接人稱，表輕蔑或自謙）",
+      "example_ja": "前回の失敗などなかったかのごとく、彼は堂々と発表を始めた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/221-%E3%81%94%E3%81%A8%E3%81%8D-%E3%81%94%E3%81%A8%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G225",
+      "form": "〜べくして",
+      "level": "N1",
+      "zh": "理所當然會…（VべくしてVた，必然的結果）",
+      "example_ja": "誰よりも練習していた彼女の優勝は、まさに勝つべくして勝ったと言える。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/222-%E3%81%B9%E3%81%8F%E3%81%97%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G226",
+      "form": "極めて",
+      "level": "N1",
+      "zh": "極其、非常（書面，比とても正式）",
+      "example_ja": "今回のシステム障害は、利用者の生活に影響する極めて深刻な問題だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/223-%E6%A5%B5%E3%82%81%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G227",
+      "form": "とりわけ",
+      "level": "N1",
+      "zh": "尤其、特別（在同類中特別突出）",
+      "example_ja": "この学校は理系に力を入れているが、とりわけ化学の実験設備が充実している。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/224-%E3%81%A8%E3%82%8A%E3%82%8F%E3%81%91.md",
+      "skeleton": true
+    },
+    {
+      "code": "G228",
+      "form": "あくまでも",
+      "level": "N1",
+      "zh": "①只是…、終究只是…（限定說法，如あくまでも参考です）②堅持到底、徹頭徹尾（貫徹主張或立場）",
+      "example_ja": "周りに反対されても、彼女はあくまでも自分の案を貫くつもりだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/225-%E3%81%82%E3%81%8F%E3%81%BE%E3%81%A7%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G229",
+      "form": "ことごとく",
+      "level": "N1",
+      "zh": "全部、一一（無一例外，常用於負面結果）",
+      "example_ja": "夜のうちに鹿が畑に入り込み、植えたばかりの苗はことごとく食い荒らされていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/226-%E3%81%93%E3%81%A8%E3%81%94%E3%81%A8%E3%81%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G230",
+      "form": "まるっきり",
+      "level": "N1",
+      "zh": "完全、簡直（多接否定，口語，まるで的強調形）",
+      "example_ja": "久しぶりに数学の問題を解いてみたが、公式をまるっきり覚えていなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/227-%E3%81%BE%E3%82%8B%E3%81%A3%E3%81%8D%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G231",
+      "form": "およそ",
+      "level": "N1",
+      "zh": "完全（不）、根本（不）（接否定）；接數字時為「大約」",
+      "example_ja": "派手なことが嫌いな彼女が、人前で歌うなんておよそ考えられない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/228-%E3%81%8A%E3%82%88%E3%81%9D.md",
+      "skeleton": true
+    },
+    {
+      "code": "G232",
+      "form": "さぞ",
+      "level": "N1",
+      "zh": "想必…吧（推測對方心情，常接だろう）",
+      "example_ja": "一人で三日間も山道を歩いたなんて、さぞ疲れたことでしょう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/229-%E3%81%95%E3%81%9E.md",
+      "skeleton": true
+    },
+    {
+      "code": "G233",
+      "form": "さも",
+      "level": "N1",
+      "zh": "彷彿真的…似的（常接そうに、ように，多指裝模作樣）",
+      "example_ja": "宿題を忘れた弟は、さも忙しそうに部屋の片付けを始めた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/230-%E3%81%95%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G234",
+      "form": "いかにも",
+      "level": "N1",
+      "zh": "的確、真像…（常接らしい、そうだ，表典型）",
+      "example_ja": "駅前にできたその店は、いかにも若者が好みそうなおしゃれな外観だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/231-%E3%81%84%E3%81%8B%E3%81%AB%E3%82%82.md",
+      "skeleton": true
+    },
+    {
+      "code": "G235",
+      "form": "てっきり",
+      "level": "N1",
+      "zh": "原以為肯定是…（結果發現想錯了）",
+      "example_ja": "庭先に置かれた長靴を見て、てっきり父が釣りから帰ってきたのだと思ったら、隣の家の人の忘れ物だった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/232-%E3%81%A6%E3%81%A3%E3%81%8D%E3%82%8A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G236",
+      "form": "案の定",
+      "level": "N1",
+      "zh": "果然、不出所料（多用於壞的預感成真）",
+      "example_ja": "傘を持たずに出かけたら、案の定、帰りに大雨に降られた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/233-%E6%A1%88%E3%81%AE%E5%AE%9A.md",
+      "skeleton": true
+    },
+    {
+      "code": "G237",
+      "form": "あらかじめ",
+      "level": "N1",
+      "zh": "事先、預先（為之後的事先做準備）",
+      "example_ja": "面接で聞かれそうな質問は、あらかじめ答えを考えておいたほうがいい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/234-%E3%81%82%E3%82%89%E3%81%8B%E3%81%98%E3%82%81.md",
+      "skeleton": true
+    },
+    {
+      "code": "G238",
+      "form": "かつて",
+      "level": "N1",
+      "zh": "曾經、以前（書面；かつてない表前所未有）",
+      "example_ja": "この空き地には、かつて町でいちばん大きな映画館が建っていた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/235-%E3%81%8B%E3%81%A4%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G239",
+      "form": "もはや",
+      "level": "N1",
+      "zh": "已經…（事態已變、無法挽回，多接否定；肯定句表「已經算是…」；書面語）",
+      "example_ja": "締め切りは明日の朝なので、もはや一から書き直す時間はない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/236-%E3%82%82%E3%81%AF%E3%82%84.md",
+      "skeleton": true
+    },
+    {
+      "code": "G240",
+      "form": "とっさに",
+      "level": "N1",
+      "zh": "瞬間、下意識地（來不及思考就反應）",
+      "example_ja": "後輩が階段で足を滑らせたので、とっさに腕をつかんで支えた。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/237-%E3%81%A8%E3%81%A3%E3%81%95%E3%81%AB.md",
+      "skeleton": true
+    },
+    {
+      "code": "G241",
+      "form": "あえて",
+      "level": "N1",
+      "zh": "刻意、硬是（明知困難或不利仍故意去做）",
+      "example_ja": "楽な道もあったが、彼はあえて難しい研究テーマを選んだ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/238-%E3%81%82%E3%81%88%E3%81%A6.md",
+      "skeleton": true
+    },
+    {
+      "code": "G242",
+      "form": "ひとつ",
+      "level": "N1",
+      "zh": "姑且、試著（下決心嘗試或客氣請託時）",
+      "example_ja": "悩んでいても始まらないし、ここはひとつ思い切ってやってみるか。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/239-%E3%81%B2%E3%81%A8%E3%81%A4.md",
+      "skeleton": true
+    },
+    {
+      "code": "G243",
+      "form": "いずれにせよ",
+      "level": "N1",
+      "zh": "無論如何、總之（不管哪種情況結論都一樣）",
+      "example_ja": "子猫の里親が見つかるか、うちで飼うことになるか、いずれにせよ明日は動物病院でワクチンを打ってもらおう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/240-%E3%81%84%E3%81%9A%E3%82%8C%E3%81%AB%E3%81%9B%E3%82%88.md",
+      "skeleton": true
+    },
+    {
+      "code": "G244",
+      "form": "言わずもがな",
+      "level": "N1",
+      "zh": "不用說、自不待言（Aは言わずもがなB：A自不必說，連B也）",
+      "example_ja": "この曲は、ファンは言わずもがな、普段音楽を聴かない人にまで愛されている。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/241-%E8%A8%80%E3%82%8F%E3%81%9A%E3%82%82%E3%81%8C%E3%81%AA.md",
+      "skeleton": true
+    },
+    {
+      "code": "G245",
+      "form": "〜ぞ／〜ぜ／〜わ",
+      "level": "N1",
+      "zh": "加強語氣的句尾助詞（ぞ、ぜ偏男性口吻；わ語氣柔和）",
+      "example_ja": "明日の決勝は絶対に勝つぞ、全員で最後まで走り抜こうぜ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/src/n1/242-%E3%81%9E%E3%83%BB%E3%81%9C%E3%83%BB%E3%82%8F.md",
+      "skeleton": true
+    },
+    {
+      "code": "G246",
+      "form": "〜ではあるまいか",
+      "level": "N1",
+      "zh": "不就是…嗎、恐怕是…吧（委婉推測，書面）",
+      "example_ja": "最近の売り上げの落ち込みは、価格を上げたことが原因ではあるまいか。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G247",
+      "form": "いまだに",
+      "level": "N1",
+      "zh": "至今仍…（早該改變卻沒變，常帶意外或不滿）",
+      "example_ja": "引っ越してから半年たつのに、いまだに近所の道がよく分からない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G248",
+      "form": "〜ことだし",
+      "level": "N1",
+      "zh": "既然…、因為…（舉出理由之一，後接意志或勸誘）",
+      "example_ja": "仕事も一段落したことだし、今夜はみんなで食事に行きませんか。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G249",
+      "form": "〜くらいなら",
+      "level": "N1",
+      "zh": "與其…不如…（前項極不願做，寧可選後項）",
+      "example_ja": "満員のバスに一時間も揺られるくらいなら、少し早起きして自転車で通ったほうがいい。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G250",
+      "form": "〜もので",
+      "level": "N1",
+      "zh": "因為…（解釋理由或辯解，口語，後句不接命令）",
+      "example_ja": "うちの息子はひどく人見知りなもので、せっかく声をかけていただいたのに、ご挨拶もできず失礼しました。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G251",
+      "form": "〜ないものか",
+      "level": "N1",
+      "zh": "難道不能…嗎、真希望能…（強烈期盼實現）",
+      "example_ja": "毎朝の満員電車の混雑を、なんとかして減らせないものか。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G252",
+      "form": "何しろ",
+      "level": "N1",
+      "zh": "畢竟、無論如何（強調後面的理由或實情）",
+      "example_ja": "何しろ初めての一人暮らしなので、料理も洗濯もまだ慣れない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G253",
+      "form": "〜に値する",
+      "level": "N1",
+      "zh": "值得…（接名詞或動詞辭書形，多為正面評價）",
+      "example_ja": "限られた予算で結果を出した彼女のチームは、称賛に値する。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G254",
+      "form": "〜てかなわない",
+      "level": "N1",
+      "zh": "…得受不了（程度令人難以忍受，口語）",
+      "example_ja": "隣の部屋の工事がうるさくてかなわないので、図書館で勉強することにした。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G255",
+      "form": "〜てまで",
+      "level": "N1",
+      "zh": "甚至不惜…（為達目的做到極端地步，常帶批判）",
+      "example_ja": "友達にうそをついてまで、そのコンサートに行きたいとは思わない。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G256",
+      "form": "〜というか〜というか",
+      "level": "N1",
+      "zh": "該說是…還是…呢（難以一言形容時並列）",
+      "example_ja": "初めて彼の絵を見たとき、大胆というか自由というか、とにかく圧倒された。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G257",
+      "form": "〜というわけではない",
+      "level": "N1",
+      "zh": "並不是說…、未必…（部分否定）",
+      "example_ja": "料理が嫌いというわけではないが、毎日作るのはさすがに面倒だ。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G258",
+      "form": "〜として〜ない",
+      "level": "N1",
+      "zh": "連一…都沒有（一＋量詞として＋否定，全面否定）",
+      "example_ja": "昨日の会議で出された案は、一つとして採用されなかった。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G259",
+      "form": "〜はさておき",
+      "level": "N1",
+      "zh": "先不談…、…暫且不論（先處理更重要的事）",
+      "example_ja": "細かい費用の話はさておき、まずは旅行の日程を決めよう。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    },
+    {
+      "code": "G260",
+      "form": "〜（よ）うものなら",
+      "level": "N1",
+      "zh": "要是…的話（就會很糟，後接嚴重後果）",
+      "example_ja": "あの先生の授業で居眠りでもしようものなら、大量の課題を出される。",
+      "source_url": "https://github.com/maitodesu/jlpt-grammar-enhanced/blob/864ee133b9d613a2846bf3684f45bdb80dc076ed/docs/syllabus.json",
+      "skeleton": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "case_ch00",
+  "chapter": "ch00",
+  "title": "見学会中止の貼り紙",
+  "scene": "d2_case",
+  "clues": [
+    {
+      "type": "線索讀解",
+      "ref": "q_ca",
+      "label": "線索A：掲示板の貼り紙"
+    },
+    {
+      "type": "線索聴解",
+      "ref": "q_cb",
+      "label": "線索B：律と佐伯さんの会話"
+    }
+  ],
+  "identify": {
+    "ref": "q_cx",
+    "ask": "貼り紙を書いたのは誰か。"
+  },
+  "suspects": [
+    {
+      "name": "佐伯",
+      "role": "大家",
+      "note": "建物のオーナー。ときどき修繕に来る。"
+    },
+    {
+      "name": "小田",
+      "role": "元事務員",
+      "note": "半年前に退職。退職後、校舎の中には入っていない。"
+    },
+    {
+      "name": "真壁",
+      "role": "近所の塾の講師",
+      "note": "生徒を取り合う相手。校舎に入ったことはない。"
+    }
+  ],
+  "answer": 1,
+  "scripts": {
+    "hint": "case_hint",
+    "solve": "case_solve",
+    "fail": "case_fail"
+  },
+  "effects": {
+    "solved": {
+      "stats": {
+        "rate": 10,
+        "stu": 3
+      },
+      "aff": {
+        "蓮": 8,
+        "湊": 15,
+        "律": 15
+      }
+    },
+    "failed": {
+      "stats": {
+        "rate": -5
+      }
+    }
+  }
+}

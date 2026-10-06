@@ -1,0 +1,63 @@
+{
+  "id": "case_ch02",
+  "chapter": "ch02",
+  "title": "偽の見学会中止告知",
+  "scene": "c02_case",
+  "clues": [
+    {
+      "type": "線索讀解",
+      "ref": "c02_ca",
+      "label": "線索A：掲示板の告知文"
+    },
+    {
+      "type": "線索聴解",
+      "ref": "c02_cb",
+      "label": "線索B：入学相談の留守番電話"
+    }
+  ],
+  "identify": {
+    "ref": "c02_cx",
+    "ask": "偽の告知を貼ったのは誰か。"
+  },
+  "suspects": [
+    {
+      "name": "佐伯",
+      "role": "大家",
+      "note": "建物の持ち主。修繕や表札の取り付けで出入りする。"
+    },
+    {
+      "name": "小田",
+      "role": "元事務員",
+      "note": "一年前まで学院の事務を担当。経費削減の整理解雇で退職。以後、学院からの通知は届いていない。"
+    },
+    {
+      "name": "真壁",
+      "role": "駅前の塾の講師",
+      "note": "生徒の取り合いになる相手。校舎に入ったことはない。"
+    }
+  ],
+  "answer": 1,
+  "scripts": {
+    "hint": "case_hint",
+    "solve": "case_solve",
+    "fail": "case_fail"
+  },
+  "effects": {
+    "solved": {
+      "stats": {
+        "rate": 10,
+        "stu": 3
+      },
+      "aff": {
+        "蓮": 8,
+        "湊": 15,
+        "律": 15
+      }
+    },
+    "failed": {
+      "stats": {
+        "rate": -5
+      }
+    }
+  }
+}

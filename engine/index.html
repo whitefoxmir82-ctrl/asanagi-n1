@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="zh-Hant" translate="no">
+<head>
+<meta charset="utf-8">
+<!-- 頁面以日文為主，Chrome 會自動整頁翻成中文而破壞台詞與題目，所以明確關閉 -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#221c33">
+<!-- PWA：manifest 與 sw 放在專案根目錄（engine/ 只是其中一層），所以這裡用相對上層路徑 -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png" sizes="192x192" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>N1 乙女 VN</title>
+<style>
+:root{
+  --ink:#fbf5ec; --ink-dim:#cfc3d8; --accent:#ffb36b; --accent2:#ff8f7a;
+  --good:#6fd39c; --bad:#ff6f7d; --panel:rgba(22,18,40,.9); --line:rgba(255,214,170,.38);
+  --paper:#fbf6ec; --paper-ink:#2a2238; --c:#ffb36b;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans TC","Yu Gothic UI","Microsoft JhengHei","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#15111f;color:var(--ink);font-family:var(--font);overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+
+/* ---------- 背景：依場所與時段換色（純 CSS 幾何） ---------- */
+#bg{position:absolute;inset:0;z-index:0;--w1:#3b2f55;--w2:#241d38;--s1:#3a2d63;--s2:#8a4f7d;--s3:#f0885f;--s4:#ffcf7a;
+  background:linear-gradient(180deg,var(--w1),var(--w2));transition:background .8s}
+#bg[data-time="morning"]{--s1:#9fc8ef;--s2:#cfe3f5;--s3:#fde8c8;--s4:#fff6e0}
+#bg[data-time="noon"]{--s1:#6fa8e0;--s2:#a9cdef;--s3:#d9ecfa;--s4:#f4f9ff}
+#bg[data-time="evening"]{--s1:#3a2d63;--s2:#8a4f7d;--s3:#f0885f;--s4:#ffcf7a}
+#bg[data-time="night"]{--s1:#0e1230;--s2:#1b2150;--s3:#2c2f66;--s4:#3e3a78}
+#bg[data-place="class"]{--w1:#4a3c5e;--w2:#2b2238}
+#bg[data-place="office"]{--w1:#4d4436;--w2:#2c261f}
+#bg[data-place="radio"]{--w1:#23384a;--w2:#141f2b}
+/* booth＝擴建後的聴解室：比放送室更暗更悶，隔間吸音的感覺。沒有這組規則的話 data-place 會沒有任何命中，背景靜默回退成預設漸層 */
+#bg[data-place="booth"]{--w1:#1f3330;--w2:#111c1a}
+#bg .window{position:absolute;top:9%;left:7%;right:7%;height:38%;border:9px solid #5a4538;border-radius:6px;overflow:hidden;
+  background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 38%,var(--s3) 70%,var(--s4) 100%);box-shadow:0 0 0 2px #3d2e26,inset 0 0 40px rgba(0,0,0,.22)}
+#bg .window::before,#bg .window::after{content:"";position:absolute;background:#5a4538;z-index:3}
+#bg .window::before{left:50%;top:0;bottom:0;width:7px;transform:translateX(-50%)}
+#bg .window::after{top:46%;left:0;right:0;height:7px}
+#bg .sun{position:absolute;left:58%;top:58%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff4c9 0%,#ffd07a 45%,rgba(255,170,90,0) 72%);z-index:1}
+#bg[data-time="night"] .sun{left:20%;top:14%;width:40px;height:40px;background:radial-gradient(circle,#fffbe8 0%,#f3eab8 50%,rgba(255,255,255,0) 72%)}
+#bg .city{position:absolute;left:0;right:0;bottom:0;height:32%;background:#2d2340;opacity:.85;z-index:2;
+  clip-path:polygon(0 60%,8% 60%,8% 30%,16% 30%,16% 52%,24% 52%,24% 18%,31% 18%,31% 46%,40% 46%,40% 36%,47% 36%,47% 64%,56% 64%,56% 24%,62% 24%,62% 12%,66% 12%,66% 40%,75% 40%,75% 55%,83% 55%,83% 28%,91% 28%,91% 50%,100% 50%,100% 100%,0 100%)}
+#bg .prop{position:absolute;opacity:0;transition:opacity .6s}
+#bg .board{left:10%;right:10%;top:50%;height:14%;background:#2f4a3a;border:6px solid #6b5140;border-radius:4px}
+#bg .files{right:0;top:48%;width:22%;height:32%;background:repeating-linear-gradient(0deg,#6a5a44 0 4px,transparent 4px 26px),repeating-linear-gradient(90deg,#b8a27e 0 9px,#8e7c5e 9px 16px,#d8c9a6 16px 22px);border-left:5px solid #5a4538}
+#bg .onair{right:8%;top:50%;padding:4px 10px;border-radius:6px;font:800 13px/1 var(--font);letter-spacing:2px;color:#fff;background:#d64550;box-shadow:0 0 18px rgba(214,69,80,.8)}
+#bg[data-place="class"] .board,#bg[data-place="office"] .files,#bg[data-place="radio"] .onair,#bg[data-place="booth"] .onair{opacity:1}
+#bg .desk{position:absolute;left:-5%;right:-5%;bottom:0;height:24%;background:linear-gradient(180deg,#7a5741 0,#5b3f2f 14px,#3d2a20 100%);border-top:3px solid #9a7457;z-index:4}
+/* 背景圖（docs/美術規格.md §2）：蓋在上面這組 CSS 背景之上；載入成功才淡入，沒圖就保持透明，底下的 CSS 背景照常顯示 */
+#bg .photo{position:absolute;inset:0;z-index:5;background:center/cover no-repeat;opacity:0;transition:opacity .5s}
+#bg .photo.on{opacity:1}
+
+/* ---------- 立繪 ---------- */
+#chara{position:absolute;left:0;right:0;margin:0 auto;bottom:16%;width:min(84vw,380px);z-index:3;pointer-events:none;transition:filter .35s,opacity .35s}
+#chara svg,#chara img{width:100%;height:auto;display:block;overflow:visible}
+#chara img.shake{animation:cshake .45s ease}
+#chara .breath{animation:breath 4.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+#chara.swap{animation:swap .28s ease}
+#chara.enter{animation:enter .45s ease}
+#chara.shake{animation:cshake .45s ease}
+#chara svg.shake{animation:cshake .45s ease}
+#chara.dim,#app.has-card #chara{filter:brightness(.5) saturate(.8)}
+#chara .face{opacity:0;transition:opacity .18s}
+#chara[data-expr="通常"] .f-normal,#chara[data-expr="嬉しい"] .f-happy,#chara[data-expr="困った"] .f-trouble,#chara[data-expr="驚き"] .f-surprise{opacity:1}
+#chara .blink{animation:blink 4.6s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes swap{40%{transform:translateY(7px) scale(.985);filter:brightness(1.25)}}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cshake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#float{position:absolute;inset:0;pointer-events:none;z-index:12}
+.fl{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-weight:900;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.6);animation:floatUp 1.3s ease-out forwards;white-space:nowrap}
+.fl.up{color:#ffb3c7} .fl.down{color:#9fb4d8} .fl.gain{color:#ffe08a;font-size:17px;top:44%}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+
+/* ---------- HUD ---------- */
+#hud{position:relative;z-index:10;padding:8px 12px 6px;background:linear-gradient(180deg,rgba(18,14,32,.9),rgba(18,14,32,.2))}
+.hudrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.day{background:var(--accent);color:#2a1f33;font-weight:900;border-radius:8px;padding:3px 8px;font-size:13px;white-space:nowrap}
+.stat{font-size:11px;color:var(--ink-dim);white-space:nowrap}
+.stat b{font-size:15px;color:var(--ink);margin:0 2px;display:inline-block}
+.stat b.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.4);color:#ffe08a}}
+.tg{border:1px solid var(--line);background:rgba(22,18,40,.95);color:var(--ink-dim);border-radius:14px;font-size:12px;padding:5px 10px;min-height:30px}
+.tg.on{color:#2a1f33;background:var(--accent);border-color:var(--accent)}
+.tg.lock{opacity:.6}
+.aff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}
+.aff .a{font-size:11px;color:var(--ink-dim)}
+.aff .a .t{display:flex;justify-content:space-between}
+.aff .a b{color:var(--ink)}
+.aff .a .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:2px}
+.aff .a .fill{height:100%;width:0;border-radius:6px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.aff .a.shake{animation:cshake .45s}
+.aff .a.cur .t span{color:#fff;font-weight:700}
+
+/* ---------- 題目區 ---------- */
+#play{position:relative;z-index:6;flex:1;min-height:0;overflow-y:auto;padding:6px 14px 10px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+#play>*:first-child{margin-top:auto}
+.card{background:var(--paper);color:var(--paper-ink);border-radius:16px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  animation:cardIn .38s cubic-bezier(.2,.9,.3,1.15);position:relative;user-select:text;-webkit-user-select:text;margin-top:10px}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:none}}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#6a4f8a;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.card .tag.mode{background:#b5543f;margin-left:6px}
+.card .who{float:right;font-size:12px;color:#8a7e96;margin-top:3px}
+.card .q{font-size:17px;line-height:1.75;margin:2px 0}
+.card .q .blank{display:inline-block;min-width:3.2em;border-bottom:2.5px solid var(--accent2);text-align:center;color:#b5543f;font-weight:700}
+.card .ask{font-size:14.5px;color:#4a3f55;margin-top:8px;font-weight:700}
+.card .passage{font-size:15px;line-height:1.85;max-height:30vh;overflow-y:auto;background:#f1e9da;border-radius:10px;padding:10px 12px;margin:4px 0 8px}
+.card .script{font-size:14.5px;line-height:1.8;background:#f1e9da;border-radius:10px;padding:8px 12px;margin:8px 0}
+.card .script p{margin:2px 0}
+.card .script .sp{display:inline-block;min-width:2.4em;font-weight:700;color:#6a4f8a}
+.card.flash{animation:flash .7s ease}
+.card.shake{animation:cshake .45s ease}
+@keyframes flash{25%{box-shadow:0 0 0 6px rgba(255,236,160,.95),0 0 44px 14px rgba(255,214,120,.8);background:#fffdf5}}
+.card .mark{position:absolute;top:-28px;left:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:cardIn .3s}
+.card .mark.ok{color:var(--good)} .card .mark.ng{color:var(--bad)}
+.explain{margin-top:10px;border-top:1px dashed #cbbfae;padding-top:8px;font-size:14.5px;line-height:1.7}
+.explain .more{margin-top:4px;background:none;border:0;color:#6a4f8a;font-weight:700;font-size:14px;padding:6px 0}
+.explain .full{margin-top:4px;color:#4a3f55}
+.listen{display:flex;gap:10px;align-items:center;margin:8px 0 2px;flex-wrap:wrap}
+.btn{border:0;border-radius:24px;padding:11px 20px;font-size:16px;font-weight:700;min-height:46px}
+.btn:disabled{opacity:.4}
+.btn.play{background:#6a4f8a;color:#fff} .btn.play.on{background:#b5543f}
+.btn.sub{background:#e6dccb;color:#4a3f55}
+.btn.main{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#2a1f33;box-shadow:0 6px 18px rgba(255,150,100,.4)}
+.hint{font-size:13px;color:#7a6e86}
+#choices{margin-top:10px}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 16px;min-height:50px;border-radius:14px;color:#fff;font-size:16px;line-height:1.5;
+  background:linear-gradient(90deg,rgba(46,36,78,.95),rgba(78,48,92,.92));border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.3);animation:choiceIn .3s both;transition:transform .12s}
+.choice::before{content:"◆";color:var(--accent);font-size:12px;margin-top:4px}
+.choice:active{transform:scale(.98)} .choice:disabled{opacity:.5}
+.choice.right{background:linear-gradient(90deg,#1f6b4a,#2c8a5f);border-color:#9ff0c2;opacity:1}
+.choice.wrong{background:linear-gradient(90deg,#7a2a39,#9a3346);border-color:#ffb0b8;opacity:1}
+#choices.locked .choice{pointer-events:none}
+#choices.locked .choice:not(.right):not(.wrong){opacity:.5}
+@keyframes choiceIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:34px;margin:3px 2px;padding:2px 8px;vertical-align:middle;border-radius:8px;border:2px dashed #b9a88f;background:#fff;color:var(--paper-ink);font-size:15px;font-weight:700;cursor:pointer}
+.slot.star{border-color:var(--accent2);background:#fff1e8} .slot.star:empty::before{content:"★";color:var(--accent2)}
+.slot.filled{border-style:solid;border-color:#6a4f8a}
+.slot.right{border-color:var(--good);background:#e5f8ee} .slot.wrong{border-color:var(--bad);background:#ffe8eb}
+/* 案件：線索卡翻面、人物卡 */
+.clue{background:#fff8e6;border:2px solid #d9b56a}
+.clue.flip{animation:flip .55s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.clue .seal{text-align:center;font-size:15px;font-weight:800;color:#8a6a2a;padding:18px 0}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sus{background:#fff;border:1.5px solid #cbbfae;border-radius:12px;padding:10px 6px;text-align:center;color:var(--paper-ink);font-size:12px;line-height:1.5;min-height:150px}
+.sus .face{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;background:radial-gradient(circle at 50% 38%,#8d8199 0 30%,transparent 31%),radial-gradient(ellipse at 50% 110%,#8d8199 0 50%,transparent 51%),#e6dccb}
+.sus b{display:block;font-size:16px}
+.sus.right{border-color:var(--good);box-shadow:0 0 0 3px var(--good)} .sus.wrong{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad)}
+.sus:disabled{opacity:.45}
+/* 報告／結算 */
+.report table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.report td{padding:5px 4px;border-bottom:1px dashed #d8ccb8} .report td:last-child{text-align:right;font-weight:700}
+.report .d{font-size:12px;margin-left:4px} .report .d.p{color:#2c8a5f} .report .d.m{color:#b5543f}
+.res .title{font-size:21px;font-weight:900;color:#6a4f8a;margin:2px 0 8px}
+.res .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.res .grid div{background:#f1e9da;border-radius:10px;padding:8px 4px;font-size:12px;color:#6b5f76;text-align:center}
+.res .grid b{display:block;font-size:19px;color:var(--paper-ink)}
+.res .abar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.res .abar i{flex:1;height:8px;border-radius:8px;background:#e6dccb;overflow:hidden;position:relative}
+.res .abar i s{position:absolute;inset:0 auto 0 0;border-radius:8px}
+
+/* ---------- 對話框 ---------- */
+#dialog{position:relative;z-index:8;margin:0 10px 10px;padding:0 16px 10px;border-radius:18px;background:var(--panel);border:1.5px solid var(--line);box-shadow:0 -4px 24px rgba(0,0,0,.35);min-height:142px}
+.dhead{display:flex;justify-content:space-between;align-items:center;transform:translateY(-50%);margin-bottom:-6px}
+#name{background:var(--c);color:#1e1828;font-weight:800;border-radius:10px;padding:4px 14px;font-size:14px;letter-spacing:1px;box-shadow:0 3px 10px rgba(0,0,0,.3);transition:background .3s}
+#name small{font-weight:600;font-size:11px;margin-left:5px;opacity:.8}
+.toggles{display:flex;gap:6px}
+#ja{margin:0;font-size:17px;line-height:1.7;min-height:1.7em;letter-spacing:.3px}
+#zh{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-dim)}
+#app.no-zh #zh{display:none}
+#nosub{display:none;color:var(--ink-dim);font-size:15px;padding:6px 0}
+#dialog.nosub #ja,#dialog.nosub #zh{display:none}
+#dialog.nosub #nosub{display:block}
+.dfoot{display:flex;align-items:center;gap:8px;margin-top:6px;min-height:30px}
+.gchip{border:1px solid var(--line);background:rgba(255,179,107,.14);color:var(--accent);border-radius:12px;font-size:12.5px;padding:4px 12px;min-height:30px;font-weight:700}
+#next{margin-left:auto;color:var(--accent);font-size:13px;opacity:0}
+#next.on{animation:nextBlink 1s steps(2) infinite}
+@keyframes nextBlink{0%{opacity:1}100%{opacity:.15}}
+#tray{display:none}
+#dialog.tray-mode #tray{display:block}
+#dialog.tray-mode #dbody{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{border:1.5px solid var(--line);background:linear-gradient(180deg,#4a3a72,#35295a);color:#fff;border-radius:12px;padding:10px 14px;font-size:16px;min-height:46px;box-shadow:0 3px 0 #1c1533}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 #1c1533}
+.chip.used{opacity:.25;pointer-events:none}
+.trayrow{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.trayrow .hint{color:var(--ink-dim)}
+
+/* 文法彈窗（底部抽屜，拇指可關） */
+#gsheet{position:absolute;inset:0;z-index:30;background:rgba(10,8,20,.55);display:flex;align-items:flex-end}
+#gsheet .sheet{width:100%;max-height:70%;overflow-y:auto;background:var(--paper);color:var(--paper-ink);border-radius:18px 18px 0 0;padding:14px 16px 20px;animation:cardIn .3s}
+#gsheet .shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#gsheet .gi{border-top:1px dashed #d8ccb8;padding:8px 0}
+#gsheet .gi b{font-size:17px;color:#6a4f8a;margin-right:6px}
+#gsheet .gi .zh{font-size:14px} #gsheet .gi .ex{font-size:14px;color:#4a3f55;margin-top:3px}
+#gsheet .gi .code{font-size:11px;color:#8a7e96}
+#toast{position:absolute;left:16px;right:16px;top:86px;z-index:25;background:rgba(22,18,40,.95);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;text-align:center;animation:cardIn .3s}
+
+/* ---------- 開場 ---------- */
+.screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,160,110,.28),rgba(20,15,35,.95) 70%)}
+.screen h1{font-size:32px;margin:0 0 6px;letter-spacing:3px;text-shadow:0 2px 16px rgba(255,150,90,.6)}
+.screen .subt{color:var(--ink-dim);margin:0 0 20px;font-size:14px;line-height:1.8}
+.screen .cast{font-size:13px;line-height:1.9;margin:0 0 22px;color:var(--ink)}
+.screen .cast b{color:var(--accent)}
+.screen .note{color:var(--ink-dim);font-size:12.5px;margin-top:18px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bg" data-place="office" data-time="morning" aria-hidden="true">
+    <div class="window"><div class="sun"></div><div class="city"></div></div>
+    <div class="prop board"></div><div class="prop files"></div><div class="prop onair">ON AIR</div>
+    <div class="desk"></div>
+    <div class="photo"></div>
+  </div>
+  <div id="chara" data-expr="通常"></div>
+  <div id="float"></div>
+
+  <header id="hud">
+    <div class="hudrow">
+      <span class="day" id="day">第1天</span>
+      <span class="stat">資金<b id="sFund">0</b>萬</span>
+      <span class="stat">學生<b id="sStu">0</b></span>
+      <span class="stat">評價<b id="sRate">0</b></span>
+      <button class="tg on" id="tgSub" type="button">字幕</button>
+    </div>
+    <div class="aff" id="aff"></div>
+  </header>
+
+  <main id="play" lang="ja"></main>
+
+  <section id="dialog">
+    <div class="dhead">
+      <span id="name"></span>
+      <span class="toggles"><button class="tg on" id="tgZh" type="button">中譯</button><button class="tg on" id="tgType" type="button">打字音</button></span>
+    </div>
+    <div id="dbody">
+      <p id="ja" lang="ja"></p><p id="zh"></p>
+      <div id="nosub">♪ 字幕オフ（聽力模式・只播聲音）</div>
+      <div class="dfoot"><button class="gchip" id="gBtn" type="button" hidden>文法</button><button class="gchip" id="rBtn" type="button" hidden>↻ 再聽</button><span id="next">▼</span></div>
+    </div>
+    <div id="tray" lang="ja"></div>
+  </section>
+
+  <div id="gsheet" hidden><div class="sheet"><div class="shead"><b>這句用到的 N1 文法</b><button class="tg" id="gClose" type="button">關閉</button></div><div id="glist" lang="ja"></div></div></div>
+  <div id="toast" hidden></div>
+
+  <div id="title" class="screen">
+    <h1 lang="ja" id="tTitle"></h1>
+    <p class="subt" id="tSub"></p>
+    <p class="cast" id="tCast"></p>
+    <button class="btn main" id="resumeBtn" type="button" hidden>續玩　▶</button>
+    <button class="btn main" id="startBtn" type="button">開始第一天　▶</button>
+    <button class="btn sub" id="studyBtn" type="button" hidden>自習室　▶</button>
+    <p class="note">每句台詞會自動朗讀，建議開聲音<br>頂部「字幕」關掉＝聽力模式｜點對話框＝出完字／下一句</p>
+    <button class="tg" id="aboutBtn" type="button" style="margin-top:14px">內容與授權</button>
+  </div>
+</div>
+<script>
+'use strict';
+// ===== 內容：v1.2 起全部外掛在 content/，引擎不內嵌任何劇本或題庫 =====
+// 這些容器在 loadContent() 之後才有值；boot() 會擋住開場按鈕直到載入完成。
+let CFG = null;          // content/config.json      所有設計值
+let CHARS = [];          // content/characters.json  角色
+let GRAMMAR = [];        // content/grammar.json     items
+let BANK = [];           // content/bank.json        items
+let CHAPTER = null;      // content/script/chNN.json 目前這一章
+let CASES = {};          // content/cases/*.json     依 id 索引
+
+const CONTENT_BASE = '../content/';
+
+async function getJSON(rel) {
+  const res = await fetch(CONTENT_BASE + rel, {cache: 'no-cache'});
+  if (!res.ok) throw new Error(`載入 ${rel} 失敗：HTTP ${res.status}`);
+  const text = await res.text();
+  // JSON.parse 本來就拒絕 NaN／Infinity 字面值，但 1e999 這種合法寫法會悄悄變成 Infinity，
+  // 設計值一旦是非有限數字，加減分會整片變 NaN——載入時就擋下，並說清楚是哪個檔、哪個鍵。
+  try {
+    return JSON.parse(text, (key, value) => {
+      if (typeof value === 'number' && !Number.isFinite(value)) throw new Error(`鍵 ${JSON.stringify(key)} 的數字不是有限值`);
+      return value;
+    });
+  } catch (e) {
+    throw new Error(`載入 ${rel} 失敗：JSON 內容不合規（${e.message}）`);
+  }
+}
+
+// 章節清單目前寫在 config，W2 起每加一章就在這裡加一筆，引擎本身不必改。
+async function loadContent(chapterId) {
+  const [cfg, chars, grammar, bank] = await Promise.all([
+    getJSON('config.json'), getJSON('characters.json'),
+    getJSON('grammar.json'), getJSON('bank.json')]);
+  CFG = cfg;
+  CHARS = chars;
+  GRAMMAR = grammar.items;
+  BANK = bank.items;
+  await loadChapter(chapterId || (cfg.chapters && cfg.chapters[0]) || 'ch00');
+}
+
+async function loadChapter(id) {
+  CHAPTER = await getJSON(`script/${id}.json`);
+  CASES = {};
+  // 案件檔是選配（沒有案件的章節就不放檔）。一個 kind:"case" 的 scene 配一個案件檔，
+  // 依 scene id 建索引：同章有兩個案件時不會互相蓋掉，runCase 也不必「取第一筆」去猜。
+  // 檔名：單一案件用 cases/<章>.json，多案件用 cases/<章>-<scene>.json。
+  const caseScenes = CHAPTER.scenes.filter(s => s.kind === 'case');
+  for (const sc of caseScenes) {
+    const file = caseScenes.length > 1 ? `cases/${id}-${sc.id}.json` : `cases/${id}.json`;
+    CASES[sc.id] = await getJSON(file);
+  }
+  rebuildIndexes();
+}
+// ===== 角色：三人共用一張 SVG 底稿，只換髮型、配色、配件；表情狀態名固定 =====
+// 角色的身分資料（名字、假名、名牌色、語音參數、art 路徑）全在 content/characters.json。
+// 這裡留的是 SVG 立繪回退素材的配色與幾何：characters.json 的 style 欄位指到這裡的鍵，
+// 就像 emo 指到四個表情狀態名一樣，是引擎與內容之間的值域契約。
+// W5 接上 art/<id>/<emo>.png 之後，這整組只在缺圖時才會被用到；
+// 要加第四位角色而暫時沒有 PNG，就在這裡加一組 style 配色。
+const PALETTE = {
+  ren: {hair: '#1f1d26', hairHi: '#3b3a4c', cloth: '#2c3552', inner: '#f2f2f4', accent: '#8a2e3e', iris: '#2d2f45'},
+  minato: {hair: '#6e4c36', hairHi: '#93705a', cloth: '#b9a07e', inner: '#dfe8f2', accent: '#4a6a8a', iris: '#5a3b2a'},
+  ritsu: {hair: '#34494d', hairHi: '#5c7c82', cloth: '#3a3f47', inner: '#4a515b', accent: '#3fc1b3', iris: '#2f5a5a'}
+};
+let CHARA = {};   // 有立繪的主角：short → {name, kana, color, style, art, …PALETTE}
+let SIDE = {};    // 無立繪的配角：只顯示名牌，立繪維持場景主角並調暗
+let LEADS = [];   // 有 skill 的主角短名，順序即 HUD 好感度列的順序
+
+const HAIR = {
+  ren: {
+    back: 'M92 150 C86 90 122 56 160 56 C198 56 234 90 228 150 L226 192 C220 202 212 202 208 192 L112 192 C108 202 100 202 94 192 Z',
+    front: 'M104 150 C98 96 128 62 166 62 C204 64 224 98 218 148 C212 124 204 110 192 102 C170 110 146 108 128 100 C118 116 110 132 104 150 Z',
+    extra: ''
+  },
+  minato: {
+    back: 'M88 150 C82 88 120 54 160 54 C200 54 238 88 232 150 L232 206 C226 218 212 220 204 212 L116 212 C108 220 94 218 88 206 Z',
+    front: 'M100 158 C94 100 124 62 164 62 C206 62 230 100 222 158 C214 136 204 122 192 116 C188 130 178 138 168 140 C166 128 160 120 152 116 C146 130 134 138 122 140 C120 130 118 124 116 118 C110 134 104 146 100 158 Z',
+    extra: ''
+  },
+  ritsu: {
+    back: 'M90 150 C84 88 120 54 160 54 C200 54 236 88 230 150 L232 206 L220 196 L214 214 L106 214 L100 196 L88 206 Z',
+    front: 'M100 156 C92 96 126 58 166 60 C208 60 234 98 222 156 L212 132 L206 146 L196 118 L186 140 L176 114 L164 138 L152 112 L140 136 L130 116 L120 142 L112 124 Z',
+    extra: '<path d="M150 64 L144 44 L160 58 M178 64 L190 46 L186 66" stroke="HAIR" stroke-width="5" fill="none" stroke-linecap="round"/>'
+  }
+};
+
+// 各人的服裝配件（同一身形上疊不同圖層）
+function outfit(c) {
+  if (c.style === 'ren') {
+    return `<path d="M128 290 L160 358 L192 290 Z" fill="${c.inner}"/>
+      <path d="M122 290 L152 362 L138 296 Z M198 290 L168 362 L182 296 Z" fill="#1d2440"/>
+      <path d="M154 300 L166 300 L170 356 L160 370 L150 356 Z" fill="${c.accent}"/>
+      <path d="M150 292 L160 304 L170 292 Z" fill="#6e2432"/>`;
+  }
+  if (c.style === 'minato') {
+    return `<path d="M128 290 L160 362 L192 290 Z" fill="${c.inner}"/>
+      <path d="M156 302 L164 302 L167 350 L160 360 L153 350 Z" fill="${c.accent}" opacity=".85"/>
+      <path d="M128 290 L150 400 M192 290 L170 400" stroke="#8e7a5c" stroke-width="4" fill="none"/>
+      <circle cx="146" cy="378" r="3" fill="#6e5c44"/><circle cx="148" cy="394" r="3" fill="#6e5c44"/>`;
+  }
+  return `<path d="M110 296 C118 268 202 268 210 296 C196 286 124 286 110 296 Z" fill="#2c3038"/>
+    <path d="M146 300 L144 350 M174 300 L176 350" stroke="#d8dde3" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="144" cy="352" r="3.5" fill="${c.accent}"/><circle cx="176" cy="352" r="3.5" fill="${c.accent}"/>
+    <path d="M116 280 C116 318 204 318 204 280" stroke="#1c1f24" stroke-width="8" fill="none"/>
+    <ellipse cx="114" cy="286" rx="11" ry="15" fill="${c.accent}"/><ellipse cx="206" cy="286" rx="11" ry="15" fill="${c.accent}"/>`;
+}
+
+function charaSVG(key) {
+  const c = CHARA[key];
+  const h = HAIR[c.style];
+  const eyeL = 'M128 170 Q139 162 150 170 Q139 176 128 170 Z';
+  const eyeR = 'M170 170 Q181 162 192 170 Q181 176 170 170 Z';
+  // style 專屬配件：minato 加細框圓眼鏡與筆，ritsu 的亂髮在 HAIR.extra
+  const glasses = c.style === 'minato'
+    ? '<g fill="rgba(255,255,255,.08)" stroke="#5a4a3a" stroke-width="2"><circle cx="139" cy="170" r="14"/><circle cx="181" cy="170" r="14"/><path d="M153 168 Q160 165 167 168 M125 167 L110 163 M195 167 L210 163" fill="none"/></g>'
+    : '';
+  const pencil = c.style === 'minato' ? '<path d="M206 110 L232 84" stroke="#e2b84a" stroke-width="6" stroke-linecap="round"/><path d="M230 86 L236 80" stroke="#444" stroke-width="3"/>' : '';
+  return `<svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><clipPath id="eL"><path d="${eyeL}"/></clipPath><clipPath id="eR"><path d="${eyeR}"/></clipPath></defs>
+  <g class="breath">
+    <path d="${h.back}" fill="${c.hair}"/>
+    <path d="M22 400 C28 328 76 298 122 290 L198 290 C244 298 292 328 298 400 Z" fill="${c.cloth}"/>
+    ${outfit(c)}
+    <path d="M146 232 L146 288 C152 298 168 298 174 288 L174 232 Z" fill="#efcfb8"/>
+    <path d="M146 248 C154 260 166 260 174 248 L174 262 C166 272 154 272 146 262 Z" fill="#dcb39a"/>
+    <ellipse cx="108" cy="166" rx="8" ry="13" fill="#efcfb8"/><ellipse cx="212" cy="166" rx="8" ry="13" fill="#efcfb8"/>
+    <path d="M108 146 C108 102 132 80 160 80 C188 80 212 102 212 146 C212 196 190 230 160 240 C130 230 108 196 108 146 Z" fill="#f4d9c5"/>
+    <g class="face f-happy f-surprise"><ellipse cx="130" cy="196" rx="10" ry="5" fill="#f0a0a0" opacity=".45"/><ellipse cx="190" cy="196" rx="10" ry="5" fill="#f0a0a0" opacity=".45"/></g>
+    <path d="M161 184 Q158 194 156 197 Q160 199 163 197" stroke="#d09c84" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g class="face f-normal">
+      <g class="blink">
+        <path d="${eyeL}" fill="#fff"/><g clip-path="url(#eL)"><ellipse cx="139" cy="170" rx="5.5" ry="6.5" fill="${c.iris}"/><circle cx="141" cy="168" r="1.8" fill="#fff"/></g>
+        <path d="M126 168 Q139 159 152 167" stroke="#231a20" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="${eyeR}" fill="#fff"/><g clip-path="url(#eR)"><ellipse cx="181" cy="170" rx="5.5" ry="6.5" fill="${c.iris}"/><circle cx="183" cy="168" r="1.8" fill="#fff"/></g>
+        <path d="M168 167 Q181 159 194 168" stroke="#231a20" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M124 151 Q138 145 152 148 M168 148 Q182 145 196 151" stroke="${c.hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M152 213 Q160 216 168 213" stroke="#a5484f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="face f-happy">
+      <path d="M128 172 Q139 162 150 172 M170 172 Q181 162 192 172" stroke="#231a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M124 147 Q138 140 152 144 M168 144 Q182 140 196 147" stroke="${c.hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M148 208 Q160 224 172 208 Q160 212 148 208 Z" fill="#b8434f"/>
+    </g>
+    <g class="face f-trouble">
+      <path d="${eyeL}" fill="#fff"/><g clip-path="url(#eL)"><ellipse cx="139" cy="172" rx="5.5" ry="6.5" fill="${c.iris}"/></g>
+      <path d="M126 168 Q139 164 152 168" stroke="#231a20" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="${eyeR}" fill="#fff"/><g clip-path="url(#eR)"><ellipse cx="181" cy="172" rx="5.5" ry="6.5" fill="${c.iris}"/></g>
+      <path d="M168 168 Q181 164 194 168" stroke="#231a20" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M124 150 Q139 149 151 142 M169 142 Q181 149 196 150" stroke="${c.hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <path d="M150 215 Q155 211 160 215 Q165 219 170 215" stroke="#a5484f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M210 118 Q217 132 210 137 Q203 132 210 118 Z" fill="#a9dbf5" stroke="#6fb0d8" stroke-width="1.2"/>
+    </g>
+    <g class="face f-surprise">
+      <ellipse cx="139" cy="169" rx="8.5" ry="9.5" fill="#fff" stroke="#231a20" stroke-width="2.4"/><circle cx="139" cy="170" r="4.3" fill="${c.iris}"/>
+      <ellipse cx="181" cy="169" rx="8.5" ry="9.5" fill="#fff" stroke="#231a20" stroke-width="2.4"/><circle cx="181" cy="170" r="4.3" fill="${c.iris}"/>
+      <path d="M125 143 Q138 136 152 141 M168 141 Q182 136 195 143" stroke="${c.hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="160" cy="215" rx="5.5" ry="7" fill="#a5404b"/>
+      <path d="M232 92 L243 80 M237 106 L252 102 M224 80 L226 65" stroke="#ffd27a" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    ${glasses}
+    <path d="${h.front}" fill="${c.hair}"/>
+    ${h.extra.replace(/HAIR/g, c.hair)}
+    <path d="M130 82 Q160 70 194 84" stroke="${c.hairHi}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+    ${pencil}
+  </g>
+</svg>`;
+}
+// ===== 小工具 =====
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const OPTS = {sub: true, zh: true, typeSound: true};
+// 以下索引在每次 loadChapter() 後重建；跨章切換時舊章的句子要整批換掉，不能累加。
+let LINE = {};    // 句 id → 句
+let GMAP = {};    // 文法 code → 文法
+let QMAP = {};    // 題 id → 題
+let SCENE = {};   // scene id → scene
+
+function rebuildIndexes() {
+  GMAP = Object.fromEntries(GRAMMAR.map(g => [g.code, g]));
+  QMAP = Object.fromEntries(BANK.map(q => [q.id, q]));
+  SCENE = Object.fromEntries(CHAPTER.scenes.map(s => [s.id, s]));
+  LINE = {};
+  for (const s of CHAPTER.scenes) for (const l of s.lines) LINE[l.id] = {...l, scene: s.id};
+  CHARA = {};
+  SIDE = {};
+  LEADS = [];
+  for (const c of CHARS) {
+    if (c.style) {
+      CHARA[c.short] = {name: c.name_ja, kana: c.kana, color: c.color, style: c.style,
+                        art: c.art, skill: c.skill, ...PALETTE[c.style]};
+      if (c.role === 'lead') LEADS.push(c.short);
+    } else {
+      SIDE[c.short] = {name: c.name_ja, kana: c.kana, color: c.color};
+    }
+    Voice.PROFILE[c.short] = {pitch: c.voice.pitch, rate: c.voice.rate, gender: c.voice.gender};
+  }
+}
+const lastPick = new Map();
+// 同一台詞池避免連續抽到同一句，否則「隨機」會顯得像壞掉
+function pick(list, key) {
+  let i;
+  const prev = lastPick.get(key);
+  do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === prev);
+  lastPick.set(key, i);
+  return list[i];
+}
+// content 的顏色只收 #rgb／#rrggbb。setProperty 擋得住跳出宣告，但 url(https://…)
+// 這種值會讓 content 觸發外部請求，所以三個用色點（名牌 --c、HUD、結算卡）都走這裡。
+function safeColor(c) {
+  return /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(c || '') ? c : '#888';
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+function linesOf(sceneId) { return (SCENE[sceneId] || {lines: []}).lines; }
+
+// 反應池／冷淡收尾／結語這類非流程台詞：用 scene 的 pool 標籤取，再依說話者過濾。
+// cold 與 ending 是三人的句子混在同一個 scene 裡，所以一律用 spk 過濾才通用。
+function poolLines(pool, spk) {
+  const lines = CHAPTER.scenes.filter(s => s.kind === 'pool' && s.pool === pool).flatMap(s => s.lines);
+  return spk ? lines.filter(l => l.spk === spk) : lines;
+}
+// 句子的 speaker 欄位在新 schema 叫 spk；Dialog 與 Voice 都吃這個名字。
+// 引擎自己合成的台詞（例如答錯後重唸正解）也照這個形狀組。
+function makeLine(spk, ja, zh, emo, g, id) {
+  return {id: id || null, spk, ja, zh: zh || '', emo: emo || '通常', g: g || [], choice: null};
+}
+
+// ===== 音效：全部 WebAudio 即時合成，不用音檔 =====
+const Sfx = {
+  ctx: null,
+  // 行動瀏覽器只允許在使用者手勢內建立／喚醒 AudioContext
+  unlock() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { console.warn('[sfx] 此瀏覽器不支援 AudioContext，改為靜音'); return; }
+        this.ctx = new AC();
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(e => console.warn('[sfx] resume 失敗', e));
+    } catch (e) {
+      console.warn('[sfx] AudioContext 建立失敗，改為靜音', e);
+      this.ctx = null;
+    }
+  },
+  tone(freq, dur, {type = 'sine', gain = 0.18, at = 0, slideTo = null, filter = null} = {}) {
+    const c = this.ctx;
+    if (!c) return;
+    const t0 = c.currentTime + at;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    let node = o;
+    if (filter) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filter; o.connect(f); node = f; }
+    node.connect(g);
+    g.connect(c.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.02);
+  },
+  correct() { this.tone(660, 0.14, {type: 'triangle', gain: 0.2}); this.tone(990, 0.28, {type: 'triangle', gain: 0.2, at: 0.1}); },
+  wrong() {
+    this.tone(196, 0.34, {type: 'sawtooth', gain: 0.14, slideTo: 110, filter: 700});
+    this.tone(147, 0.38, {type: 'square', gain: 0.06, at: 0.05, slideTo: 98, filter: 500});
+  },
+  affUp() { this.tone(1046, 0.12, {gain: 0.13, at: 0.3}); this.tone(1568, 0.24, {gain: 0.11, at: 0.39}); },
+  affDown() { this.tone(523, 0.2, {gain: 0.13, at: 0.3, slideTo: 392}); this.tone(392, 0.3, {gain: 0.1, at: 0.46, slideTo: 262}); },
+  flip() { this.tone(320, 0.16, {type: 'triangle', gain: 0.12, slideTo: 1280}); this.tone(1800, 0.05, {type: 'square', gain: 0.05, at: 0.16, filter: 3000}); },
+  build() { this.tone(1568, 0.08, {type: 'square', gain: 0.07, filter: 4000}); this.tone(2093, 0.32, {type: 'square', gain: 0.07, at: 0.08, filter: 4000}); },
+  type() { if (OPTS.typeSound) this.tone(820 + Math.random() * 260, 0.03, {type: 'square', gain: 0.03, filter: 2400}); },
+  tap() { this.tone(520, 0.05, {type: 'triangle', gain: 0.08}); },
+  place() { this.tone(700, 0.06, {type: 'triangle', gain: 0.1}); }
+};
+
+// ===== 語音：優先播預錄檔（路徑見 config.assets.audioPath，發布用 .m4a），沒有檔才回退 speechSynthesis =====
+// iOS 的限制與對策見 docs/W0-勘查.md §5 與 docs/W0-勘查素材/E-iOS語音限制.md 的檢查清單。
+const Voice = {
+  supported: 'speechSynthesis' in window, on: false, started: false, checked: false,
+  ja: [], byName: {}, distinct: 0, maleLeadCount: 0, token: 0, queue: [],
+  useFiles: false, audio: null, resumeTimer: null,
+  // 由 rebuildIndexes() 從 content/characters.json 填入，不再硬編在引擎裡
+  PROFILE: {},
+  // API 沒有性別欄位，只能用語音名稱猜；猜不到就照清單順序分配。
+  // W0 查證：iOS 每個語系通常只有一個可用語音，三人多半會拿到同一個 voice 物件，
+  // 真正把聲線分開的是 VOICEVOX 預錄檔（W4），這裡的分配只在桌面多語音時才有效果。
+  FEMALE: /kyoko|o-ren|haruka|ayumi|nanami|mizuki|sayaka|shiori|aoi|mayu|female|女性|google 日本語/i,
+  MALE: /otoya|hattori|ichiro|keita|daichi|naoki|\bmale\b|男性/i,
+  init() {
+    if (!this.supported) return;
+    speechSynthesis.onvoiceschanged = () => this.refresh();
+    this.refresh();
+    // 切到背景會打斷朗讀且不保證恢復（WebKit #211018）：回前景時當作已中斷處理，
+    // 由呼叫端決定要不要重播，不依賴 pause()／resume() 的可靠性。
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.stop();
+    });
+  },
+  refresh() {
+    if (!this.supported) return;
+    this.ja = (speechSynthesis.getVoices() || []).filter(v => /^ja([-_]|$)/i.test(v.lang));
+    const males = this.ja.filter(v => this.MALE.test(v.name));
+    const order = [...males, ...this.ja.filter(v => !males.includes(v))];
+    const n = order.length;
+    const fem = this.ja.find(v => this.FEMALE.test(v.name)) || order[n - 1];
+    this.byName = {};
+    const isFemale = k => (this.PROFILE[k] || {}).gender === 'female';
+    const maleLeads = (LEADS.length ? LEADS : Object.keys(this.PROFILE)).filter(k => !isFemale(k));
+    if (n) {
+      // 依 characters.json 的 voice.gender 分聲線（使用者 W2b 裁決，刻意與 P0 不同）：男性主角只在男聲之間輪流，
+      // 男聲不足時多人共用同一個男聲、靠各自的 pitch／rate 區分，不回退到女聲；其他男性角色用第一個男聲，
+      // 女性角色用女聲。裝置上完全認不出男聲時（iOS 常見只有一個語音），只能退到沒被認成女聲的語音，
+      // 再沒有就在所有日文語音間輪流——否則男性角色會完全沒有聲音。
+      const females = this.ja.filter(v => this.FEMALE.test(v.name));
+      const unknown = this.ja.filter(v => !males.includes(v) && !females.includes(v));
+      const malePool = males.length ? males : (unknown.length ? unknown : this.ja);
+      maleLeads.forEach((k, i) => { this.byName[k] = malePool[i % malePool.length]; });
+      for (const k of Object.keys(this.PROFILE)) {
+        if (!this.byName[k]) this.byName[k] = isFemale(k) ? fem : malePool[0];
+      }
+    }
+    // 開場提示「男性主角可分到的日文語音只有 N 種」：N 只算男性主角實際分到幾種聲音，比較對象也是男性主角人數
+    // （W2b Codex r1 L1：原本連女性主角的聲音也算進去，N 與提示字的口徑不一致）
+    this.maleLeadCount = maleLeads.length;
+    this.distinct = new Set(maleLeads.map(k => this.byName[k]).filter(Boolean)).size;
+    if (this.started && this.checked && !this.on && this.ja.length) {
+      this.on = true;
+      $('tgSub').classList.remove('lock');
+      toast('偵測到日文語音，已開啟朗讀，可用頂部「字幕」切聽力模式', 3500);
+    }
+  },
+  // iOS 的 voiceschanged 不可靠，一律輪詢加逾時上限，不只掛事件（W0 檢查清單第 3 條）
+  async waitReady(ms) {
+    if (!this.supported) return false;
+    const until = Date.now() + ms;
+    this.refresh();
+    while (!this.ja.length && Date.now() < until) { await wait(150); this.refresh(); }
+    return this.ja.length > 0;
+  },
+  // 手勢內同步呼叫才有效：中間不能夾 await／setTimeout，否則 iOS 靜默失敗
+  unlock() {
+    if (this.supported) {
+      try {
+        const u = new SpeechSynthesisUtterance('。');
+        u.lang = 'ja-JP';
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      } catch (e) { console.warn('[voice] TTS 解鎖失敗', e); }
+    }
+    // <audio> 與 speechSynthesis 的解鎖狀態不共用，要各自解鎖（W0 檢查清單第 2 條）
+    try {
+      const a = new Audio();
+      a.muted = true;
+      a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(() => {});
+      this.audio = a;
+    } catch (e) { console.warn('[voice] audio 解鎖失敗', e); }
+  },
+  // 章節載入後探一次：有預錄檔就整章走檔案路線，沒有就整章走 TTS。
+  // 只探第一句，因為 W4 的產線是整章一起產，不會出現一半有檔一半沒有。
+  async probeFiles() {
+    this.useFiles = false;
+    if (!CFG || !CFG.assets || !CFG.assets.audioPath) return;
+    const first = (CHAPTER.scenes.find(s => s.lines.length) || {lines: []}).lines[0];
+    if (!first) return;
+    try {
+      const res = await fetch(this.src(first.id), {method: 'HEAD', cache: 'no-cache'});
+      this.useFiles = res.ok;
+    } catch (e) { this.useFiles = false; }
+    if (this.useFiles) console.info('[voice] 使用預錄音檔');
+  },
+  src(lineId) {
+    return '../' + CFG.assets.audioPath.replace('{line_id}', lineId);
+  },
+  // 停掉並解開上一個 Audio 的 handler：token 只擋得住舊 callback，擋不住還在響的聲音
+  dropAudio() {
+    const a = this.audio;
+    if (!a) return;
+    a.onended = null;
+    a.onerror = null;
+    try { a.pause(); } catch (e) { /* 已被瀏覽器回收 */ }
+  },
+  playFiles(lines, done) {
+    this.dropAudio();
+    const token = ++this.token;
+    let i = 0;
+    // 有幾句是「預錄檔不行、TTS 也沒有」而整句無聲。聴解題靠 done 的錯誤碼決定要不要轉讀稿，
+    // 無聲卻回報成功，玩家就只能猜答案（2026-09-30 程式回歸確認 中-4）。
+    let silent = 0;
+    const next = () => {
+      if (token !== this.token) return;
+      if (i >= lines.length) { if (done) done(silent ? 'unvoiced' : null); return; }
+      const l = lines[i++];
+      // 引擎動態合成的句子（答錯後重唸正解）沒有 id，本來就不會有預錄檔；
+      // 直接跳過會整句無聲，所以這種句子逐句回退 TTS。
+      if (!l.id) {
+        if (this.on) this.speakTTS([l], () => next());
+        else { silent++; next(); }
+        return;
+      }
+      this.dropAudio();
+      const a = new Audio();
+      this.audio = a;
+      // 這一句只准結束一次。onerror 與 play() 的 reject 會重疊：onerror 先跑完會前進下一句，
+      // 而 dropAudio() 已把 a.onerror 設成 null，稍後 play() 的 reject 再去呼叫它就是
+      // `a.onerror is not a function`（2026-09-26 程式驗證 中-10 實測）。
+      // 所以用一個一次性的 fail()，不從可被清空的 DOM handler 屬性再呼叫。
+      let settled = false;
+      const fail = () => {
+        if (settled || token !== this.token) return;
+        settled = true;
+        // 單句缺檔：退回 TTS 唸這一句，不中斷整段。
+        // 守衛跟上面 !l.id 的分支一致：沒有 speechSynthesis 的瀏覽器直接跳過，
+        // 否則 speakTTS 裡的 synth.cancel() 會在事件處理器裡丟 TypeError。
+        console.warn('[voice] 缺音檔，改用 TTS：', l.id);
+        if (this.supported && this.on) this.speakTTS([l], () => next());
+        else { silent++; next(); }
+      };
+      a.onended = () => { if (!settled) { settled = true; next(); } };
+      a.onerror = fail;
+      a.muted = false;
+      a.src = this.src(l.id);
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(fail);
+    };
+    next();
+  },
+  // 這支刻意不動 token：檔案模式下 playFiles 會借它唸沒有預錄檔的句子，
+  // 自己遞增 token 會把外層整段序列作廢。要換序列的人自己先動 token。
+  speakTTS(lines, done) {
+    const synth = window.speechSynthesis;
+    const token = this.token;
+    synth.cancel();
+    if (synth.paused) synth.resume();
+    // 保留 utterance 參照，避免瀏覽器在播完前回收物件導致 onend 不觸發
+    this.queue = lines.map((l, i) => {
+      const u = new SpeechSynthesisUtterance(l.text != null ? l.text : l.ja);
+      u.lang = 'ja-JP';
+      const v = this.byName[l.sp || l.spk];
+      if (v) u.voice = v;
+      const p = this.PROFILE[l.sp || l.spk] || {pitch: 1, rate: 1};
+      u.pitch = p.pitch;
+      u.rate = p.rate;
+      if (i === lines.length - 1 && done) {
+        u.onend = () => { if (token === this.token) { this.stopResumeGuard(); done(null); } };
+        u.onerror = e => {
+          if (token !== this.token) return;
+          this.stopResumeGuard();
+          console.warn('[voice] 播放錯誤：', e.error);
+          done(e.error || 'error');
+        };
+      }
+      return u;
+    });
+    this.startResumeGuard();
+    this.queue.forEach(u => synth.speak(u));
+  },
+  // 長佇列在部分瀏覽器會自己停住，定期 resume() 是通行的防禦性做法（W0 檢查清單第 5 條）
+  startResumeGuard() {
+    this.stopResumeGuard();
+    this.resumeTimer = setInterval(() => {
+      if (!this.supported) return;
+      if (speechSynthesis.speaking && !document.hidden) { speechSynthesis.pause(); speechSynthesis.resume(); }
+    }, 14000);
+  },
+  stopResumeGuard() { clearInterval(this.resumeTimer); this.resumeTimer = null; },
+  speak(lines, done) {
+    if (this.useFiles) { this.playFiles(lines, done); return; }
+    if (!this.on) { if (done) done('off'); return; }
+    this.token++;
+    this.speakTTS(lines, done);
+  },
+  sayLine(line) { if (line) this.speak([{sp: line.spk, text: line.ja, id: line.id}], null); },
+  stop() {
+    this.token++;
+    this.stopResumeGuard();
+    if (this.supported) speechSynthesis.cancel();
+    this.dropAudio();
+  },
+  // 有音檔時不看 speechSynthesis 有沒有語音：檔案路線本來就不需要
+  get available() { return this.useFiles || this.on; }
+};
+
+// ===== 舞台：立繪、表情、背景 =====
+const Stage = {
+  cur: null, expr: '通常', exprTimer: null,
+  hasArt: {},   // short → true 表示 W5 的 PNG 立繪備齊，否則用 SVG 回退
+  // 每個角色只探「通常」一張：W5 的產線是四個表情一起出，不會只缺其中一張。
+  // 缺圖就整個角色走 SVG，不做「PNG 與 SVG 混用」——混用會讓臉在兩種畫風之間跳。
+  async probeArt() {
+    this.hasArt = {};
+    await Promise.all(Object.entries(CHARA).map(async ([short, c]) => {
+      if (!c.art || !c.art['通常']) return;
+      try {
+        const res = await fetch('../' + c.art['通常'], {method: 'HEAD', cache: 'no-cache'});
+        if (res.ok) this.hasArt[short] = true;
+      } catch (e) { /* 沒檔就維持 SVG，不是錯誤 */ }
+    }));
+  },
+  artSrc(key, expr) {
+    const c = CHARA[key];
+    return '../' + (c.art[expr] || c.art['通常']);
+  },
+  show(key) {
+    const el = $('chara');
+    el.classList.remove('dim');
+    if (key === this.cur) return;
+    this.cur = key;
+    this.expr = '通常';
+    clearTimeout(this.exprTimer);
+    if (this.hasArt[key]) {
+      el.innerHTML = `<img src="${esc(this.artSrc(key, '通常'))}" alt="" class="breath">`;
+    } else {
+      el.innerHTML = charaSVG(key);
+    }
+    el.setAttribute('data-expr', '通常');
+    el.classList.remove('enter', 'swap', 'shake');
+    void el.offsetWidth;
+    el.classList.add('enter');
+    HUD.cur(key);
+  },
+  setExpr(expr) {
+    if (!expr || expr === this.expr) return;
+    this.expr = expr;
+    const el = $('chara');
+    // 過場：先下沉閃一下，在動作中段換臉，比直接切換自然
+    el.classList.remove('swap', 'enter', 'shake');
+    void el.offsetWidth;
+    el.classList.add('swap');
+    clearTimeout(this.exprTimer);
+    this.exprTimer = setTimeout(() => {
+      el.setAttribute('data-expr', expr);
+      // PNG 立繪換的是檔案；SVG 立繪換的是 data-expr 讓 CSS 切圖層
+      const img = el.querySelector('img');
+      if (img && this.cur) img.src = this.artSrc(this.cur, expr);
+    }, 90);
+  },
+  // 抖動掛在內層元素：表情切換會重設 #chara 的 class，掛同一層會被蓋掉看不到
+  shake() {
+    const inner = $('chara').querySelector('svg, img');
+    if (!inner) return;
+    inner.classList.remove('shake');
+    void inner.offsetWidth;
+    inner.classList.add('shake');
+  },
+  dim(on) { $('chara').classList.toggle('dim', on); },
+  place(place, time) {
+    const bg = $('bg');
+    if (place) bg.dataset.place = place;
+    if (time) bg.dataset.time = time;
+    this.photo(bg.dataset.place, bg.dataset.time);
+  },
+  // 背景圖：路徑模板在 config.assets.bgPath（例 art/bg/{place}_{time}.webp），docs/美術規格.md §2。
+  // 場所與時段來自 content，組進 CSS url() 之前只收小寫英文字母——其他字元一律當作沒有圖，
+  // 免得內容裡的 ")" 或引號跳出 url()（AGENTS.md 審查清單第 6 條）。
+  // 先用 Image 預載，成功才換上並淡入；失敗就記住這張沒有，之後同一張不再重抓，畫面維持 CSS 背景。
+  photoState: {},     // url → 'ok' | 'missing' | 'loading'
+  photoWant: null,    // 最後一次要求的 url：換場很快時，只讓最後那張生效
+  photo(place, time) {
+    const el = $('bg').querySelector('.photo');
+    const raw = CFG && CFG.assets && CFG.assets.bgPath;
+    // 模板也來自 content，同樣只收路徑安全字元
+    const tpl = typeof raw === 'string' && /^[A-Za-z0-9_\/.{}-]+$/.test(raw) ? raw : null;
+    const okName = s => typeof s === 'string' && /^[a-z]+$/.test(s);
+    if (!el || !tpl || !okName(place) || !okName(time)) { if (el) el.classList.remove('on'); this.photoWant = null; return; }
+    const url = '../' + tpl.replace('{place}', place).replace('{time}', time);
+    this.photoWant = url;
+    const show = () => {
+      if (this.photoWant !== url) return;
+      el.style.backgroundImage = `url("${url}")`;
+      el.classList.add('on');
+    };
+    const st = this.photoState[url];
+    if (st === 'ok') { show(); return; }
+    el.classList.remove('on');
+    if (st === 'missing' || st === 'loading') return;
+    this.photoState[url] = 'loading';
+    const img = new Image();
+    img.onload = () => { this.photoState[url] = 'ok'; show(); };
+    img.onerror = () => { this.photoState[url] = 'missing'; };
+    img.src = url;
+  }
+};
+
+// ===== 對話框：打字機出字＋自動朗讀＋字幕／文法 =====
+const Dialog = {
+  typing: false, waiting: false, full: '', timer: null, resolve: null, onDone: null, line: null, noSub: false,
+  // wait=true：字出完後要玩家再點一下才 resolve；false：字出完就 resolve（用於帶出題目）
+  // noSub=true：強制關字幕（聴解訓練），不受頂部開關影響
+  say(line, {wait: needTap = true, speak = true, noSub = false} = {}) {
+    this.line = line;
+    this.noSub = noSub;
+    const info = CHARA[line.spk] || SIDE[line.spk] || {name: line.spk, kana: '', color: '#ffb36b'};
+    if (CHARA[line.spk]) { Stage.show(line.spk); Stage.setExpr(line.emo); } else Stage.dim(true);
+    const nm = $('name');
+    nm.innerHTML = `${esc(info.name)}<small>${esc(info.kana)}</small>`;
+    // 具名旁白（characters.json 裡名字與假名都空的 side 角色）不顯示名牌
+    nm.hidden = !info.name && !info.kana;
+    nm.style.setProperty('--c', safeColor(info.color));
+    $('dialog').classList.remove('tray-mode');
+    $('gBtn').hidden = !(line.g && line.g.length) || noSub;
+    this.applySub();
+    clearTimeout(this.timer);
+    const ja = $('ja');
+    this.full = line.ja;
+    $('zh').textContent = line.zh || '';
+    ja.textContent = '';
+    $('next').classList.remove('on');
+    this.typing = true;
+    this.waiting = false;
+    if (speak) Voice.sayLine(line);
+    return new Promise(res => {
+      let i = 0;
+      this.onDone = () => {
+        if (needTap) { this.waiting = true; $('next').classList.add('on'); this.resolve = res; } else res();
+      };
+      const step = () => {
+        if (!this.typing) return;
+        i++;
+        ja.textContent = this.full.slice(0, i);
+        const ch = this.full[i - 1];
+        if (i % 2 === 1 && !$('dialog').classList.contains('nosub') && !/[、。…！？「」　\s]/.test(ch)) Sfx.type();
+        if (i >= this.full.length) { this.finish(); return; }
+        this.timer = setTimeout(step, /[、。！？…]/.test(ch) ? CFG.ui.typePunctMs : CFG.ui.typeMs);
+      };
+      step();
+    });
+  },
+  // 沒有 ja-JP 語音時不能隱藏字幕，否則玩家什麼都收不到
+  applySub() {
+    const hide = Voice.available && (this.noSub || !OPTS.sub);
+    $('dialog').classList.toggle('nosub', hide);
+    $('rBtn').hidden = !hide || !this.line;
+    $('tgSub').classList.toggle('lock', this.noSub);
+  },
+  // 聴解題播放中：對話框只留「字幕強制關閉」提示，不出字、不能點開文法
+  listen(on) {
+    this.noSub = on;
+    if (on) {
+      clearTimeout(this.timer);
+      this.typing = false;
+      this.waiting = false;
+      this.line = null;
+      $('name').innerHTML = '聴解<small>字幕強制關閉</small>';
+      $('name').hidden = false;
+      $('name').style.setProperty('--c', '#b5a2d8');
+      $('ja').textContent = '';
+      $('zh').textContent = '';
+      $('gBtn').hidden = true;
+      $('next').classList.remove('on');
+    }
+    this.applySub();
+    if (on) $('rBtn').hidden = true;
+  },
+  finish() {
+    clearTimeout(this.timer);
+    this.typing = false;
+    $('ja').textContent = this.full;
+    const cb = this.onDone;
+    this.onDone = null;
+    if (cb) cb();
+  },
+  // 點一下：還在打字→先出完；已出完→推進
+  tap() {
+    if (this.typing) { this.finish(); return; }
+    if (this.waiting) {
+      this.waiting = false;
+      $('next').classList.remove('on');
+      Sfx.tap();
+      const r = this.resolve;
+      this.resolve = null;
+      if (r) r();
+    }
+  }
+};
+
+function openGrammar(codes) {
+  $('glist').innerHTML = codes.map(c => GMAP[c]).filter(Boolean).map(g =>
+    `<div class="gi"><span class="code">${esc(g.code)}</span><div><b>${esc(g.form)}</b><span class="zh" lang="zh-Hant">${esc(g.zh)}</span></div><div class="ex">例：${esc(g.example_ja)}</div></div>`).join('');
+  $('gsheet').hidden = false;
+}
+
+// ===== HUD：天數、經營數字、三人好感度、飄字 =====
+const HUD = {
+  build() {
+    $('aff').innerHTML = LEADS.map(k => `<div class="a" data-k="${esc(k)}"><div class="t"><span>${esc(k)}</span><b>0</b></div><div class="bar"><div class="fill" style="background:${safeColor(CHARA[k].color)}"></div></div></div>`).join('');
+  },
+  // 查詢字串要自己跳脫：組 data-k 時用的是 HTML escape，選擇器吃的是另一套規則
+  row(k) {
+    const sel = window.CSS && CSS.escape ? CSS.escape(k) : String(k).replace(/["\\]/g, '\\$&');
+    return $('aff').querySelector(`[data-k="${sel}"]`);
+  },
+  aff(k, v, delta) {
+    const r = this.row(k);
+    if (!r) return;
+    r.querySelector('b').textContent = v;
+    r.querySelector('.fill').style.width = v + '%';
+    if (delta < 0) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
+  },
+  cur(k) { LEADS.forEach(x => { const r = this.row(x); if (r) r.classList.toggle('cur', x === k); }); },
+  stats(changed = []) {
+    const map = {fund: 'sFund', stu: 'sStu', rate: 'sRate'};
+    for (const [k, id] of Object.entries(map)) {
+      const el = $(id);
+      el.textContent = S[k];
+      if (changed.includes(k)) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    }
+  },
+  day(n) { $('day').textContent = `第${n}天`; }
+};
+function floatText(text, cls, i = 0) {
+  const d = document.createElement('div');
+  d.className = 'fl ' + cls;
+  d.textContent = text;
+  d.style.top = (34 + i * 7) + '%';
+  d.style.animationDelay = (i * 0.12) + 's';
+  $('float').appendChild(d);
+  setTimeout(() => d.remove(), 1700);
+}
+function toast(msg, ms = 2400) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.hidden = true; }, ms);
+}
+// ===== 設計值：全部在 content/config.json，引擎不留硬編數字 =====
+// NUM 是 CFG 的別名，讓既有的 NUM.aff.ok 這種寫法不必整批改；真正的正本是 config.json。
+let NUM = null;
+const STAT_NAME = {fund: '資金', stu: '學生', rate: '評價'};
+
+// ===== 狀態與存檔 =====
+// 存檔 schema 見 docs/工單-v1.2.md 附件 A §4：{chapter, scene, aff, econ, stats, wrongbook, flags}
+const S = {};
+function resetState() {
+  Object.assign(S, {
+    chapter: CHAPTER.chapter, scene: null, day: 1,
+    fund: NUM.start.fund, stu: NUM.start.stu, rate: NUM.start.rate,
+    aff: Object.fromEntries(LEADS.map(k => [k, NUM.start.aff])),
+    stats: {'文法': [0, 0], '讀解': [0, 0], '聴解': [0, 0]},
+    wrongbook: [], flags: {}, caseSolved: null, snap: null,
+    pending: null,       // 進行中角色場景尚未結算的答對數 {char, day, ok}
+    chapterStart: null,  // 本章開頭的狀態快照，BAD END「從本章重來」用
+    route: null          // 進了個別篇之後才有值（主角 short）；共通篇期間是 null
+  });
+  HUD.day(1);
+  HUD.stats();
+  LEADS.forEach(k => HUD.aff(k, S.aff[k], 0));
+}
+
+const Save = {
+  key() { return CFG.save.key; },
+  // 只存狀態，不存內容：換劇本後舊存檔的 scene id 可能不存在，載入時要驗
+  // withStart=false 用在「拍本章開頭快照」本身：快照裡不再包快照，避免一章套一章越存越大
+  // 回傳獨立副本：直接引用 S.aff／S.flags 等物件的話，之後答題與擴建會連章首快照一起改掉，BAD 重來就回不到章首
+  snapshot(withStart = true) {
+    return JSON.parse(JSON.stringify({v: 1, chapter: S.chapter, scene: S.scene, day: S.day,
+            econ: {fund: S.fund, stu: S.stu, rate: S.rate},
+            aff: S.aff, stats: S.stats, wrongbook: S.wrongbook,
+            flags: S.flags, caseSolved: S.caseSolved, route: S.route,
+            pending: S.pending, chapterStart: withStart ? S.chapterStart : null, at: Date.now()}));
+  },
+  write() {
+    if (!CFG.save.autosave) return;
+    try { localStorage.setItem(this.key(), JSON.stringify(this.snapshot())); }
+    catch (e) { console.warn('[save] 寫入失敗（可能是私密瀏覽或空間滿了）', e); }
+  },
+  read() {
+    try {
+      const raw = localStorage.getItem(this.key());
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return d && d.v === 1 && d.chapter ? d : null;
+    } catch (e) { console.warn('[save] 讀取失敗，當作沒有存檔', e); return null; }
+  },
+  clear() {
+    try { localStorage.removeItem(this.key()); }
+    catch (e) { console.warn('[save] 清除失敗，舊存檔可能還在', e); }
+  },
+  // 續玩：先建好一份預設狀態再把存檔疊上去，逐欄位驗型別。
+  // 直接採用存檔欄位的話，殘缺的舊檔（少了 econ、或新增角色後 aff 缺鍵）
+  // 會通過開場檢查、撐到續玩後才崩在別的地方。
+  restore(d) {
+    // 章首快照也走同一套逐欄位驗證、換成乾淨副本：原樣收下的話，壞掉的巢狀資料要等 BAD 重來才炸
+    const cs = d.chapterStart;
+    let start = null;
+    if (cs && typeof cs === 'object' && cs.v === 1 && cs.chapter === d.chapter) {
+      this.apply(cs);
+      start = this.snapshot(false);
+    }
+    this.apply(d);
+    S.chapterStart = start;
+    HUD.day(S.day);
+    HUD.stats();
+    LEADS.forEach(k => HUD.aff(k, S.aff[k], 0));
+  },
+  apply(d) {
+    resetState();
+    const num = (v, fallback) => (typeof v === 'number' && isFinite(v) ? v : fallback);
+    const econ = d.econ || {};
+    S.chapter = d.chapter;
+    S.scene = d.scene;
+    S.day = num(d.day, 1);
+    S.fund = num(econ.fund, NUM.start.fund);
+    S.stu = num(econ.stu, NUM.start.stu);
+    S.rate = num(econ.rate, NUM.start.rate);
+    for (const k of LEADS) S.aff[k] = num((d.aff || {})[k], NUM.start.aff);
+    for (const cat of Object.keys(S.stats)) {
+      const v = (d.stats || {})[cat];
+      if (Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number')) S.stats[cat] = v.slice();
+    }
+    // 文法帳裡指向已不存在的文法點（改過 grammar.json）就丟掉，免得自習室拿到空項目
+    // 只收字串且是 GMAP 自有的鍵：物件元素當鍵會在轉字串時丟錯，"__proto__" 之類會拿到原型而誤判存在
+    S.wrongbook = Array.isArray(d.wrongbook)
+      ? d.wrongbook.filter(c => typeof c === 'string' && Object.prototype.hasOwnProperty.call(GMAP, c)) : [];
+    S.flags = (d.flags && typeof d.flags === 'object') ? {...d.flags} : {};
+    S.caseSolved = typeof d.caseSolved === 'boolean' ? d.caseSolved : null;
+    // 路線只收 config.route.paths 裡真的有的鍵：改過路線表的舊存檔否則會把結局算在一個不存在的角色上
+    S.route = (typeof d.route === 'string' && Object.prototype.hasOwnProperty.call(routePaths(), d.route)) ? d.route : null;
+    // 續玩在角色場景的第 2、3 段開頭時，前幾段的答對數還沒結算，要帶回來，否則學校成果會少算。
+    // 答對數要是整數、且不超過這個角色本章的題數：1.5 或 1e308 會讓結算算出小數或無限大的成果
+    const p = d.pending;
+    const maxOk = (p && typeof p === 'object')
+      ? CHAPTER.scenes.filter(sc => sc.kind === 'scene' && sc.char === p.char)
+          .reduce((n, sc) => n + sc.lines.filter(l => l.choice).length, 0)
+      : 0;
+    S.pending = (p && typeof p === 'object' && LEADS.includes(p.char)
+                 && Number.isInteger(p.day) && p.day >= 1
+                 && Number.isInteger(p.ok) && p.ok >= 0 && p.ok <= maxOk)
+      ? {char: p.char, day: p.day, ok: p.ok} : null;
+    S.chapterStart = null;
+  }
+};
+
+function setStat(changes) {
+  for (const [k, d] of Object.entries(changes)) S[k] = Math.max(0, S[k] + d);
+  S.rate = Math.min(100, S.rate);
+  HUD.stats(Object.keys(changes));
+}
+function statText(changes) {
+  return Object.entries(changes).map(([k, d]) => `${STAT_NAME[k]} ${d > 0 ? '+' : ''}${d}${k === 'fund' ? '萬' : ''}`).join('、');
+}
+function changeAff(k, d, i = 0) {
+  const before = S.aff[k];
+  S.aff[k] = Math.min(NUM.aff.max, Math.max(NUM.aff.min, before + d));
+  const real = S.aff[k] - before;
+  HUD.aff(k, S.aff[k], d);
+  if (real !== 0) floatText(`${k} ♥ ${real > 0 ? '+' : ''}${real}`, real > 0 ? 'up' : 'down', i);
+  if (d > 0) Sfx.affUp();
+  else { Sfx.affDown(); if (Stage.cur === k) Stage.shake(); }
+}
+
+// ----- 題目卡共用 -----
+function clearPlay() {
+  $('play').innerHTML = '';
+  $('app').classList.remove('has-card');
+}
+function newCard(cls, html) {
+  const c = document.createElement('div');
+  c.className = 'card ' + cls;
+  c.innerHTML = html;
+  $('play').appendChild(c);
+  $('app').classList.add('has-card');
+  return c;
+}
+function cardButton(card, label) {
+  card.insertAdjacentHTML('beforeend', `<div style="margin-top:12px;text-align:center"><button type="button" class="btn main">${esc(label)}</button></div>`);
+  const b = card.lastElementChild.querySelector('button');
+  return new Promise(res => { b.onclick = () => { Sfx.tap(); res(); }; });
+}
+// 選項以 VN 選擇肢呈現；作答後用 locked（pointer-events:none）而非 disabled，拇指點選項區仍可推進對話
+function makeChoices(labels, disabled = false) {
+  const box = document.createElement('div');
+  box.id = 'choices';
+  $('play').appendChild(box);
+  let resolve;
+  const picked = new Promise(r => { resolve = r; });
+  const btns = labels.map((html, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    b.innerHTML = html;
+    b.disabled = disabled;
+    b.style.animationDelay = (i * 70) + 'ms';
+    b.onclick = () => { if (box.classList.contains('locked')) return; box.classList.add('locked'); resolve(i); };
+    box.appendChild(b);
+    return b;
+  });
+  return {picked, btns, enable() { btns.forEach(b => { b.disabled = false; }); }};
+}
+function head(q, tag) { return `<span class="tag">${esc(tag)}</span><span class="who">回應對象：${esc(q.chara)}</span>`; }
+// 線索卡的標題寫在 content/cases/*.json 的 clues[].label，引擎不知道線索是什麼
+function clueLabel(q) {
+  const cs = CASES[q.scene];
+  const c = cs && (cs.clues || []).find(x => x.ref === q.id);
+  return c ? c.label : '線索';
+}
+
+// 線索卡：先蓋著，玩家點「翻開線索」才翻面（翻開音＋翻轉動畫）
+async function flipOpen(card, label) {
+  card.insertAdjacentHTML('beforeend', `<div class="seal">◆ ${esc(label)} ◆<br><br><button type="button" class="btn main">翻開線索</button></div>`);
+  const seal = card.querySelector('.seal');
+  await new Promise(res => { seal.querySelector('button').onclick = res; });
+  Sfx.flip();
+  card.classList.remove('flip');
+  void card.offsetWidth;
+  card.classList.add('flip');
+  await wait(270);
+  seal.remove();
+}
+
+// ----- 各題型 -----
+async function qGrammar(q) {
+  const card = newCard('', head(q, '文法・你的回應') + `<div class="q">${esc(q.prompt).replace('（　　）', '<span class="blank">？</span>')}</div><div class="ask" lang="zh-Hant">選最自然的說法回應他</div>`);
+  const ch = makeChoices(q.options.map(esc));
+  return {card, ch, picked: await ch.picked};
+}
+
+// 並べ替え：片段在對話框內點選，依序填進題目卡的四格；判定只看★格（同 JLPT 規則）
+function qSort(q) {
+  const slots = [0, 1, 2, 3].map(k => `<span class="slot${k === q.star ? ' star' : ''}"></span>`).join('');
+  const card = newCard('', head(q, '文法・並べ替え回應') + `<div class="q">${esc(q.head)}${slots}${esc(q.tail)}</div><div class="ask" lang="zh-Hant">把你的回答排好：★要放哪一片？</div>`);
+  return new Promise(resolve => {
+    const slotEls = [...card.querySelectorAll('.slot')];
+    const place = [null, null, null, null];
+    const tray = $('tray');
+    tray.innerHTML = `<div class="chips">${q.options.map((o, i) => `<button type="button" class="chip" data-i="${i}">${esc(o)}</button>`).join('')}</div>`
+      + '<div class="trayrow"><span class="hint" lang="zh-Hant">點片段依序填入・點格子可退回</span><span><button type="button" class="btn sub" id="sortReset">重來</button> <button type="button" class="btn main" id="sortOk" disabled>決定</button></span></div>';
+    $('dialog').classList.add('tray-mode');
+    const chips = [...tray.querySelectorAll('.chip')];
+    const sync = () => {
+      slotEls.forEach((s, k) => { s.textContent = place[k] == null ? '' : q.options[place[k]]; s.classList.toggle('filled', place[k] != null); });
+      chips.forEach(c => c.classList.toggle('used', place.includes(+c.dataset.i)));
+      $('sortOk').disabled = place.includes(null);
+    };
+    chips.forEach(c => { c.onclick = () => { const k = place.indexOf(null); if (k < 0) return; place[k] = +c.dataset.i; Sfx.place(); sync(); }; });
+    slotEls.forEach((s, k) => { s.onclick = () => { if (place[k] == null) return; place[k] = null; Sfx.tap(); sync(); }; });
+    $('sortReset').onclick = () => { place.fill(null); Sfx.tap(); sync(); };
+    $('sortOk').onclick = () => {
+      slotEls.forEach(s => { s.onclick = null; });
+      $('dialog').classList.remove('tray-mode');
+      // 清空 tray：留著失效的片段與「決定」鈕只是被 CSS 藏起來，DOM 裡還點得到
+      tray.innerHTML = '';
+      resolve({card, place, picked: place[q.star]});
+    };
+    sync();
+  });
+}
+
+// 讀解：長段台詞說完後，本文留在卡上可回看再答（不受字幕開關影響）
+async function qReading(q) {
+  const clue = q.type === '線索讀解';
+  const card = newCard(clue ? 'clue' : '', head(q, clue ? '案件・線索' : '讀解・他的意思是'));
+  if (clue) await flipOpen(card, clueLabel(q));
+  card.insertAdjacentHTML('beforeend', `<div class="passage">${esc(q.passage.map(id => LINE[id].ja).join('\n'))}</div><div class="ask">${esc(q.ask)}</div>`);
+  const ch = makeChoices(q.options.map(esc));
+  return {card, ch, picked: await ch.picked};
+}
+
+function scriptHtml(q) {
+  return '<div class="script">' + q.passage.map(id => LINE[id]).map(l => `<p><span class="sp">${esc(l.spk)}</span>${esc(l.ja)}</p>`).join('') + '</div>';
+}
+// 聴解：強制關字幕，按鈕播放（可重播），播完才能作答；無 ja-JP 語音時退回讀稿模式
+async function qListen(q) {
+  const clue = q.type === '線索聴解';
+  const card = newCard(clue ? 'clue' : '', head(q, clue ? '案件・線索' : '聴解') + '<span class="tag mode">字幕強制關閉</span>');
+  if (clue) await flipOpen(card, clueLabel(q));
+  // 自習室的模擬聴解測驗照正式考試：只播一次，而且播完才顯示題目與選項（使用者裁決 2026-10-06，收單 §9-5）。
+  // 題目與選項是「播完才建」而不是先畫好再藏——藏著的仍在 DOM 裡，檢查元素或讀屏看得到。
+  const once = Study.examOnce;
+  card.insertAdjacentHTML('beforeend', `<div class="ask"></div><div class="listen"></div><div class="scriptBox"></div>`);
+  const showAsk = () => { card.querySelector('.ask').textContent = q.ask; };
+  if (!once) showAsk();
+  // 不發 voiceschanged 的瀏覽器可能到這時才載好語音，聴解題前再確認一次
+  if (!Voice.available && await Voice.waitReady(400)) {
+    Voice.on = true;
+    $('tgSub').classList.remove('lock');
+  }
+  const readMode = () => {
+    card.querySelector('.tag.mode').textContent = '讀稿模式';
+    card.querySelector('.scriptBox').innerHTML = scriptHtml(q);
+    card.querySelector('.listen').innerHTML = '';
+  };
+  if (!Voice.available) {
+    readMode();
+    showAsk();
+    const ch = makeChoices(q.options.map(esc));
+    return {card, ch, picked: await ch.picked};
+  }
+  Dialog.listen(true);
+  // 一般練習：選項先建好（鎖著）、播完解鎖；模擬考：播完才建
+  let ch = once ? null : makeChoices(q.options.map(esc), true);
+  let chReady;
+  const chMade = new Promise(r => { chReady = r; });
+  if (ch) chReady(ch);
+  const box = card.querySelector('.listen');
+  box.innerHTML = '<button type="button" class="btn play">▶ 再生</button>'
+    + `<span class="hint" lang="zh-Hant">${once ? '播完才顯示題目與選項・只播一次' : '播完才能作答・可重播'}</span>`;
+  const btn = box.querySelector('.play');
+  const lines = q.passage.map(id => LINE[id]).map(l => ({sp: l.spk, text: l.ja, id: l.id}));
+  let fallback = null;
+  const finished = err => {
+    clearTimeout(fallback);
+    btn.classList.remove('on');
+    btn.textContent = once ? '（再生済み）' : '↻ もう一回';
+    if (once) btn.disabled = true;
+    // 播放失敗（非重播造成的中斷）就改讀稿，玩家仍能作答
+    if (err && err !== 'interrupted' && err !== 'canceled') readMode();
+    // finished 可能被呼叫兩次（保險計時器＋遲到的 onend），選項只能建一次
+    if (!ch) {
+      showAsk();
+      ch = makeChoices(q.options.map(esc));
+      chReady(ch);
+    } else ch.enable();
+  };
+  btn.onclick = () => {
+    // 模擬考「只播一次」：按下的瞬間就鎖，不能等播完才鎖——連按兩次會重新 speak()，
+    // 等於重播（2026-09-26 程式驗證 中-5）。
+    if (once) {
+      if (btn.disabled) return;
+      btn.disabled = true;
+    }
+    btn.classList.add('on');
+    btn.textContent = '■ 再生中…';
+    Voice.speak(lines, finished);
+    // 保險：少數瀏覽器 onend 不觸發，依字數估算時間後照樣開放作答
+    clearTimeout(fallback);
+    fallback = setTimeout(() => finished(null), lines.reduce((n, l) => n + l.text.length, 0) * 200 + 4000);
+  };
+  const picked = await (await chMade).picked;
+  Voice.stop();
+  clearTimeout(fallback);
+  Dialog.listen(false);
+  return {card, ch, picked};
+}
+
+// 指認：人物卡；誤判→三人好感度各小扣，播該案件指定的提示台詞後可再選一次
+async function qIdentify(q) {
+  const card = newCard('', `<span class="tag">案件・指認</span><div class="ask">${esc(q.ask)}</div><div class="suspects">`
+    + q.cards.map((p, i) => `<button type="button" class="sus" data-i="${i}"><div class="face"></div><b>${esc(p.name)}</b>${esc(p.role)}<br>${esc(p.note)}</button>`).join('') + '</div>');
+  const btns = [...card.querySelectorAll('.sus')];
+  for (let tries = 0; tries < CFG.case.tries; tries++) {
+    const i = await new Promise(res => btns.forEach(b => { b.onclick = () => res(+b.dataset.i); }));
+    btns.forEach(b => { b.onclick = null; });
+    if (i === q.answer) {
+      btns[i].classList.add('right');
+      Sfx.correct();
+      card.insertAdjacentHTML('beforeend', '<div class="mark ok">○</div>');
+      return true;
+    }
+    btns[i].classList.add('wrong');
+    btns[i].disabled = true;
+    Sfx.wrong();
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    LEADS.forEach((k, n) => changeAff(k, NUM.aff.caseMiss, n));
+    // 提示不等點擊：玩家讀完提示可直接點人物卡重選，不必先點對話框
+    if (tries === 0) {
+      const cs = CASES[q.scene];
+      const hint = cs && cs.scripts.hint ? poolLines(cs.scripts.hint)[0] : null;
+      if (hint) Dialog.say(hint, {wait: false});
+    }
+  }
+  btns[q.answer].classList.add('right');
+  card.insertAdjacentHTML('beforeend', '<div class="mark ng">×</div>');
+  return false;
+}
+
+function correctText(q) {
+  if (q.type === '文法回應') return q.prompt.replace('（　　）', q.options[q.answer]);
+  if (q.type === '並べ替え回應') return q.head + q.order.map(i => q.options[i]).join('') + q.tail;
+  return `正解は、${q.options[q.answer]}。`;
+}
+
+function showVerdict(q, r, ok) {
+  const card = r.card;
+  if (r.ch) {
+    r.ch.btns[q.answer].classList.add('right');
+    if (!ok && r.ch.btns[r.picked]) r.ch.btns[r.picked].classList.add('wrong');
+  }
+  if (r.place) card.querySelectorAll('.slot')[q.star].classList.add(ok ? 'right' : 'wrong');
+  const blank = card.querySelector('.blank');
+  if (blank) blank.textContent = q.options[q.answer];
+  card.insertAdjacentHTML('beforeend', `<div class="mark ${ok ? 'ok' : 'ng'}">${ok ? '○' : '×'}</div>`);
+  card.classList.remove('flash', 'shake', 'flip');
+  void card.offsetWidth;
+  card.classList.add(ok ? 'flash' : 'shake');
+  // 只放 grammar.json 裡真的有的 code：缺的話 GMAP[c] 是 undefined，會整個解說炸掉
+  const chips = (q.grammar || []).filter(c => GMAP[c])
+    .map(c => `<button type="button" class="gchip" data-g="${esc(c)}">${esc(GMAP[c].form)}</button>`).join(' ');
+  const ex = document.createElement('div');
+  ex.className = 'explain';
+  ex.lang = 'zh-Hant';
+  ex.innerHTML = `<div><b>解說｜</b>${esc(q.explain.short)}</div>${chips ? `<div style="margin-top:6px">${chips}</div>` : ''}`
+    + `<button type="button" class="more">▸ 點此展開完整解說</button><div class="full" hidden>${esc(q.explain.full)}${/聴解/.test(q.type) ? scriptHtml(q) : ''}</div>`;
+  const more = ex.querySelector('.more');
+  const full = ex.querySelector('.full');
+  more.onclick = () => {
+    full.hidden = !full.hidden;
+    more.textContent = full.hidden ? '▸ 點此展開完整解說' : '▾ 收合解說';
+    if (!full.hidden) ex.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  };
+  card.appendChild(ex);
+  requestAnimationFrame(() => ex.scrollIntoView({block: 'nearest', behavior: 'smooth'}));
+}
+
+// 反應：答對＝嬉しい台詞＋好感度上升；答錯＝困った台詞＋好感度下降＋立繪與數字抖動＋他重唸正確句
+// 反應：答對＝嬉しい台詞＋好感度上升；答錯＝困った台詞＋好感度下降＋立繪與數字抖動＋他重唸正確句
+async function react(q, ok) {
+  const k = q.chara;
+  if (ok) {
+    Sfx.correct();
+    changeAff(k, NUM.aff.ok);
+    await Dialog.say(pick(poolLines('reaction_ok', k), 'ok' + k));
+    return;
+  }
+  Sfx.wrong();
+  changeAff(k, NUM.aff.ng);
+  await Dialog.say(pick(poolLines('reaction_ng', k), 'ng' + k));
+  // 這句帶 id `ans_<題id>`，由 gen/tts_render.py 預錄（聲庫見 gen/voice_map.json 的「正解範讀」）。
+  // 原本沒有 id、一律走瀏覽器 TTS＝使用者回報的機械音（2026-10-04）；缺檔時仍退回 TTS，不會無聲。
+  await Dialog.say(makeLine(k, correctText(q), '（他把正確說法唸了一次）', '通常', q.grammar, `ans_${q.id}`));
+}
+
+async function askQuestion(q) {
+  if (q.type === '指認') { S.caseSolved = await qIdentify(q); return S.caseSolved; }
+  let r;
+  if (q.type === '文法回應') r = await qGrammar(q);
+  else if (q.type === '並べ替え回應') r = await qSort(q);
+  else if (/讀解/.test(q.type)) r = await qReading(q);
+  else r = await qListen(q);
+  const ok = r.picked === q.answer;
+  const st = S.stats[q.cat];
+  if (st) { st[1]++; if (ok) st[0]++; }
+  // 文法帳：答錯的文法點收進 wrongbook 給 W3 自習室的錯題重練用
+  if (!ok) for (const code of (q.grammar || [])) if (!S.wrongbook.includes(code)) S.wrongbook.push(code);
+  showVerdict(q, r, ok);
+  await react(q, ok);
+  return ok;
+}
+
+// ----- 場景：全部由 content/script/chNN.json 驅動，引擎不知道任何劇情 -----
+// 聴解題的 passage 台詞不走一般流程（避免先被字幕洩題），由題目強制關字幕播放
+async function runScene(sc) {
+  if (sc.place) Stage.place(sc.place, sc.time);
+  const listenIds = new Set(BANK.filter(q => q.scene === sc.id && /聴解/.test(q.type)).flatMap(q => q.passage || []));
+  const chara = sc.char;
+  let okCount = 0;
+  for (const line of sc.lines) {
+    if (listenIds.has(line.id)) continue;
+    clearPlay();
+    const q = line.choice ? QMAP[line.choice] : null;
+    await Dialog.say(line, {wait: !q});
+    if (!q) continue;
+    await wait(150);
+    if (await askQuestion(q)) okCount++;
+    // 這裡刻意不存檔：存檔粒度是「scene 起點」（工單附件 A §4 的 schema 沒有 step）。
+    // 題後再存會讓續玩從 scene 開頭重跑已計過分的題目，好感度與答題統計重複累加。
+    // 好感度歸 0：他當天的場景提前結束，一句冷淡收尾，遊戲繼續
+    if (chara && S.aff[chara] <= 0) {
+      clearPlay();
+      const cold = poolLines('cold', chara)[0];
+      if (cold) await Dialog.say(cold);
+      return {okCount, cold: true};
+    }
+  }
+  return {okCount};
+}
+
+async function sceneReward(chara, okCount) {
+  if (!okCount || !NUM.reward[chara]) return;
+  const gain = Object.fromEntries(Object.entries(NUM.reward[chara]).map(([k, v]) => [k, v * okCount]));
+  setStat(gain);
+  Sfx.build();
+  floatText('學校 ' + statText(gain), 'gain');
+  toast(`${CHARA[chara].name} 的場景成果：${statText(gain)}`);
+  await wait(900);
+}
+
+async function runMorning(sc) {
+  clearPlay();
+  Stage.place(sc.place || 'office', sc.time || 'morning');
+  S.day = sc.day || S.day;
+  HUD.day(S.day);
+  S.snap = {fund: S.fund, stu: S.stu, rate: S.rate};
+  toast(`第 ${S.day} 天・早上`);
+  newCard('report', `<span class="tag">第 ${S.day} 天・經營報告</span><table><tr><td>資金</td><td>${S.fund} 萬</td></tr><tr><td>在籍學生</td><td>${S.stu} 人</td></tr><tr><td>評價</td><td>${S.rate} / 100</td></tr></table><div class="hint" lang="zh-Hant">答對→角色場景結尾學校得到好處；每晚結算學費與支出。</div>`);
+  for (const l of sc.lines) await Dialog.say(l);
+}
+
+function delta(k) {
+  const d = S[k] - S.snap[k];
+  return d ? `<span class="d ${d > 0 ? 'p' : 'm'}">${d > 0 ? '+' : ''}${d}</span>` : '';
+}
+
+async function runNight(sc) {
+  clearPlay();
+  Stage.place(sc.place || 'office', sc.time || 'night');
+  if (!S.snap) S.snap = {fund: S.fund, stu: S.stu, rate: S.rate};
+  const income = S.stu * NUM.nightly.perStudent;
+  setStat({fund: income - NUM.nightly.fixed});
+  newCard('report', `<span class="tag">第 ${S.day} 天・晚間結算</span><table>`
+    + `<tr><td>學費收入（${S.stu} 人 × ${NUM.nightly.perStudent} 萬）</td><td>+${income} 萬</td></tr><tr><td>固定支出</td><td>−${NUM.nightly.fixed} 萬</td></tr>`
+    + `<tr><td>資金</td><td>${S.fund} 萬${delta('fund')}</td></tr><tr><td>學生</td><td>${S.stu} 人${delta('stu')}</td></tr><tr><td>評價</td><td>${S.rate}${delta('rate')}</td></tr></table>`);
+  for (const l of sc.lines) await Dialog.say(l);
+}
+
+// 擴建：品項與價錢全在 config.builds，加一種擴建不必動引擎
+async function runBuild(ref) {
+  const b = NUM.builds[ref];
+  if (!b || S.flags[b.flag]) return;
+  clearPlay();
+  const can = S.fund >= b.cost;
+  const card = newCard('report', `<span class="tag">擴建</span><div class="q" lang="zh-Hant">${esc(b.ask)}費用 ${b.cost} 萬（目前 ${S.fund} 萬）</div><div class="hint" lang="zh-Hant">${esc(b.hint)}${can ? '' : '——資金不足，這次蓋不起。'}</div>`
+    + `<div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button type="button" class="btn main" id="bYes" ${can ? '' : 'disabled'}>蓋（−${b.cost} 萬）</button><button type="button" class="btn sub" id="bNo">先不蓋</button></div>`);
+  const yes = await new Promise(res => { card.querySelector('#bYes').onclick = () => res(true); card.querySelector('#bNo').onclick = () => res(false); });
+  if (!yes) { Sfx.tap(); return; }
+  setStat({fund: -b.cost});
+  S.flags[b.flag] = true;
+  // 自習室蓋好就永久解鎖（存檔清掉後仍然能從標題進去練）
+  if (b.flag === 'study') Study.unlock();
+  Sfx.build();
+  toast(`${b.label}完工！${b.hint}`);
+  await wait(600);
+}
+
+// 案件：線索與嫌疑人全在 content/cases/*.json，引擎只跑流程
+async function runCase(sc) {
+  const cs = CASES[sc.id];
+  clearPlay();
+  if (cs) toast(`事件發生：${cs.title}`);
+  await runScene(sc);
+  clearPlay();
+  if (!cs) return;
+  if (S.caseSolved) {
+    const eff = cs.effects.solved;
+    Object.entries(eff.aff || {}).forEach(([k, d], i) => changeAff(k, d, i));
+    setStat(eff.stats || {});
+    toast(`破案！${statText(eff.stats || {})}`);
+    for (const l of poolLines(cs.scripts.solve)) await Dialog.say(l);
+  } else {
+    // 好感度在 qIdentify 的每次誤判就扣過了（各 −4，最多兩次）。這裡再扣一次會變成
+    // 每人 −12，比 P0 的 −8 重，屬手感回歸。失敗結算只動經營數字。
+    const eff = cs.effects.failed;
+    setStat(eff.stats || {});
+    toast(`沒能破案……${statText(eff.stats || {})}`);
+    for (const l of poolLines(cs.scripts.fail)) await Dialog.say(l);
+  }
+}
+
+// 擴建後才有的訓練場景：強制關字幕播最後一句，再揭曉字幕；不計分
+async function runBooth(sc) {
+  clearPlay();
+  Stage.place(sc.place || 'radio', sc.time || 'evening');
+  const ls = sc.lines;
+  if (!ls.length) return;
+  for (let i = 0; i < ls.length - 1; i++) await Dialog.say(ls[i]);
+  const last = ls[ls.length - 1];
+  await Dialog.say(last, {noSub: true});
+  const who = CHARA[last.spk] ? CHARA[last.spk].name : '訓練';
+  const card = newCard('', `<span class="tag">${esc(who)}・訓練（不計分）</span><div class="hint" lang="zh-Hant">剛才那句的字幕：</div><div class="passage">${esc(last.ja)}</div><div class="hint" lang="zh-Hant">${esc(last.zh)}</div>`
+    + (Voice.available ? '<div style="margin-top:8px"><button type="button" class="btn play" id="boothRe">↻ 再聽一次</button></div>' : ''));
+  if (Voice.available) card.querySelector('#boothRe').onclick = () => Voice.sayLine(last);
+  await cardButton(card, '聽懂了，繼續');
+}
+
+// ----- 路線（個別篇）-----
+// config.route.paths ＝ {主角 short: [章 id…]}。共通篇（config.chapters）跑完後依好感度最高者接上對應的路線，
+// 路線跑完最後一章就是結局。路線表是空的（個別篇還沒寫）時，共通篇結束會走「待續」卡。
+function routePaths() {
+  const p = (CFG.route || {}).paths;
+  return (p && typeof p === 'object') ? p : {};
+}
+function routeChapters(route) {
+  const v = routePaths()[route];
+  return Array.isArray(v) ? v.filter(c => typeof c === 'string') : [];
+}
+// 存檔可能停在共通篇或任一條路線的章，開場驗證要認得全部
+function allChapters() {
+  return [...(Array.isArray(CFG.chapters) ? CFG.chapters : []),
+          ...Object.keys(routePaths()).flatMap(routeChapters)];
+}
+
+// scene.requires 的兩種寫法：
+//   flags.<name>          擴建蓋了沒（既有）
+//   fund>=200／stu>=20／rate>=60／aff.蓮>=70   經營數值或好感度門檻（v1.3 第 1 階段新增，個別篇用）
+// 看不懂的條件一律視為不成立並留 console 紀錄——靜默放行會讓寫錯的條件悄悄把整段演出去。
+const REQ_STAT = /^(fund|stu|rate)\s*(>=|<=|>|<|==)\s*(-?\d+(?:\.\d+)?)$/;
+const REQ_AFF = /^aff\.(.+?)\s*(>=|<=|>|<|==)\s*(-?\d+(?:\.\d+)?)$/;
+function meetsRequire(expr) {
+  if (!expr) return true;
+  if (typeof expr !== 'string') { console.warn('[requires] 條件不是字串，整段場景跳過', expr); return false; }
+  const e = expr.trim();
+  if (e.startsWith('flags.')) return !!S.flags[e.slice(6)];
+  const cmp = (a, op, b) => (op === '>=' ? a >= b : op === '<=' ? a <= b : op === '>' ? a > b : op === '<' ? a < b : a === b);
+  let m = REQ_STAT.exec(e);
+  if (m) return cmp(Number(S[m[1]]) || 0, m[2], Number(m[3]));
+  m = REQ_AFF.exec(e);
+  if (m) return cmp(Number(S.aff[m[1]]) || 0, m[2], Number(m[3]));
+  console.warn(`[requires] 看不懂的條件 ${JSON.stringify(expr)}，整段場景跳過`);
+  return false;
+}
+
+// 路線分歧與結局都看好感度最高者。同分時取該角色技能的正答率高者（工單 §2），
+// 正答率也相同才落回 LEADS 的排列順序。
+function topChara() {
+  const SKILL_CAT = {grammar: '文法', reading: '讀解', listening: '聴解'};
+  const acc = k => {
+    const cat = SKILL_CAT[(CHARA[k] || {}).skill];
+    const v = cat && S.stats[cat];
+    return v && v[1] ? v[0] / v[1] : 0;
+  };
+  let best = null;
+  for (const k of LEADS) {
+    if (best === null) { best = k; continue; }
+    if (S.aff[k] > S.aff[best]) { best = k; continue; }
+    if (S.aff[k] === S.aff[best] && CFG.route.tiebreak === 'skillAccuracy' && acc(k) > acc(best)) best = k;
+  }
+  return best;
+}
+
+async function runSpecial() {
+  const top = S.route || topChara();   // 個別篇期間固定是該路線的角色
+  if (!top || S.aff[top] <= 0) { toast('今天三個人都沒有多說什麼……', 3000); await wait(1600); return; }
+  clearPlay();
+  const sc = CHAPTER.scenes.find(s => s.kind === 'pool' && s.pool === 'special' && s.char === top);
+  // 找不到池就什麼都不演，畫面會直接跳到晚間結算；靜默回退最難查，至少在主控台留下紀錄
+  if (!sc || !sc.lines.length) {
+    console.warn(`[special] 好感度最高者的 special 池缺漏或為空，本次特別事件跳過（章 ${CHAPTER.chapter}）`);
+    return;
+  }
+  const bySkill = {grammar: 'class', reading: 'office', listening: 'radio'};
+  Stage.place(sc.place || bySkill[CHARA[top].skill] || 'office', 'evening');
+  toast(`${CHARA[top].name} 好像有話想對你說……`);
+  for (const l of sc.lines) await Dialog.say(l);
+}
+
+// 結局：ch00 只用稱號結算；W3 起依 config.ending.goodThreshold 分 GOOD／NORMAL，
+// 評價跌到 config.bad.rateFloor 以下則走共通 BAD。
+function endingKind(top) {
+  if (S.rate <= CFG.bad.rateFloor) return 'BAD';
+  return top && S.aff[top] >= CFG.ending.goodThreshold ? 'GOOD' : 'NORMAL';
+}
+
+async function runFinal() {
+  clearPlay();
+  Stage.place('class', 'night');
+  const cats = Object.entries(S.stats);
+  const ok = cats.reduce((n, [, v]) => n + v[0], 0);
+  const all = cats.reduce((n, [, v]) => n + v[1], 0);
+  const rate = all ? ok / all : 0;
+  // 稱號級距在 config.titles（由高到低，第一個 min 以下者為保底），引擎不知道稱號叫什麼
+  const tiers = (CFG.titles || []).filter(t => rate >= t.min);
+  const title = tiers.length ? tiers[0] : (CFG.titles || [])[(CFG.titles || []).length - 1] || {ja: '', zh: ''};
+  // 結局看的是玩家實際走的那條路線；共通篇就結束（ch00 那種）才落回好感度最高者
+  const top = S.route || topChara();
+  const kind = endingKind(top);
+  const pct = v => v[1] ? `${v[0]}/${v[1]}（${Math.round(v[0] / v[1] * 100)}%）` : '—';
+  const card = newCard('res', `<span class="tag">${esc(CHAPTER.title)}・結果</span><div class="title">${esc(title.ja)}<div class="hint" lang="zh-Hant">稱號｜${esc(title.zh)}　結局｜${esc(kind)}</div></div>`
+    + `<div class="grid"><div><b>${S.fund}</b>資金（萬）</div><div><b>${S.stu}</b>學生</div><div><b>${S.rate}</b>評價</div></div>`
+    + cats.map(([k, v]) => `<div class="abar" lang="zh-Hant"><span style="width:3em">${esc(k)}</span><span>${pct(v)}</span></div>`).join('')
+    + `<div class="abar" lang="zh-Hant"><span style="width:3em">案件</span><span>${S.caseSolved === null ? '—' : S.caseSolved ? '破案' : '未破案'}</span></div>`
+    + LEADS.map(k => `<div class="abar"><span style="width:3em">${esc(k)}</span><i><s style="width:${Number(S.aff[k]) || 0}%;background:${safeColor(CHARA[k].color)}"></s></i><b>${Number(S.aff[k]) || 0}</b>${k === top ? ' ♥' : ''}</div>`).join('')
+    + (S.wrongbook.length ? `<div class="hint" lang="zh-Hant" style="margin-top:8px">文法帳收了 ${S.wrongbook.length} 個答錯的文法點（W3 自習室會用到）</div>` : ''));
+  // 結局台詞：先找該結局種類專屬的池（ending_good／ending_normal），沒有才退回共用的 ending 池。
+  // 個別篇兩種結局的台詞不同，ch00 那種只有一個 ending 池的舊內容也還是能用。
+  // 池裡有幾句就播幾句（最後一句不等點擊，接著就是「再玩一次」按鈕）。
+  // 原本只取 [0]，第 2、3 句是死內容；個別篇的 GOOD／NORMAL 差別全在這個池裡，
+  // 一句 60 字裝不下一條路線的收束（2026-09-25 ren3 交稿時發現）。
+  const kindPool = poolLines(`ending_${String(kind).toLowerCase()}`, top);
+  const ends = kindPool.length ? kindPool : poolLines('ending', top);
+  for (let i = 0; i < ends.length; i++) await Dialog.say(ends[i], {wait: i < ends.length - 1});
+  Save.clear();
+  await cardButton(card, '再玩一次　▶');
+}
+
+async function runBadEnding() {
+  clearPlay();
+  Stage.place('office', 'night');
+  const b = CFG.bad || {};
+  const card = newCard('res', `<span class="tag">BAD END</span><div class="title">${esc(b.titleJa || '')}`
+    + `<div class="hint" lang="zh-Hant">${esc(b.titleZh || '')}</div></div>`
+    + `<div class="hint" lang="zh-Hant">${esc(b.note2 || '')}</div>`);
+  Save.clear();
+  await cardButton(card, b.retry || '從本章重來　▶');   // cardButton 內部會 esc，這裡不能再轉一次
+}
+
+// ----- 章節主迴圈 -----
+// scenes[] 的順序就是流程；events[] 用 after 掛在某個 scene 之後。
+// 引擎只認得 kind 與 event.type 這兩組值域，劇情全在 JSON。
+// 角色場景＝同一角色、同一天、連續的 kind:"scene"（大綱 v2：場景可切 2–3 段）。
+// 分層結算：段末只有好感度與飄字（答題當下就發生）；學生／資金／評價在整個角色場景結束時才結算一次，
+// 結算前的答對數暫存在 S.pending（會進存檔），晚結算再匯總當日。
+function sameGroup(sc, g) {
+  return !!g && sc.kind === 'scene' && sc.char === g.char && (sc.day || S.day) === g.day;
+}
+
+async function settlePending() {
+  const p = S.pending;
+  S.pending = null;
+  if (p) await sceneReward(p.char, p.ok);
+}
+
+// 角色場景 g 在 seq[i] 之後還有沒有段：'yes' 下一段可以跑｜'locked' 後面還有段但尚未解鎖｜'no' 已經結束
+function groupAhead(seq, i, g, runnable) {
+  let locked = false;
+  for (let j = i + 1; j < seq.length; j++) {
+    const s = seq[j];
+    if (sameGroup(s, g)) {
+      if (runnable(s)) return 'yes';
+      locked = true;
+    } else if (runnable(s)) break;
+  }
+  return locked ? 'locked' : 'no';
+}
+
+// 回傳 'done'（正常跑完）｜'final'（跑了 final 事件，整局結束）｜'bad'（評價跌到 bad.rateFloor 以下）
+async function runChapter(fromScene) {
+  const seq = CHAPTER.scenes.filter(s => s.kind !== 'pool');
+  // requires：旗標或經營數值門檻（meetsRequire），條件不成立就整個 scene 跳過
+  const runnable = sc => meetsRequire(sc.requires);
+  let started = !fromScene;
+  if (started) S.chapterStart = Save.snapshot(false);
+  let skipGroup = null;   // 好感度歸 0 提前收尾的角色場景：同組剩下的段一起跳過
+  for (let i = 0; i < seq.length; i++) {
+    const sc = seq[i];
+    if (!started) {
+      if (sc.id !== fromScene) continue;
+      started = true;
+    }
+    if (!runnable(sc)) continue;
+    if (skipGroup && sameGroup(sc, skipGroup)) continue;
+    skipGroup = null;
+    // 保險：上一個角色場景沒在自己的最後一段結算到（例如後面的段在事件後才解鎖又沒解鎖），進別的場景前補結算
+    if (S.pending && !sameGroup(sc, S.pending)) await settlePending();
+    S.scene = sc.id;
+    if (sc.day) S.day = sc.day;
+    Save.write();
+    if (sc.kind === 'morning') await runMorning(sc);
+    else if (sc.kind === 'night') await runNight(sc);
+    else if (sc.kind === 'case') await runCase(sc);
+    else if (sc.kind === 'booth') await runBooth(sc);
+    else {
+      const r = await runScene(sc);
+      if (sc.char) {
+        if (!S.pending) S.pending = {char: sc.char, day: sc.day || S.day, ok: 0};
+        S.pending.ok += r.okCount;
+        if (r.cold) skipGroup = {char: sc.char, day: sc.day || S.day};
+        // 角色場景結束（沒有下一段，或他已冷淡收尾）才結算學校成果。
+        // 後面的段還沒解鎖時先不結算，等本段後的事件跑完再看：build 可能正好解鎖下一段，先結算會把一個角色場景拆成兩次
+        if (r.cold || groupAhead(seq, i, S.pending, runnable) === 'no') await settlePending();
+      }
+    }
+
+    for (const ev of (CHAPTER.events || [])) {
+      if (ev.after !== sc.id) continue;
+      if (ev.type === 'build') await runBuild(ev.ref);
+      else if (ev.type === 'special') await runSpecial();
+      else if (ev.type === 'final') {
+        // final＝整局結束：進行中的角色場景先結算進結局數字；跑完立刻收，不再跑後面的事件與場景，也不會再寫回剛清掉的存檔
+        await settlePending();
+        await runFinal();
+        return 'final';
+      }
+    }
+    if (S.pending && sameGroup(sc, S.pending) && groupAhead(seq, i, S.pending, runnable) !== 'yes') await settlePending();
+    // 評價跌到 bad.rateFloor 以下＝學校倒閉，共通 BAD：停在這裡讓玩家從本章重來
+    if (S.rate <= CFG.bad.rateFloor) { await runBadEnding(); return 'bad'; }
+  }
+  await settlePending();
+  return 'done';
+}
+
+// 目前做好的章節到此為止（後面的章還沒寫）：顯示結束卡，回到開頭
+async function runContentEnd() {
+  clearPlay();
+  const card = newCard('res', `<span class="tag">${esc(CHAPTER.title)}・結束</span><div class="title">待續</div>`
+    + `<div class="hint" lang="zh-Hant">目前完成的章節到此為止。資金 ${S.fund} 萬／學生 ${S.stu} 人／評價 ${S.rate}</div>`);
+  Save.clear();
+  await cardButton(card, '回到開頭　▶');
+}
+
+// 下一章：共通篇照 config.chapters 走；最後一章跑完依好感度最高者分歧到個別篇（config.route.paths）並記進 S.route。
+// 回傳 null＝沒有下一章（個別篇跑完＝結局；路線還沒寫＝待續卡）。
+function nextChapter() {
+  if (S.route) {
+    const seq = routeChapters(S.route);
+    return seq[seq.indexOf(CHAPTER.chapter) + 1] || null;
+  }
+  const common = Array.isArray(CFG.chapters) ? CFG.chapters : [];
+  const i = common.indexOf(CHAPTER.chapter);
+  if (i >= 0 && i + 1 < common.length) return common[i + 1];
+  const top = topChara();
+  const seq = top ? routeChapters(top) : [];
+  if (!seq.length) return null;
+  S.route = top;
+  return seq[0];
+}
+
+// 章節推進：config.chapters 的順序就是共通篇的順序，接著分歧進個別篇；
+// 狀態（好感度、經營、旗標、文法帳、路線）一路帶過去
+async function runGame(resume) {
+  if (resume) {
+    if (CHAPTER.chapter !== resume.chapter) await loadChapter(resume.chapter);
+    Save.restore(resume);
+  } else {
+    if (CHAPTER.chapter !== CFG.chapters[0]) await loadChapter(CFG.chapters[0]);
+    resetState();
+  }
+  let from = resume ? resume.scene : null;
+  for (;;) {
+    await Voice.probeFiles();
+    await Stage.probeArt();
+    const result = await runChapter(from);
+    from = null;
+    if (result === 'bad') {
+      // 從本章重來：回到本章開頭的快照；沒有快照（理論上不會）就整局重來
+      if (!S.chapterStart) return;
+      Save.restore(S.chapterStart);
+      continue;
+    }
+    if (result === 'final') return;
+    const next = nextChapter();
+    if (!next) {
+      // 個別篇跑完最後一章＝結局（劇本也可以自己掛 final 事件提前收）；共通篇跑完而路線還沒寫，顯示待續卡
+      if (S.route) await runFinal(); else await runContentEnd();
+      return;
+    }
+    await loadChapter(next);
+    S.chapter = next;
+    S.scene = null;
+  }
+}
+
+// ===== 自習室（工單 v1.3 第 3 階段）=====
+// 故事外的練習模式，劇情裡蓋好自習室才解鎖。三種模式：
+//   錯題重練——拿存檔文法帳（答錯過的文法點）出題，答對就從帳上劃掉；
+//   模擬聴解測驗——照官方 N1 聴解的大問配比與時間（課題 5／ポイント 6／概要 5／即時応答 11／統合 3、55 分；
+//     來源 docs/W0-勘查素材/B-官方題型與配比.md），題數不足就等比例縮，每題只播一次；
+//   快練——自選題型，隨機 10 題。
+// 不動好感度、不動經營數字、不寫進存檔（唯一的例外是錯題重練答對後把該點從文法帳劃掉）。
+const Study = {
+  KEY: 'n1quiz.study.v1',        // 解鎖旗標：存檔清掉之後自習室仍然開著
+  examOnce: false,               // 模擬聴解測驗中：聴解題只播一次
+  linesLoaded: false,
+  // 官方 N1 聴解的大問配比與總時間（2022 年第 2 回起）
+  EXAM: [['課題理解', 5], ['ポイント理解', 6], ['概要理解', 5], ['即時応答', 11], ['統合理解', 3]],
+  EXAM_MINUTES: 55,
+  unlock() {
+    try { localStorage.setItem(this.KEY, '1'); } catch (e) { console.warn('[study] 解鎖旗標寫入失敗', e); }
+  },
+  unlocked() {
+    try { if (localStorage.getItem(this.KEY)) return true; } catch (e) { console.warn('[study] 解鎖旗標讀取失敗', e); }
+    const s = Save.read();
+    return !!(s && s.flags && s.flags.study);
+  },
+  // 自習室要出的題可能引用任何一章的台詞（聴解本文），所以把**題庫用到的每一章**的句子併進 LINE。
+  // 不能用 allChapters()：那只有 config.chapters 與路線，不含退役的 ch00，也不含自習室自己的
+  // study.json（它刻意不進 config.chapters）。2026-09-26 的限縮複驗實測，用 allChapters() 的話
+  // ch00 的 8 題與 study 的全部新題都會被 usable() 判為不可用，模擬考補了型也還是停用。
+  chaptersInBank() {
+    return [...new Set(BANK.map(q => q.chapter).filter(c => typeof c === 'string' && c))];
+  },
+  async loadLines() {
+    if (this.linesLoaded) return;
+    for (const ch of this.chaptersInBank()) {
+      try {
+        const data = await getJSON(`script/${ch}.json`);
+        for (const sc of data.scenes) for (const l of sc.lines) if (!LINE[l.id]) LINE[l.id] = {...l, scene: sc.id};
+      } catch (e) {
+        console.warn(`[study] 章 ${ch} 的台詞載入失敗，該章的聴解題會改走讀稿模式`, e);
+      }
+    }
+    this.linesLoaded = true;
+  },
+  wrongbook() {
+    const s = Save.read();
+    return (s && Array.isArray(s.wrongbook)) ? s.wrongbook.filter(c => typeof c === 'string') : [];
+  },
+  // 三個模式的候選池集中在這裡，openStudy() 與 tools/study_test.mjs 用的是同一份。
+  // 原本寫在 openStudy() 裡，測試只能自己重寫一份，把引擎的過濾拿掉測試照樣全綠
+  // （2026-09-30 程式回歸確認 中-1）。每個池都要過 usable()。
+  wrongPool(wrong) {
+    return BANK.filter(q => q.type !== '指認' && this.usable(q) && (q.grammar || []).some(c => wrong.includes(c)));
+  },
+  listenPool() {
+    return BANK.filter(q => q.type === '聴解' && q.subtype && this.usable(q));
+  },
+  quickPool(type) {
+    return BANK.filter(q => q.type === type && this.usable(q));
+  },
+  // 本文句沒載進 LINE 的題目一律不出：qListen／qReading 直接讀 LINE[id].spk／.ja，
+  // 少一句就是 TypeError。ch00 不在 allChapters() 裡，它的 8 題聴解／讀解就是這種
+  // （2026-09-26 程式驗證 高-1，實測 `Cannot read properties of undefined (reading 'spk')`）。
+  usable(q) {
+    const ids = Array.isArray(q.passage) ? q.passage : [];
+    return ids.every(id => LINE[id] && typeof LINE[id].ja === 'string');
+  },
+  // 答對就把該文法點從存檔的文法帳劃掉；沒有存檔就什麼都不做
+  clearFromWrongbook(codes) {
+    const s = Save.read();
+    if (!s || !Array.isArray(s.wrongbook)) return;
+    const left = s.wrongbook.filter(c => !codes.includes(c));
+    if (left.length === s.wrongbook.length) return;
+    s.wrongbook = left;
+    try { localStorage.setItem(CFG.save.key, JSON.stringify(s)); }
+    catch (e) { console.warn('[study] 文法帳更新失敗', e); }
+  },
+};
+
+function studyPick(list, n) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, n);
+}
+
+// 自習室版的作答：跑同一組題型渲染，但不碰好感度、統計與角色反應
+async function askStudy(q) {
+  let r;
+  if (q.type === '文法回應') r = await qGrammar(q);
+  else if (q.type === '並べ替え回應') r = await qSort(q);
+  else if (/讀解/.test(q.type)) r = await qReading(q);
+  else r = await qListen(q);
+  const ok = r.picked === q.answer;
+  showVerdict(q, r, ok);
+  return ok;
+}
+
+async function studySession(title, list, {timeLimitSec = 0, clearWrong = false} = {}) {
+  let ok = 0, done = 0, timeUp = false;
+  const started = Date.now();
+  let timer = null;
+  // 時間到要能「打斷正在作答的那一題」：只設旗標的話玩家可以無限等，答完照樣計分
+  // （2026-09-26 程式驗證 中-6 實測 LATE_ANSWER_COUNTED true）。所以另備一個到時就 resolve 的
+  // 哨兵 promise，跟作答與「下一題」一起 race；到時走的那一路一律不計分。
+  let ring = null;
+  const bell = timeLimitSec ? new Promise(res => { ring = res; }) : null;
+  const raceBell = p => (bell ? Promise.race([p.then(v => ({v})), bell.then(() => null)]) : p.then(v => ({v})));
+  try {
+    if (timeLimitSec) {
+      timer = setInterval(() => {
+        const left = timeLimitSec - Math.floor((Date.now() - started) / 1000);
+        const el = $('studyClock');
+        if (el) el.textContent = `殘り ${String(Math.max(0, Math.floor(left / 60))).padStart(2, '0')}:${String(Math.max(0, left % 60)).padStart(2, '0')}`;
+        if (left <= 0) { timeUp = true; clearInterval(timer); timer = null; if (ring) ring(); }
+      }, 1000);
+    }
+    for (const q of list) {
+      if (timeUp) break;
+      clearPlay();
+      const bar = newCard('', `<span class="tag">${esc(title)}　${done + 1}／${list.length}</span>`
+        + (timeLimitSec ? `<span class="tag mode" id="studyClock">殘り --:--</span>` : ''));
+      bar.classList.add('hint');
+      const answered = await raceBell(askStudy(q));
+      // 到時：停掉語音、收掉這一題的卡，這題不算作答也不計分。
+      // 被中斷的那一題如果是聴解，qListen 的收尾（Voice.stop／Dialog.listen(false)）不會跑到，
+      // Dialog.noSub 會卡在 true——字幕從此強制關閉，而且字幕開關按下去沒反應
+      // （2026-09-26 限縮複驗 中-1r）。時間到是模擬考的正常結束路徑，所以在這裡補上那份收尾。
+      if (answered === null) {
+        timeUp = true;
+        Voice.stop();
+        Dialog.listen(false);
+        break;
+      }
+      done++;
+      if (answered.v) {
+        ok++;
+        if (clearWrong) Study.clearFromWrongbook(q.grammar || []);
+      }
+      if (await raceBell(cardButton(newCard('', ''), done < list.length ? '下一題　▶' : '看結果　▶')) === null) {
+        timeUp = true;
+        break;
+      }
+    }
+  } finally {
+    // 題目渲染拋錯時計時器也要收，不然它會一路跑到時間耗盡
+    if (timer) clearInterval(timer);
+  }
+  clearPlay();
+  const sec = Math.round((Date.now() - started) / 1000);
+  const card = newCard('res', `<span class="tag">${esc(title)}・結果</span>`
+    + `<div class="title">${ok} / ${done}<div class="hint" lang="zh-Hant">答對題數${timeUp ? '（時間到，剩下的沒作答）' : ''}</div></div>`
+    + `<div class="hint" lang="zh-Hant">用時 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒`
+    + (clearWrong ? `｜文法帳剩 ${Study.wrongbook().length} 個點` : '') + '</div>');
+  await cardButton(card, '回自習室　▶');
+}
+
+async function openStudy() {
+  $('title').hidden = true;
+  await Study.loadLines();
+  for (;;) {
+    clearPlay();
+    Stage.place('class', 'noon');
+    const wrong = Study.wrongbook();
+    const wrongQs = Study.wrongPool(wrong);
+    const listen = Study.listenPool();
+    // 模擬考要照官方配比，五型缺一型就不是模擬考。缺哪型要說出來，不能只把按鈕變灰
+    const examAvail = Study.EXAM.map(([sub]) => listen.filter(q => q.subtype === sub).length);
+    const examMissing = Study.EXAM.filter((_e, i) => examAvail[i] === 0).map(([sub]) => sub);
+    const card = newCard('', '<span class="tag">自習室</span>'
+      + '<div class="ask" lang="zh-Hant">要練哪一種？</div>'
+      + `<div class="hint" lang="zh-Hant">文法帳：${wrong.length} 個答錯過的文法點｜可用的聴解題：${listen.length} 題`
+      + (examMissing.length ? `<br>模擬測驗還缺：${esc(examMissing.join('／'))}（題庫補齊才開放）` : '') + '</div>'
+      + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+      + `<button type="button" class="btn main" id="sWrong" ${wrongQs.length ? '' : 'disabled'}>錯題重練（${wrongQs.length} 題）</button>`
+      + `<button type="button" class="btn main" id="sExam" ${examMissing.length ? 'disabled' : ''}>模擬聴解測驗</button>`
+      + '<button type="button" class="btn main" id="sQuick">快練（自選題型）</button>'
+      + '<button type="button" class="btn sub" id="sBack">回標題　▶</button></div>');
+    const choice = await new Promise(res => {
+      card.querySelector('#sWrong').onclick = () => res('wrong');
+      card.querySelector('#sExam').onclick = () => res('exam');
+      card.querySelector('#sQuick').onclick = () => res('quick');
+      card.querySelector('#sBack').onclick = () => res('back');
+    });
+    if (choice === 'back') break;
+    if (choice === 'wrong') {
+      await studySession('錯題重練', studyPick(wrongQs, Math.min(10, wrongQs.length)), {clearWrong: true});
+    } else if (choice === 'exam') {
+      // 官方配比 5／6／5／11／3。題數不夠時要**等比例**縮，不是每型各自取 min——
+      // 各自取 min 會把配比整個扭掉（2026-09-26 程式驗證 中-4 實測抽出 5／6／0／10／0）。
+      // 縮放係數取「各型 可用÷官方 的最小值」，再依官方題數四捨五入，每型至少 1 題、不超過可用數。
+      const total = Study.EXAM.reduce((n, [, c]) => n + c, 0);
+      const scale = Math.min(1, ...Study.EXAM.map(([, n], i) => examAvail[i] / n));
+      const picked = [];
+      Study.EXAM.forEach(([sub, n], i) => {
+        const take = Math.min(examAvail[i], Math.max(1, Math.round(n * scale)));
+        picked.push(...studyPick(listen.filter(q => q.subtype === sub), take));
+      });
+      const sec = Math.max(60, Math.round(Study.EXAM_MINUTES * 60 * picked.length / total));
+      Study.examOnce = true;
+      try {
+        await studySession(`模擬聴解測驗（${picked.length} 題・${Math.round(sec / 60)} 分）`, picked, {timeLimitSec: sec});
+      } finally {
+        Study.examOnce = false;
+      }
+    } else {
+      clearPlay();
+      const types = ['文法回應', '並べ替え回應', '讀解理解', '聴解'];
+      const pickCard = newCard('', '<span class="tag">快練</span><div class="ask" lang="zh-Hant">選題型</div>'
+        + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'
+        + types.map((t, i) => {
+          const n = Study.quickPool(t).length;
+          return `<button type="button" class="btn main" data-t="${i}" ${n ? '' : 'disabled'}>${esc(t)}（${n} 題）</button>`;
+        }).join('')
+        + '<button type="button" class="btn sub" data-t="-1">回上一頁</button></div>');
+      const idx = await new Promise(res => {
+        pickCard.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => res(Number(b.dataset.t)); });
+      });
+      if (idx < 0) continue;
+      // 快練也要過 usable()：2026-09-26 的限縮複驗抓到這裡漏掉，抽 10 題有 63.6% 會崩
+      const pool = Study.quickPool(types[idx]);
+      await studySession(`快練・${types[idx]}`, studyPick(pool, Math.min(10, pool.length)));
+    }
+  }
+  clearPlay();
+  Stage.place('office', 'morning');
+  $('title').hidden = false;
+}
+
+// 來源與授權頁：EDRDG 的規約要求 app 把標示放在獨立畫面，只放啟動頁不算數
+// （見 docs/W0-勘查.md §3.1）。VOICEVOX 的クレジット表記也放這裡。
+function openAbout() {
+  const cr = (CFG && CFG.meta && CFG.meta.credits) || {};
+  const vv = cr.voicevox || {};
+  const gl = cr.grammar_list || {};
+  // content 裡的網址只允許 https:，免得變成 javascript: 之類的跳板
+  const safeUrl = u => (/^https:\/\//i.test(String(u || '')) ? String(u) : '');
+  const speakers = (vv.speakers || []).map(s => `VOICEVOX:${esc(s)}`).join('、');
+  const author = (cr.author && cr.author.name) || '';
+  $('glist').innerHTML = `<div class="gi" lang="zh-Hant"><b>內容與授權</b></div>`
+    + (author ? `<div class="gi" lang="zh-Hant"><b>製作</b><div class="ex">${esc(author)}</div></div>` : '')
+    + `<div class="gi" lang="zh-Hant"><b>語音</b><div class="ex">${speakers || '（聲庫尚未選定，W4 決定）'}</div>`
+    + `<div class="ex"><a href="${esc(safeUrl(vv.engine_terms))}" target="_blank" rel="noopener">VOICEVOX 利用規約</a></div></div>`
+    + `<div class="gi" lang="zh-Hant"><b>文法分級</b><div class="ex">${esc(gl.scope || '')}</div>`
+    + `<div class="ex">來源：<a href="${esc(safeUrl(gl.source))}" target="_blank" rel="noopener">${esc(gl.source || '')}</a>（${esc(gl.license || '')}）</div>`
+    + `<div class="ex">${esc(gl.level_disclaimer || '')}</div></div>`
+    + `<div class="gi" lang="zh-Hant"><b>台詞與題目</b><div class="ex">全為本專案原創，未取自任何真題、教材或既有作品。</div></div>`;
+  $('gsheet').hidden = false;
+}
+
+function boot() {
+  $('tgSub').onclick = () => {
+    if (Dialog.noSub || !Voice.available) return;   // 強制關字幕中／無語音時鎖住
+    OPTS.sub = !OPTS.sub;
+    $('tgSub').classList.toggle('on', OPTS.sub);
+    Dialog.applySub();
+  };
+  $('tgZh').onclick = () => { OPTS.zh = !OPTS.zh; $('tgZh').classList.toggle('on', OPTS.zh); $('app').classList.toggle('no-zh', !OPTS.zh); };
+  $('tgType').onclick = () => { OPTS.typeSound = !OPTS.typeSound; $('tgType').classList.toggle('on', OPTS.typeSound); };
+  $('gBtn').onclick = () => { if (Dialog.line) openGrammar(Dialog.line.g || []); };
+  $('rBtn').onclick = () => Voice.sayLine(Dialog.line);
+  $('gClose').onclick = () => { $('gsheet').hidden = true; };
+  $('aboutBtn').onclick = openAbout;
+  $('studyBtn').onclick = () => {
+    // 和開始遊戲一樣，要在使用者手勢裡解鎖音效與語音，聴解題才出得了聲
+    Sfx.unlock();
+    Voice.unlock();
+    Voice.started = true;
+    Voice.waitReady(1500).then(on => { Voice.on = on; Voice.checked = true; });
+    openStudy().catch(err => {
+      console.error('[study] 自習室發生錯誤', err);
+      toast('自習室出錯了，回到標題', 4000);
+      $('title').hidden = false;
+    });
+  };
+  $('gsheet').addEventListener('click', e => { if (e.target.id === 'gsheet') $('gsheet').hidden = true; });
+  $('play').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) openGrammar([b.dataset.g]); });
+  // 點畫面上任何非互動處都等於點對話框：拇指不必精準點中框
+  $('app').addEventListener('click', e => {
+    if (e.target.closest('button:not(:disabled), #tray, .screen, .slot, .explain, #gsheet, .passage')) return;
+    Dialog.tap();
+  });
+  Voice.init();
+
+  // 開場：先把 content/ 載進來才讓玩家按下去，否則按了會撞到空的 CHAPTER
+  const start = $('startBtn');
+  const resume = $('resumeBtn');
+  start.disabled = true;
+  start.textContent = '載入內容中……';
+  loadContent().then(async () => {
+    NUM = CFG;
+    // 開場畫面的字與角色介紹都來自 content/，換劇本不必動引擎
+    const g = CFG.game || {};
+    document.title = `${g.title_ja || ''}｜${g.subtitle || ''}`;
+    $('tTitle').textContent = g.title_ja || '';
+    // tagline 只允許用 <br> 斷行，其餘一律當純文字，避免 content 變成任意 HTML 注入點
+    $('tSub').innerHTML = [g.subtitle || '', ...String(g.tagline || '').split(/<br\s*\/?>/i)]
+      .map(s => esc(s)).join('<br>');
+    $('tCast').innerHTML = CHARS.filter(c => c.role === 'lead')
+      .map(c => `<b lang="ja">${esc(c.name_ja)}</b>　${esc((g.castRole || {})[c.skill] || '')}`).join('<br>');
+    OPTS.sub = CFG.ui.subDefault;
+    OPTS.zh = CFG.ui.zhDefault;
+    OPTS.typeSound = CFG.ui.typeSoundDefault;
+    HUD.build();   // 好感度列的欄位來自 CHARA，一定要等 content 載完才建
+    resetState();
+    const saved = Save.read();
+    // 存檔所在的章必須還在 config.chapters 裡、scene 也必須還存在於那章的劇本，
+    // 否則改過劇本的舊檔會把流程卡在不存在的章或場景。存檔在後面的章時先把那章載進來再判斷。
+    let usable = false;
+    if (saved && allChapters().includes(saved.chapter)) {
+      try {
+        if (saved.chapter !== CHAPTER.chapter) await loadChapter(saved.chapter);
+        // 只認 SCENE 自有的鍵：存檔被改成 "__proto__" 之類時會拿到原型，誤判成可續玩
+        usable = typeof saved.scene === 'string' && Object.prototype.hasOwnProperty.call(SCENE, saved.scene);
+      } catch (e) {
+        console.warn('[save] 存檔所在的章載入失敗，當作沒有存檔', e);
+      }
+    }
+    if (usable) {
+      resume.hidden = false;
+      resume.textContent = `續玩　第 ${typeof saved.day === 'number' && isFinite(saved.day) ? saved.day : 1} 天 ▶`;
+    } else if (saved) {
+      console.info('[save] 存檔與目前劇本對不上，忽略');
+    }
+    start.disabled = false;
+    start.textContent = usable ? '重新開始　▶' : '開始第一天　▶';
+    // 自習室：劇情裡蓋好過就一直開著（解鎖旗標另存，不隨存檔清除消失）
+    $('studyBtn').hidden = !Study.unlocked();
+
+    const launch = async resumeData => {
+      // 手勢內同步解鎖音效與語音，之後的自動朗讀才會出聲（iOS 必要，見 W0 §5）
+      Sfx.unlock();
+      Voice.unlock();
+      Voice.started = true;
+      $('title').remove();
+      Voice.on = await Voice.waitReady(1500);
+      Voice.checked = true;
+      await Voice.probeFiles();
+      if (!Voice.available) {
+        toast('此裝置沒有日文（ja-JP）語音：改為純文字，聴解題會顯示稿件', 4500);
+        $('tgSub').classList.add('lock');
+      } else if (!Voice.useFiles && Voice.distinct < Voice.maleLeadCount) {
+        toast(`男性主角可分到的日文語音只有 ${Voice.distinct} 種：改用音高與語速區分`, 3500);
+      }
+      runLoop(resumeData).catch(err => {
+        console.error('[game] 流程中斷', err);
+        $('ja').textContent = '（出錯了，請重新整理。錯誤：' + ((err && err.message) || err) + '）';
+      });
+    };
+    start.addEventListener('click', () => { Save.clear(); launch(null); });
+    // 按下續玩時重讀一次存檔，不用開場捕捉的 saved：中間可能去過自習室，
+    // 錯題重練會直接改寫 localStorage 裡的文法帳，拿舊物件續玩會在下一次 Save.write() 把它蓋回去
+    // （2026-09-26 程式驗證 中-3，實測劃掉的 G168 又回來了）。
+    // 重讀失敗或存檔在這段期間被清掉，就退回開場那份，至少不會讓按鈕沒反應。
+    resume.addEventListener('click', () => {
+      let fresh = null;
+      try { fresh = Save.read(); } catch (e) { console.warn('[save] 續玩前重讀存檔失敗，沿用開場讀到的那份', e); }
+      launch(fresh && fresh.chapter === saved.chapter && fresh.scene === saved.scene ? fresh : saved);
+    });
+  }).catch(err => {
+    console.error('[boot] 內容載入失敗', err);
+    start.textContent = '內容載入失敗';
+    $('title').insertAdjacentHTML('beforeend',
+      `<p class="note" lang="zh-Hant">載入 content/ 失敗：${esc(err.message || err)}<br>`
+      + '本頁要用 http 伺服器開啟（直接用 file:// 開會被瀏覽器擋下 fetch）。</p>');
+  });
+}
+
+// 一輪跑完就重來；續玩只在第一輪帶存檔進去
+async function runLoop(resumeData) {
+  let first = resumeData;
+  for (;;) {
+    await runGame(first);
+    first = null;
+  }
+}
+
+boot();
+
+// PWA：註冊根目錄的 service worker（分層快取，見 sw.js 檔頭）。
+// 用 file:// 開或瀏覽器不支援時就跳過——遊戲本身不依賴它，只是離線與安裝到桌面用。
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('../sw.js', {scope: '../'})
+      .catch(err => console.warn('[pwa] service worker 註冊失敗（不影響遊玩）', err));
+  });
+}
+</script>
+</body>
+</html>

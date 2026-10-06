@@ -1,0 +1,233 @@
+[
+  {
+    "id": "ren",
+    "short": "蓮",
+    "name_ja": "高嶺 蓮",
+    "kana": "たかみね れん",
+    "name_zh": "高嶺 蓮",
+    "role": "lead",
+    "skill": "grammar",
+    "color": "#8fa2e6",
+    "style": "ren",
+    "voice": {
+      "gender": "male",
+      "pitch": 0.82,
+      "rate": 0.92,
+      "voicevox_speaker": null
+    },
+    "art": {
+      "通常": "art/ren/通常.png",
+      "嬉しい": "art/ren/嬉しい.png",
+      "困った": "art/ren/困った.png",
+      "驚き": "art/ren/驚き.png"
+    }
+  },
+  {
+    "id": "minato",
+    "short": "湊",
+    "name_ja": "桐生 湊",
+    "kana": "きりゅう みなと",
+    "name_zh": "桐生 湊",
+    "role": "lead",
+    "skill": "reading",
+    "color": "#e8b27a",
+    "style": "minato",
+    "voice": {
+      "gender": "male",
+      "pitch": 1.0,
+      "rate": 1.0,
+      "voicevox_speaker": null
+    },
+    "art": {
+      "通常": "art/minato/通常.png",
+      "嬉しい": "art/minato/嬉しい.png",
+      "困った": "art/minato/困った.png",
+      "驚き": "art/minato/驚き.png"
+    }
+  },
+  {
+    "id": "ritsu",
+    "short": "律",
+    "name_ja": "芹澤 律",
+    "kana": "せりざわ りつ",
+    "name_zh": "芹澤 律",
+    "role": "lead",
+    "skill": "listening",
+    "color": "#6fd6c8",
+    "style": "ritsu",
+    "voice": {
+      "gender": "male",
+      "pitch": 1.15,
+      "rate": 1.2,
+      "voicevox_speaker": null
+    },
+    "art": {
+      "通常": "art/ritsu/通常.png",
+      "嬉しい": "art/ritsu/嬉しい.png",
+      "困った": "art/ritsu/困った.png",
+      "驚き": "art/ritsu/驚き.png"
+    }
+  },
+  {
+    "id": "saeki",
+    "short": "佐伯",
+    "name_ja": "佐伯",
+    "kana": "大家",
+    "name_zh": "佐伯",
+    "role": "side",
+    "skill": null,
+    "color": "#b8b0a4",
+    "style": null,
+    "voice": {
+      "gender": "male",
+      "pitch": 0.7,
+      "rate": 0.9,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "rin",
+    "short": "リン",
+    "name_ja": "リン",
+    "kana": "留学生",
+    "name_zh": "林同學",
+    "role": "side",
+    "skill": null,
+    "color": "#e79cc4",
+    "style": null,
+    "voice": {
+      "gender": "female",
+      "pitch": 1.35,
+      "rate": 1.0,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "narrator",
+    "short": "ナレーション",
+    "name_ja": "",
+    "kana": "",
+    "name_zh": "旁白",
+    "role": "side",
+    "skill": null,
+    "color": "#9a8fb0",
+    "style": null,
+    "voice": {
+      "gender": "female",
+      "pitch": 1.0,
+      "rate": 1.0,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "yasaka",
+    "short": "八坂",
+    "name_ja": "八坂 響子",
+    "kana": "やさか きょうこ",
+    "name_zh": "八坂 響子",
+    "role": "side",
+    "skill": null,
+    "color": "#c9a3d4",
+    "style": null,
+    "voice": {
+      "gender": "female",
+      "pitch": 1.05,
+      "rate": 0.95,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "hatori",
+    "short": "羽鳥",
+    "name_ja": "羽鳥",
+    "kana": "はとり",
+    "name_zh": "羽鳥",
+    "role": "side",
+    "skill": null,
+    "color": "#a8b89a",
+    "style": null,
+    "voice": {
+      "gender": "male",
+      "pitch": 1.1,
+      "rate": 1.05,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "hayami",
+    "short": "速水",
+    "name_ja": "速水",
+    "kana": "はやみ",
+    "name_zh": "速水",
+    "role": "side",
+    "skill": null,
+    "color": "#d49a9a",
+    "style": null,
+    "voice": {
+      "gender": "male",
+      "pitch": 0.95,
+      "rate": 1.1,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "kashiwagi",
+    "short": "柏木",
+    "name_ja": "柏木 稔",
+    "kana": "かしわぎ みのる",
+    "name_zh": "柏木 稔",
+    "role": "side",
+    "skill": null,
+    "color": "#9aa8c4",
+    "style": null,
+    "voice": {
+      "gender": "male",
+      "pitch": 0.75,
+      "rate": 0.95,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "domae",
+    "short": "堂前",
+    "name_ja": "堂前",
+    "kana": "どうまえ",
+    "name_zh": "堂前",
+    "role": "side",
+    "skill": null,
+    "color": "#c4b89a",
+    "style": null,
+    "voice": {
+      "gender": "male",
+      "pitch": 0.85,
+      "rate": 1.0,
+      "voicevox_speaker": null
+    },
+    "art": null
+  },
+  {
+    "id": "soma",
+    "short": "相馬",
+    "name_ja": "相馬 ひかり",
+    "kana": "そうま ひかり",
+    "name_zh": "相馬 光",
+    "role": "side",
+    "skill": null,
+    "color": "#9ac4b8",
+    "style": null,
+    "voice": {
+      "gender": "female",
+      "pitch": 1.2,
+      "rate": 1.05,
+      "voicevox_speaker": null
+    },
+    "art": null
+  }
+]

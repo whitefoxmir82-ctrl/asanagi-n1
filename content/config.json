@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "note": "遊戲設計值集中檔。P0 已驗證的數值原樣搬自 p0/index.html:904–911；route／ending／ui／save 為 v1.2 新增，CC 自定，可直接調。",
+    "credits": {
+      "voicevox": {
+        "required": true,
+        "format": "VOICEVOX:角色名",
+        "note": "G0 裁決 3：標示用「VOICEVOX:角色名」，進 config／README／製作人員頁。speakers＝gen/voice_map.json 實際用到的全部聲庫（2026-09-30 填入）：三位男主角照工單 v1.3 預設配對（使用者未另選），配角・旁白・自習室說話者由 CC 依 characters.json 選。各聲庫規約全文見 docs/W0-勘查素材/G-VOICEVOX規約全文.md；青山龍星有企業・個人事業主限定條款，2026-10-06 使用者裁決以個人名義發布（見 author），不換聲庫、不重錄。",
+        "engine_terms": "https://voicevox.hiroshiba.jp/term/",
+        "speakers": ["青山龍星", "雀松朱司", "玄野武宏", "麒ヶ島宗麟", "春日部つむぎ", "冥鳴ひまり", "九州そら", "白上虎太郎", "中部つるぎ", "剣崎雌雄", "離途", "WhiteCUL", "雨晴はう"]
+      },
+      "grammar_list": {
+        "source": "https://github.com/maitodesu/jlpt-grammar-enhanced",
+        "license": "CC BY-SA 4.0",
+        "scope": "文法點範圍與級別（form／level）引用來源；解說與例句改寫自來源，部分句子與來源相近（衍生作品，CC BY-SA 4.0）",
+        "level_disclaimer": "N1 分級非官方。JLPT 官方自 2010 年改制後不再公開出題基準，見 https://www.jlpt.jp/faq/"
+      },
+      "author": {
+        "name": "whitefoxmir82",
+        "note": "2026-10-06 使用者裁決：以個人名義發布——署名本人、不掛任何事業名號、repo 開在個人帳號，避開青山龍星規約「乙が企業・個人事業主である場合」的限定條款。製作人員頁與 README 署同一個名字（acceptance 會核對）。"
+      }
+    }
+  },
+  "game": {
+    "title_ja": "朝凪日本語学院",
+    "subtitle": "N1 乙女視覺小說",
+    "tagline": "祖母留下的日語學校，學生只剩十八人。<br>從今天起，你是校長。",
+    "castRole": {
+      "grammar": "講師・文法擔當",
+      "reading": "事務兼前記者・讀解擔當",
+      "listening": "兼職講師・聴解擔當"
+    }
+  },
+  "chapters": [
+    "ch01",
+    "ch02",
+    "ch03",
+    "ch04",
+    "ch05"
+  ],
+  "start": {
+    "fund": 100,
+    "stu": 18,
+    "rate": 40,
+    "aff": 20
+  },
+  "aff": {
+    "ok": 10,
+    "ng": -6,
+    "caseMiss": -4,
+    "min": 0,
+    "max": 100
+  },
+  "reward": {
+    "蓮": {
+      "rate": 4
+    },
+    "湊": {
+      "fund": 20
+    },
+    "律": {
+      "stu": 2
+    }
+  },
+  "nightly": {
+    "perStudent": 3,
+    "fixed": 40
+  },
+  "builds": {
+    "booth": {
+      "cost": 150,
+      "label": "聴解室",
+      "flag": "booth",
+      "ask": "蓋「聴解室」？",
+      "hint": "蓋了之後，第 3 天會多一段律的聽力訓練。"
+    },
+    "study": {
+      "cost": 200,
+      "label": "自習室",
+      "flag": "study",
+      "ask": "蓋「自習室」？",
+      "hint": "蓋好後，文法帳收集的答錯文法點就能在自習室複習。"
+    },
+    "material": {
+      "cost": 180,
+      "label": "教材室",
+      "flag": "material",
+      "ask": "蓋「教材室」？",
+      "hint": "蓋好後，蓮編的教材有地方排版與試印。"
+    },
+    "archive": {
+      "cost": 160,
+      "label": "資料室",
+      "flag": "archive",
+      "ask": "蓋「資料室」？",
+      "hint": "蓋好後，湊的採訪筆記與學院文件有地方歸檔。"
+    },
+    "studio": {
+      "cost": 200,
+      "label": "録音ブース",
+      "flag": "studio",
+      "ask": "蓋「録音ブース」？",
+      "hint": "蓋好後，律的廣播節目能錄得乾淨一點。"
+    }
+  },
+  "case": {
+    "tries": 2
+  },
+  "route": {
+    "branchAfter": "ch05",
+    "tiebreak": "skillAccuracy",
+    "paths": {
+      "蓮": [
+        "ren1",
+        "ren2",
+        "ren3"
+      ],
+      "湊": [
+        "mina1",
+        "mina2",
+        "mina3"
+      ],
+      "律": [
+        "ritsu1",
+        "ritsu2",
+        "ritsu3"
+      ]
+    },
+    "note": "共通篇第 5 章末依好感度最高者分歧；同分取該角色技能正答率高者（工單 §2）。"
+  },
+  "subsidy": {
+    "statKey": "rate",
+    "threshold": 55,
+    "note": "補助金の結果は個別篇第 1 章の冒頭で判明する（ch01 c01_minato_a07：書類の審査を経て交付が決まるのは翌月）。共通篇終了時の statKey の値が threshold 以上なら交付、未満なら不交付。評価（rate）を使う理由：計画書の実現性と見学会の成果が評価に集約されるから。資金（fund）は擴建を建てたかどうかで大きく振れるので判定には向かない。threshold=55 の根拠：起点 40＋案件を二件とも解決した場合の加算（+10／+8）で 58、案件を落としても通常運営の加算で 55 前後に届く＝『きちんと運営できていれば交付、取りこぼしが多ければ不交付』の線。個別篇の劇本は requires: \"rate>=55\" と \"rate<55\" の二段で書く。",
+    "requires_hint": [
+      "rate>=55",
+      "rate<55"
+    ]
+  },
+  "ending": {
+    "goodThreshold": 70,
+    "note": "個別篇結束時好感度 ≥ goodThreshold 為 GOOD，否則 NORMAL（工單 §2）。"
+  },
+  "bad": {
+    "rateFloor": 30,
+    "titleJa": "学院、閉鎖",
+    "titleZh": "稱號｜評價跌破底線，學校辦不下去了",
+    "note2": "可以從這一章重來一次。",
+    "retry": "從本章重來　▶",
+    "note": "評價 ≤ rateFloor＝學校倒閉，共通 BAD，可從當章重來（工單 §2）。rateFloor=30 的理由（2026-09-29 代裁）：原本的 0 永遠到不了——扣評價的只有案件失敗（每件 −5），起始 40、一輪最多 3 件，最壞也只到 25。30＝共通篇兩件案件都失敗（40−10）且蓮的題一題都沒答對（評價只從蓮的場景加）才會踩到；正常玩法最低的律線實測收在 38，不會誤觸。"
+  },
+  "titles": [
+    {
+      "min": 0.8,
+      "ja": "朝凪の名校長",
+      "zh": "朝凪的名校長"
+    },
+    {
+      "min": 0.5,
+      "ja": "期待の新人校長",
+      "zh": "備受期待的新校長"
+    },
+    {
+      "min": 0.0,
+      "ja": "奮闘中の校長",
+      "zh": "奮鬥中的校長"
+    }
+  ],
+  "ui": {
+    "typeMs": 38,
+    "typePunctMs": 170,
+    "subDefault": true,
+    "zhDefault": true,
+    "typeSoundDefault": true
+  },
+  "save": {
+    "key": "n1quiz.save.v1",
+    "autosave": true
+  },
+  "assets": {
+    "audioPath": "audio/{line_id}.m4a",
+    "bgPath": "art/bg/{place}_{time}.webp",
+    "note": "有檔用檔、沒檔回退（立繪回退 SVG，語音回退 speechSynthesis）。立繪路徑見 characters.json 的 art。音檔用 AAC-LC .m4a（gen/audio_pack.py 由 VOICEVOX 的 .wav 轉出）：iOS Safari 支援 MP4 容器的 AAC 與 MP3、不支援 Vorbis（MDN Web audio codec guide），而 .wav 全庫約 500 MB 太大，.m4a 約 70 MB。"
+  }
+}

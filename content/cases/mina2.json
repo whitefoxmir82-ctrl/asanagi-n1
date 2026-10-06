@@ -1,0 +1,63 @@
+{
+  "id": "case_mina2",
+  "chapter": "mina2",
+  "title": "閉校の投稿と古い写真",
+  "scene": "mina2_case",
+  "clues": [
+    {
+      "type": "線索讀解",
+      "ref": "mina2_ca",
+      "label": "線索A：柏木の業務記録と転送記録"
+    },
+    {
+      "type": "線索聴解",
+      "ref": "mina2_cb",
+      "label": "線索B：あの朝、校門の前を通った人の証言"
+    }
+  ],
+  "identify": {
+    "ref": "mina2_cx",
+    "ask": "あの投稿をしたのは誰か。"
+  },
+  "suspects": [
+    {
+      "name": "佐伯",
+      "role": "大家",
+      "note": "建物の持ち主。修繕や表札の取り付けで出入りし、校門の外の掲示板にも手が届く。"
+    },
+    {
+      "name": "真壁",
+      "role": "駅前の塾の講師",
+      "note": "生徒の取り合いになる相手。校舎の中に入ったことはなく、受付簿にも名前がない。"
+    },
+    {
+      "name": "速水",
+      "role": "新聞社の記者",
+      "note": "柏木の下で働く。外から来た原稿の事前確認を任されている。"
+    }
+  ],
+  "answer": 2,
+  "scripts": {
+    "hint": "case_hint",
+    "solve": "case_solve",
+    "fail": "case_fail"
+  },
+  "effects": {
+    "solved": {
+      "stats": {
+        "rate": 8,
+        "stu": 2
+      },
+      "aff": {
+        "湊": 15,
+        "蓮": 8,
+        "律": 8
+      }
+    },
+    "failed": {
+      "stats": {
+        "rate": -5
+      }
+    }
+  }
+}
