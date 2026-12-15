@@ -1276,6 +1276,10 @@ async function qListen(q) {
   let fallback = null;
   const finished = err => {
     clearTimeout(fallback);
+    // 這題已被丟棄（模擬考時間到，studySession 的 raceBell 不等它就 clearPlay 換到結果頁）：
+    // 遲到的保險計時器或 onend 不得再建選項——makeChoices 會把選項掛到當下的 #play，
+    // 污染結果頁或下一場練習（2026-10-06 Codex 驗證 中-1 實測 AFTER_FALLBACK ['res','choices']）。
+    if (!card.isConnected) return;
     btn.classList.remove('on');
     btn.textContent = once ? '（再生済み）' : '↻ もう一回';
     if (once) btn.disabled = true;

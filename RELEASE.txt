@@ -1,6 +1,6 @@
-commit 787af7f8def641c39dd995be27eac75f9e60fe79
-組包 2026-10-06 11:30
-檔數 2116（音檔 .m4a 2058）／97657720 bytes
+commit 9c743ff3c67557d2d8e4583303ee77764f6b1288
+組包 2026-12-15 11:44
+檔數 2116（音檔 .m4a 2058）／97658108 bytes
 音檔是生成物（不在版控），逐檔 SHA-256 見 AUDIO_SHA256.txt。
 未帶入：audio/*.wav（渲染快取）、docs/、gen/、tools/、p0/。
 啟動：在本目錄執行 python -m http.server 8000，開 http://127.0.0.1:8000/engine/index.html
