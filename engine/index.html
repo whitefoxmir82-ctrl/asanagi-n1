@@ -628,20 +628,32 @@ const Voice = {
       a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
       const pr = a.play();
       if (pr && pr.catch) pr.catch(() => {});
+      // 換掉參照前先停舊的：還在響的音檔一旦被解鎖用的 Audio 蓋掉，之後的 dropAudio()／stop() 就找不到它，
+      // 重進自習室時會跟新題目疊播（2026-12-18 Codex 第 5 輪 中-1）。只停 Audio、不取消朗讀，上面那句解鎖用的朗讀要留著
+      this.dropAudio();
       this.audio = a;
     } catch (e) { console.warn('[voice] audio 解鎖失敗', e); }
   },
   // 章節載入後探一次：有預錄檔就整章走檔案路線，沒有就整章走 TTS。
   // 只探第一句，因為 W4 的產線是整章一起產，不會出現一半有檔一半沒有。
-  async probeFiles() {
+  // lineId：呼叫端指定要探的台詞（自習室用聴解池第一題的第一句：自習室播的是那些台詞，不一定是本章的）；沒給就探本章第一句。
+  // timeoutMs：探測的上限，逾時中止請求、當作沒有預錄檔（照舊退 TTS 或讀稿）。自習室入口要等探完才出選單，
+  // 弱網下 HEAD 一直沒回就整個進不去（2026-12-17 Codex 第 1 輪 中-1）；中止後 fetch 立刻拒絕，不會有遲到的結果蓋掉後來的設定。
+  async probeFiles(lineId, timeoutMs = 0) {
     this.useFiles = false;
     if (!CFG || !CFG.assets || !CFG.assets.audioPath) return;
-    const first = (CHAPTER.scenes.find(s => s.lines.length) || {lines: []}).lines[0];
-    if (!first) return;
+    if (!lineId) {
+      const first = (CHAPTER.scenes.find(s => s.lines.length) || {lines: []}).lines[0];
+      lineId = first && first.id;
+    }
+    if (!lineId) return;
+    const ctl = timeoutMs > 0 && typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
     try {
-      const res = await fetch(this.src(first.id), {method: 'HEAD', cache: 'no-cache'});
+      const res = await fetch(this.src(lineId), {method: 'HEAD', cache: 'no-cache', signal: ctl ? ctl.signal : undefined});
       this.useFiles = res.ok;
     } catch (e) { this.useFiles = false; }
+    clearTimeout(timer);
     if (this.useFiles) console.info('[voice] 使用預錄音檔');
   },
   src(lineId) {
@@ -658,6 +670,11 @@ const Voice = {
   playFiles(lines, done) {
     this.dropAudio();
     const token = ++this.token;
+    // 換新的一輪：上一輪逐句借 TTS 唸到一半的句子與朗讀保護計時器也要停——token 只擋得住舊回呼，
+    // 擋不住還在唸的聲音，重播時會跟新音檔疊在一起（2026-12-17 Codex 第 2 輪 中-3；朗讀路線的 speak() 本來就先取消再唸）。
+    // token 先換再取消：有的瀏覽器取消時同步丟 interrupted，舊回呼見到新 token 才會作罷。
+    this.stopResumeGuard();
+    if (this.supported) speechSynthesis.cancel();
     let i = 0;
     // 有幾句是「預錄檔不行、TTS 也沒有」而整句無聲。聴解題靠 done 的錯誤碼決定要不要轉讀稿，
     // 無聲卻回報成功，玩家就只能猜答案（2026-09-30 程式回歸確認 中-4）。
@@ -668,8 +685,11 @@ const Voice = {
       const l = lines[i++];
       // 引擎動態合成的句子（答錯後重唸正解）沒有 id，本來就不會有預錄檔；
       // 直接跳過會整句無聲，所以這種句子逐句回退 TTS。
+      // 逐句借 TTS 唸時要接它的錯誤碼：TTS 也失敗就算這句無聲，否則 silent 不增加、整段回報成功、不轉讀稿
+      // （2026-12-17 Codex 第 1 輪 中-3）。被 stop() 打斷時 token 已換，speakTTS 不會回呼，不會誤算。
+      const viaTTS = () => this.speakTTS([l], err => { if (err) silent++; next(); });
       if (!l.id) {
-        if (this.on) this.speakTTS([l], () => next());
+        if (this.on) viaTTS();
         else { silent++; next(); }
         return;
       }
@@ -688,7 +708,7 @@ const Voice = {
         // 守衛跟上面 !l.id 的分支一致：沒有 speechSynthesis 的瀏覽器直接跳過，
         // 否則 speakTTS 裡的 synth.cancel() 會在事件處理器裡丟 TypeError。
         console.warn('[voice] 缺音檔，改用 TTS：', l.id);
-        if (this.supported && this.on) this.speakTTS([l], () => next());
+        if (this.supported && this.on) viaTTS();
         else { silent++; next(); }
       };
       a.onended = () => { if (!settled) { settled = true; next(); } };
@@ -1270,11 +1290,20 @@ async function qListen(q) {
   if (ch) chReady(ch);
   const box = card.querySelector('.listen');
   box.innerHTML = '<button type="button" class="btn play">▶ 再生</button>'
-    + `<span class="hint" lang="zh-Hant">${once ? '播完才顯示題目與選項・只播一次' : '播完才能作答・可重播'}</span>`;
+    + `<span class="hint" lang="zh-Hant">${once ? '播完才顯示題目與選項・只播一次' : '播完才能作答・可重播'}</span>`
+    + (once ? '' : '<button type="button" class="btn sub peek" lang="zh-Hant" hidden>沒聽到？看稿</button>');
   const btn = box.querySelector('.play');
+  // 一般練習的看稿鈕：檔案模式保險計時器先到（音檔沒播完）才露出來，按了才給稿件，重播照樣留著。
+  // 要不要放棄這次聽力由玩家決定，程式不替他判「載不到」（Chat 20261217_06 三）
+  const peek = box.querySelector('.peek');
+  if (peek) peek.onclick = () => {
+    peek.hidden = true;
+    card.querySelector('.tag.mode').textContent = '已看稿';
+    card.querySelector('.scriptBox').innerHTML = scriptHtml(q);
+  };
   const lines = q.passage.map(id => LINE[id]).map(l => ({sp: l.spk, text: l.ja, id: l.id}));
   let fallback = null;
-  const finished = err => {
+  const finished = (err, byTimer) => {
     clearTimeout(fallback);
     // 這題已被丟棄（模擬考時間到，studySession 的 raceBell 不等它就 clearPlay 換到結果頁）：
     // 遲到的保險計時器或 onend 不得再建選項——makeChoices 會把選項掛到當下的 #play，
@@ -1285,6 +1314,16 @@ async function qListen(q) {
     if (once) btn.disabled = true;
     // 播放失敗（非重播造成的中斷）就改讀稿，玩家仍能作答
     if (err && err !== 'interrupted' && err !== 'canceled') readMode();
+    // 檔案模式保險計時器先到＝音檔沒播完：切到背景被打斷、音檔一直載不到、或只是載得慢還在播。計時器只看時間，
+    // 分不出是哪一種——前四輪靠計時器判「載不到」再轉讀稿，修一條帶出一條：切背景兩次被轉讀稿、載不到又切背景永遠拿不到稿、
+    // 載得慢的第二句被截斷（2026-12-17 Codex 第 1～4 輪）。所以不再判（Chat 20261217_06 三）：
+    // 模擬考只播一次、不能重播，照舊第一次就先停播（舊 token 作廢，遲到的音檔不開播）再改讀稿；
+    // 一般練習不停播、不轉讀稿，照舊解鎖作答、留著重播，另外露出看稿鈕——慢但正常的音檔照樣播完，載不到的玩家自己按看稿。
+    // 朗讀模式的保險計時器是補少數瀏覽器 onend 不觸發，照舊當播完。
+    else if (byTimer && Voice.useFiles) {
+      if (once) { Voice.stop(); readMode(); }
+      else if (peek) peek.hidden = false;
+    }
     // finished 可能被呼叫兩次（保險計時器＋遲到的 onend），選項只能建一次
     if (!ch) {
       showAsk();
@@ -1304,7 +1343,7 @@ async function qListen(q) {
     Voice.speak(lines, finished);
     // 保險：少數瀏覽器 onend 不觸發，依字數估算時間後照樣開放作答
     clearTimeout(fallback);
-    fallback = setTimeout(() => finished(null), lines.reduce((n, l) => n + l.text.length, 0) * 200 + 4000);
+    fallback = setTimeout(() => finished(null, true), lines.reduce((n, l) => n + l.text.length, 0) * 200 + 4000);
   };
   const picked = await (await chMade).picked;
   Voice.stop();
@@ -1930,6 +1969,9 @@ async function studySession(title, list, {timeLimitSec = 0, clearWrong = false} 
     }
     for (const q of list) {
       if (timeUp) break;
+      // 離開上一題先停它的聲音：作答後重播鈕照樣能按，qListen 作答時那次 Voice.stop() 管不到之後才按的重播，
+      // 換題後上一題還在響、或換題後才載到開播（2026-12-18 Codex 第 5 輪 中-1；Chat 20261218_01）
+      Voice.stop();
       clearPlay();
       const bar = newCard('', `<span class="tag">${esc(title)}　${done + 1}／${list.length}</span>`
         + (timeLimitSec ? `<span class="tag mode" id="studyClock">殘り --:--</span>` : ''));
@@ -1959,6 +2001,8 @@ async function studySession(title, list, {timeLimitSec = 0, clearWrong = false} 
     // 題目渲染拋錯時計時器也要收，不然它會一路跑到時間耗盡
     if (timer) clearInterval(timer);
   }
+  // 末題答完按了重播再看結果、或等「下一題」時時間到：進結果頁前一樣先停（同上）
+  Voice.stop();
   clearPlay();
   const sec = Math.round((Date.now() - started) / 1000);
   const card = newCard('res', `<span class="tag">${esc(title)}・結果</span>`
@@ -1971,6 +2015,11 @@ async function studySession(title, list, {timeLimitSec = 0, clearWrong = false} 
 async function openStudy() {
   $('title').hidden = true;
   await Study.loadLines();
+  // 從標題直接進自習室不經過「開始」（launch），也不進章節迴圈，probeFiles 從沒跑過：不探的話 useFiles 一直是假，
+  // 手機沒日文語音時 Voice.available 也是假，聴解題就退成讀稿（2026-12-15 N1 解凍走查發現）。
+  // 自習室聴解題的台詞是各章與 study.json 的，用聴解池第一題的第一句探
+  const probe = Study.listenPool()[0];
+  if (!Voice.useFiles && probe) await Voice.probeFiles(probe.passage[0], 3000);
   for (;;) {
     clearPlay();
     Stage.place('class', 'noon');
